@@ -16,7 +16,7 @@
   TÌM NHANH (Ctrl+F):
     [THÊM CHỒNG]     mẫu khối để thêm chồng mới, ngay bên dưới
     [TÊN TRANG]      tên trang hiện trên tab trình duyệt
-    [ẢNH]            ảnh thương hiệu sherry-cherry.png ở cổng vườn
+    [ẢNH]            ảnh thương hiệu sherry-cherry.png ở cổng vườn (mùa Giáng sinh dùng nguoi-tuyet-cherry.webp)
     [NỀN CARO]       độ mờ và cỡ ô caro của nền
     [THẺ BOT]        độ đục khung thẻ
     [ẢNH CHỒNG]      tỉ lệ khung ảnh trên thẻ và trang chồng
@@ -24,6 +24,8 @@
     [LINK DISCORD]   link mời Discord ở cổng và cuối trang
     [SẮP XẾP]        thanh sắp xếp Mới nhất / Nhiều tym
     [GIỚI THIỆU]     đoạn giới thiệu Sherry
+    [GIÁNG SINH]     bật tắt theme Giáng sinh, đổi ngày, độ dài màn chờ (thẻ script ngay dưới phần CSS).
+                     Cần 2 file cùng thư mục với index.html: caro-giang-sinh.jpg và nguoi-tuyet-cherry.webp
     CẤU HÌNH         đầu khối mã lệnh ở cuối file: link Google Sheet review, cảnh báo 21+, số ngày giữ nhãn Mới
 
   [THÊM CHỒNG] Copy khối mẫu này, dán vào ngay dưới dòng <div class="grid" id="grid">, rồi sửa:
@@ -64,7 +66,7 @@
     nên thêm hay bỏ phần đó không làm mất review. Sửa phần tên còn lại thì review cũ không hiện nữa.
 ═══════════════════════════════════════════════════════════════ -->
 
-<!-- [TÊN TRANG] tiêu đề hiện trên tab trình ệt -->
+<!-- [TÊN TRANG] tiêu đề hiện trên tab trình duyệt -->
 <title>Vườn Anh Đào của Sherry</title>
 <meta name="description" content="Khu vườn nhỏ của Sherry Cherry, nơi giới thiệu các bot roleplay do Sherry viết.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍒%3C/text%3E%3C/svg%3E">
@@ -722,10 +724,145 @@ textarea.review-in{resize:vertical;line-height:1.55}
   .card,.btn,.chip,.fav,.card-anh img,.tc-links .visit,.logo-tron,.sap-nut{transition:none}
   .modal,.modal-box,.tuoi-overlay,.tuoi-box,.trang-chong{animation:none}
 }
+
+/* ════════════════════ 17. [GIÁNG SINH] TUYẾT RƠI VÀ ĐỒ TRANG TRÍ ════════════════════
+   Chỉ có tác dụng khi theme Giáng sinh đang bật (GS_BAT, GS_TU, GS_DEN trong thẻ script ngay dưới). */
+.tuyet{
+  position:absolute;top:-4vh;border-radius:50%;
+  background:#fff;box-shadow:0 0 5px rgba(150,95,125,.35);
+  will-change:transform;
+  animation:tuyetRoi linear infinite;
+}
+.tuyet.bong{
+  background:none;box-shadow:none;border-radius:0;
+  color:#fff;line-height:1;font-family:sans-serif;
+  text-shadow:0 0 4px rgba(150,95,125,.55);
+}
+@keyframes tuyetRoi{
+  0%  {transform:translate3d(0,-4vh,0) rotate(0deg)}
+  25% {transform:translate3d(2.5vw,24vh,0) rotate(60deg)}
+  50% {transform:translate3d(-1.5vw,52vh,0) rotate(120deg)}
+  75% {transform:translate3d(2vw,79vh,0) rotate(180deg)}
+  100%{transform:translate3d(-1vw,108vh,0) rotate(240deg)}
+}
+/* ban ngày nền sáng: viền mờ quanh hạt tuyết cho dễ thấy */
+html[data-mua="giang-sinh"]:not([data-theme="dark"]) .tuyet{box-shadow:0 0 0 1px rgba(205,150,178,.35), 0 1px 5px rgba(120,70,100,.35)}
+html[data-mua="giang-sinh"]:not([data-theme="dark"]) .tuyet.bong{box-shadow:none;text-shadow:0 0 1px rgba(150,90,120,.9), 0 0 5px rgba(150,90,120,.5)}
+/* tuyết rơi phủ trước nội dung nhưng vẫn bấm xuyên qua được */
+[data-mua="giang-sinh"] .drops{z-index:2}
+/* nền caro đỏ xanh (file caro-giang-sinh.jpg). Số .5 là độ dày lớp voan trắng: cao hơn thì caro nhạt hơn */
+html[data-mua="giang-sinh"]:not([data-theme="dark"]) body{
+  background-image:
+    radial-gradient(900px 540px at 50% -8%, rgba(255,255,255,.5), transparent 63%),
+    linear-gradient(rgba(255,252,250,.5), rgba(255,252,250,.5)),
+    url('caro-giang-sinh.jpg');
+  background-size:auto, auto, 100px 102px;
+}
+html[data-mua="giang-sinh"][data-theme="dark"] body{
+  background-image:
+    radial-gradient(900px 540px at 50% -8%, rgba(140,25,55,.40), transparent 62%),
+    radial-gradient(820px 620px at -8% 30%, rgba(110,18,45,.34), transparent 56%),
+    radial-gradient(760px 580px at 108% 82%, rgba(150,25,60,.30), transparent 58%),
+    linear-gradient(rgba(21,12,16,.86), rgba(21,12,16,.86)),
+    url('caro-giang-sinh.jpg');
+  background-size:auto, auto, auto, auto, 100px 102px;
+}
+/* chữ nằm thẳng trên nền caro: viền sáng mờ cho dễ đọc */
+html[data-mua="giang-sinh"]:not([data-theme="dark"]) :is(.overline,.gate-hint,.sec-head,.bot-count,.sap-nhan,.about-text,.footer,.tim-trong){
+  text-shadow:0 0 6px rgba(255,252,250,.95), 0 0 2px rgba(255,252,250,.95);
+}
+@media (max-width:600px){
+  html[data-mua="giang-sinh"]:not([data-theme="dark"]) body{background-size:auto, auto, 72px 73px}
+  html[data-mua="giang-sinh"][data-theme="dark"] body{background-size:auto, auto, auto, auto, 72px 73px}
+}
+/* thanh đầu: nền trắng kem, dây đèn nhấp nháy ngay dưới mép */
+html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255,252,249,.94)}
+[data-mua="giang-sinh"] .topbar{border-bottom-color:rgba(70,120,90,.5)}
+[data-mua="giang-sinh"] .topbar::before,
+[data-mua="giang-sinh"] .topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:12px;pointer-events:none;
+  animation:denNhay 1.4s ease-in-out infinite alternate;
+}
+[data-mua="giang-sinh"] .topbar::before{
+  background:
+    radial-gradient(circle at 7px 6px, #e0284f 3.3px, transparent 4px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 35px 6px, #f2b632 3.3px, transparent 4px) 0 0/56px 12px repeat-x;
+}
+[data-mua="giang-sinh"] .topbar::after{
+  background:
+    radial-gradient(circle at 21px 6px, #2e9a5e 3.3px, transparent 4px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 49px 6px, #f07aa5 3.3px, transparent 4px) 0 0/56px 12px repeat-x;
+  animation-delay:-1.4s;
+}
+@keyframes denNhay{from{opacity:.3}to{opacity:1}}
+/* cổng vườn: bông tuyết hai bên dòng chào, bờ tuyết dưới chân */
+[data-mua="giang-sinh"] .gate .overline::before{content:"❄ "}
+[data-mua="giang-sinh"] .gate .overline::after{content:" ❄"}
+[data-mua="giang-sinh"] .gate::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:36px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 52px 20px at 50% 100%, rgba(255,255,255,.95) 96%, transparent 100%) 0 100%/104px 28px repeat-x,
+    radial-gradient(ellipse 76px 26px at 50% 100%, rgba(255,255,255,.8) 96%, transparent 100%) 46px 100%/150px 36px repeat-x;
+  filter:drop-shadow(0 -1px 3px rgba(150,100,130,.3));
+}
+[data-theme="dark"][data-mua="giang-sinh"] .gate::after{opacity:.2}
+/* điểm nhấn đỏ Giáng sinh cho nút chính, nhãn Mới, nút đang chọn */
+[data-mua="giang-sinh"] .btn-primary,
+[data-mua="giang-sinh"] .tc-links .visit,
+[data-mua="giang-sinh"] .review-send,
+[data-mua="giang-sinh"] .chip.on,
+[data-mua="giang-sinh"] .sap-nut.on,
+[data-mua="giang-sinh"] .bxh-tab.on,
+[data-mua="giang-sinh"] .nhan-moi,
+[data-mua="giang-sinh"] .tag.tag-moi{background:linear-gradient(120deg,#ec4d6c,#c8173e)}
+[data-mua="giang-sinh"] .btn-primary,
+[data-mua="giang-sinh"] .tc-links .visit{box-shadow:0 8px 24px rgba(200,23,62,.32)}
+[data-mua="giang-sinh"] .accent{background:linear-gradient(118deg,#d81e47 10%,#f0729a 85%);-webkit-background-clip:text;background-clip:text}
+/* viền sọc kẹo gậy hiện trên đầu thẻ khi rê chuột */
+[data-mua="giang-sinh"] .card::before{height:3px;background:repeating-linear-gradient(45deg,#e0284f 0 6px,#fff 6px 12px)}
+/* logo người tuyết ở cổng đung đưa nhẹ như quả châu treo trên nơ */
+[data-mua="giang-sinh"] .hero-art img{transform-origin:50% 6%;animation:dungDuaNhe 3.2s ease-in-out infinite alternate}
+@keyframes dungDuaNhe{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* màn chờ khi bấm Dạo vườn: nằm trên cổng, dưới lớp tuyết */
+.man-cho{
+  position:fixed;inset:0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:24px;text-align:center;
+  background:inherit;
+  transition:opacity .5s ease;
+}
+.man-cho.tat{opacity:0;pointer-events:none}
+.man-cho-anh{
+  width:min(250px,62vw);height:auto;
+  transform-origin:50% 6%;animation:dungDua 1.2s ease-in-out infinite alternate;
+  filter:drop-shadow(0 12px 22px rgba(120,40,70,.2));
+}
+@keyframes dungDua{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.man-cho-chu{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--head)}
+.man-cho-thanh{width:min(200px,56vw);height:7px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.man-cho-thanh span{display:block;height:100%;border-radius:999px;background:linear-gradient(120deg,#ec4d6c,#c8173e);transform:scaleX(0);transform-origin:left;animation:dayThanh linear forwards}
+@keyframes dayThanh{to{transform:scaleX(1)}}
+[data-theme="dark"] .man-cho-thanh{background:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion: reduce){
+  [data-mua="giang-sinh"] .topbar::before,
+  [data-mua="giang-sinh"] .topbar::after,
+  [data-mua="giang-sinh"] .hero-art img,
+  .man-cho-anh{animation:none}
+}
 </style>
 <script>
 document.documentElement.classList.add('js');
 try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
+/* [GIÁNG SINH] theme Giáng sinh (tuyết rơi, nền caro đỏ xanh, người tuyết cherry, dây đèn) tự bật mỗi năm
+   từ ngày GS_TU tới hết ngày GS_DEN (ngày/tháng). Muốn tắt hẳn thì đổi GS_BAT thành false.
+   GS_CHO: màn chờ người tuyết khi bấm Dạo vườn dài bao lâu, tính bằng mili giây (2600 = 2,6 giây; 0 = tắt màn chờ). */
+var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
+(function(){
+  if(!GS_BAT) return;
+  function doi(s){ var p = s.split('/'); return Number(p[1]) * 100 + Number(p[0]); }
+  var d = new Date(), nay = (d.getMonth() + 1) * 100 + d.getDate(), tu = doi(GS_TU), den = doi(GS_DEN);
+  if(tu <= den ? (nay >= tu && nay <= den) : (nay >= tu || nay <= den)) document.documentElement.setAttribute('data-mua', 'giang-sinh');
+})();
 </script>
 </head>
 <body>
@@ -750,9 +887,18 @@ try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElemen
   <!-- [TÊN TRANG] tên hiển thị giữa trang -->
   <h1 class="reveal">Vườn <span class="accent">Anh&nbsp;Đào</span><br>của Sherry</h1>
 
-  <!-- [ẢNH] ảnh thương hiệu: nhớ upload kèm file sherry-cherry.png cùng thư mục -->
+  <!-- [ẢNH] ảnh thương hiệu: nhớ upload kèm file sherry-cherry.png cùng thư mục.
+       Mùa Giáng sinh tự đổi sang nguoi-tuyet-cherry.webp; thiếu file đó thì tự quay về ảnh thường -->
   <div class="hero-art reveal">
-    <img src="sherry-cherry.png" alt="Sherry Cherry, chiếc nơ hồng và đôi quả anh đào" fetchpriority="high" onerror="this.parentElement.style.display='none'">
+    <img id="anhCong" alt="Sherry Cherry, chiếc nơ hồng và đôi quả anh đào" fetchpriority="high"
+      onerror="if(this.src.indexOf('sherry-cherry.png') < 0){ this.src = 'sherry-cherry.png'; } else { this.parentElement.style.display = 'none'; }">
+    <script>
+      (function(a){
+        var gs = document.documentElement.getAttribute('data-mua') === 'giang-sinh';
+        a.src = gs ? 'nguoi-tuyet-cherry.webp' : 'sherry-cherry.png';
+        if(gs) a.alt = 'Người tuyết đội mũ Noel ngồi giữa đôi quả anh đào treo trên nơ hồng';
+      })(document.getElementById('anhCong'));
+    </script>
   </div>
 
   <div class="cta reveal">
@@ -1597,6 +1743,13 @@ try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElemen
   </div>
 </div>
 
+<!-- [GIÁNG SINH] màn chờ khi bấm Dạo vườn: người tuyết cherry đung đưa vài giây rồi mở vườn. Sửa câu chữ ở dòng man-cho-chu -->
+<div class="man-cho is-hidden" id="manCho" role="status" aria-live="polite">
+  <img class="man-cho-anh" id="manChoAnh" alt="">
+  <p class="man-cho-chu">Đang mở cổng vườn…</p>
+  <div class="man-cho-thanh"><span></span></div>
+</div>
+
 <!-- nút bật/tắt chế độ Trăng Máu, thả nổi góc dưới trái ở mọi màn -->
 <button class="theme-toggle" type="button" title="Bật chế độ Trăng Máu">🌙</button>
 
@@ -1605,7 +1758,7 @@ try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElemen
    CẤU HÌNH
    ════════════════════════════════════════════════════════════════ */
 /* Link Web App của Google Sheet sổ lưu bút và review */
-var REVIEW_API = "https://script.google.com/macros/s/AKfycbz0kDEx7MFNfPfVbWROCxKC0di5cu7WBlSQ1QDp31k-R6zJvEf009o2r9ZApSxnxLPlpw/exec";
+var REVIEW_API = "https://script.google.com/macros/s/AKfycbzGfYuvLL7sDNam2tU9mU0JZf-pn3JcFmhk-IGOTHs-Fm2v9GL2JkjkVLw3ZU2vH3VXVg/exec";
 /* Ngăn chứa số tym, lượt ghé, lượt khách trên Abacus. Đổi là mất hết số cũ. */
 var NGAN_DEM = 'VuonAnhDaoCuaSherry.github.io';
 /* true: đồng ý 21+ một lần thì máy đó không bị hỏi lại với chồng đó. false: lần nào bấm cũng hỏi */
@@ -1683,22 +1836,41 @@ function quaCherry(chu){
 })();
 
 /* ════════════════════════════════════════════════════════════════
-   MƯA CHERRY
+   MƯA CHERRY (mùa Giáng sinh thì thành tuyết rơi)
    ════════════════════════════════════════════════════════════════ */
 (function(){
   var lop = $('drops');
   if(!lop || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var dem = window.innerWidth < 560 ? 8 : 14;
+  var tuyet = document.documentElement.getAttribute('data-mua') === 'giang-sinh';
+  var hep = window.innerWidth < 560;
+  var dem = tuyet ? (hep ? 26 : 40) : (hep ? 8 : 14);
   for(var i = 0; i < dem; i++){
     var p = document.createElement('span');
-    var co = 6 + Math.random() * 7;
-    p.className = 'drop';
-    p.style.width = co + 'px';
-    p.style.height = co + 'px';
+    var co;
+    if(tuyet){
+      p.className = 'tuyet';
+      if(i % 6 === 0){                       /* cứ 6 hạt có 1 bông tuyết hình ❄ */
+        p.className = 'tuyet bong';
+        p.textContent = '❄';
+        p.style.fontSize = (11 + Math.random() * 7) + 'px';
+      } else {
+        co = 3.5 + Math.random() * 5;
+        p.style.width = co + 'px';
+        p.style.height = co + 'px';
+      }
+      p.style.opacity = (0.50 + Math.random() * 0.40).toFixed(2);
+      p.style.animationDuration = (9 + Math.random() * 11) + 's';
+      p.style.animationDelay = (-Math.random() * 20) + 's';
+    } else {
+      co = 6 + Math.random() * 7;
+      p.className = 'drop';
+      p.style.width = co + 'px';
+      p.style.height = co + 'px';
+      p.style.opacity = (0.30 + Math.random() * 0.30).toFixed(2);
+      p.style.animationDuration = (12 + Math.random() * 12) + 's';
+      p.style.animationDelay = (-Math.random() * 24) + 's';
+    }
     p.style.left = (Math.random() * 100) + 'vw';
-    p.style.opacity = (0.30 + Math.random() * 0.30).toFixed(2);
-    p.style.animationDuration = (12 + Math.random() * 12) + 's';
-    p.style.animationDelay = (-Math.random() * 24) + 's';
     lop.appendChild(p);
   }
 })();
@@ -2131,11 +2303,14 @@ var Review = (function(){
     if(!REVIEW_API) return Promise.resolve(null);
     if(cache && !lamMoi && Date.now() - lucTai < 60000) return Promise.resolve(cache);
     if(dangTai) return dangTai;
-    dangTai = fetch(REVIEW_API)
+    /* Google Sheet trả chậm quá 20 giây thì thôi chờ, báo lỗi thay vì treo chữ "Đang tải" mãi */
+    var ngat = window.AbortController ? new AbortController() : null;
+    var hen = ngat && setTimeout(function(){ ngat.abort(); }, 20000);
+    dangTai = fetch(REVIEW_API, ngat ? { signal: ngat.signal } : {})
       .then(function(r){ return r.json(); })
       .then(function(d){ cache = Array.isArray(d) ? d : (d.rows || []); lucTai = Date.now(); return cache; })
       .catch(function(){ return cache; })
-      .then(function(kq){ dangTai = null; return kq; });
+      .then(function(kq){ clearTimeout(hen); dangTai = null; return kq; });
     return dangTai;
   }
   function muc(r, hienNguoiNhan){
@@ -2472,6 +2647,37 @@ var DieuHuong = (function(){
   window.addEventListener('hashchange', dieuHuong);
   dieuHuong();
   return dieuHuong;
+})();
+
+/* ════════════════════════════════════════════════════════════════
+   [GIÁNG SINH] MÀN CHỜ: bấm Dạo vườn thì người tuyết cherry đung đưa GS_CHO mili giây rồi mới mở vườn.
+   Mỗi phiên chỉ hiện một lần; bấm vào màn chờ là vào vườn luôn. Máy bật giảm chuyển động thì bỏ qua.
+   ════════════════════════════════════════════════════════════════ */
+(function(){
+  var nut = document.querySelector('#gate a[href="#garden"]'), man = $('manCho');
+  if(!nut || !man) return;
+  nut.addEventListener('click', function(e){
+    var daXem = false;
+    try { daXem = !!sessionStorage.getItem('sherry-man-cho'); } catch(loi){}
+    if(document.documentElement.getAttribute('data-mua') !== 'giang-sinh' || !GS_CHO || daXem ||
+       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('sherry-man-cho', '1'); } catch(loi){}
+    var anh = $('anhCong');
+    $('manChoAnh').src = anh.currentSrc || anh.src;
+    man.querySelector('.man-cho-thanh span').style.animationDuration = GS_CHO + 'ms';
+    man.classList.remove('is-hidden', 'tat');
+    var xong = false;
+    function vao(){
+      if(xong) return;
+      xong = true;
+      location.hash = '#garden';
+      man.classList.add('tat');
+      setTimeout(function(){ man.classList.add('is-hidden'); }, 520);
+    }
+    setTimeout(vao, GS_CHO);
+    man.onclick = vao;
+  });
 })();
 
 /* đếm tym cả vườn theo thứ tự đang xếp: thẻ đầu có số trước, thường xong từ lúc khách còn đứng ở cổng */
