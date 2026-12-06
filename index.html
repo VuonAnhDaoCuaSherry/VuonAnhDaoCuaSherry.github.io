@@ -25,7 +25,10 @@
     [SẮP XẾP]        thanh sắp xếp Mới nhất / Nhiều tym
     [GIỚI THIỆU]     đoạn giới thiệu Sherry
     [GIÁNG SINH]     bật tắt theme Giáng sinh, đổi ngày, độ dài màn chờ (thẻ script ngay dưới phần CSS).
-                     Cần 2 file cùng thư mục với index.html: caro-giang-sinh.jpg và nguoi-tuyet-cherry.webp
+                     Cần 2 file cùng thư mục với index.html: nen-keo-gay.jpg và nguoi-tuyet-cherry.webp
+    [NỀN GIÁNG SINH] ảnh nền Giáng sinh, cỡ ô lặp, độ dày lớp voan trắng (mục 17 trong CSS)
+    [THƯƠNG VƯỜN]    nút tròn góc trên bên phải và khung lời nhắn gửi người thương vườn
+    [ỦNG HỘ]         mã QR ủng hộ trong khung đó. Ảnh QR để cùng thư mục với index.html, tên qr-sherry.png
     CẤU HÌNH         đầu khối mã lệnh ở cuối file: link Google Sheet review, cảnh báo 21+, số ngày giữ nhãn Mới
 
   [THÊM CHỒNG] Copy khối mẫu này, dán vào ngay dưới dòng <div class="grid" id="grid">, rồi sửa:
@@ -57,6 +60,7 @@
     data-link         link vào bot. Nút mặc định ghi "Gặp chồng liền".
     data-link-label   đổi chữ trên nút thứ nhất, ví dụ "Bản BG".
     data-link2        link thứ hai (ví dụ bản BL), kèm data-link2-label để đặt chữ cho nút.
+    data-link3        link thứ ba (ví dụ bản cũ), kèm data-link3-label để đặt chữ cho nút.
     data-21           gắn vào chồng cần hỏi xác nhận 21+ trước khi mở link. Không cần giá trị.
     data-clickkey     đổi sang tên mới (ví dụ khiem-2) để đếm lại lượt ghé của riêng chồng đó từ 0.
     data-platform     chỉ ghi khi bot không nằm trên Google AI Studio.
@@ -750,13 +754,16 @@ html[data-mua="giang-sinh"]:not([data-theme="dark"]) .tuyet{box-shadow:0 0 0 1px
 html[data-mua="giang-sinh"]:not([data-theme="dark"]) .tuyet.bong{box-shadow:none;text-shadow:0 0 1px rgba(150,90,120,.9), 0 0 5px rgba(150,90,120,.5)}
 /* tuyết rơi phủ trước nội dung nhưng vẫn bấm xuyên qua được */
 [data-mua="giang-sinh"] .drops{z-index:2}
-/* nền caro đỏ xanh (file caro-giang-sinh.jpg). Số .5 là độ dày lớp voan trắng: cao hơn thì caro nhạt hơn */
+/* [NỀN GIÁNG SINH] đổi nền chỉ cần sửa dòng ngay dưới:
+   --nen-gs là file ảnh nền, --co-gs là cỡ ô lặp trên máy tính, --co-gs-dt là cỡ ô lặp trên điện thoại,
+   --voan-gs là độ dày lớp voan trắng ban ngày (cao hơn thì nền nhạt hơn, chữ dễ đọc hơn) */
+html[data-mua="giang-sinh"]{--nen-gs:url('nen-keo-gay.jpg');--co-gs:275px 350px;--co-gs-dt:220px 280px;--voan-gs:.6}
 html[data-mua="giang-sinh"]:not([data-theme="dark"]) body{
   background-image:
     radial-gradient(900px 540px at 50% -8%, rgba(255,255,255,.5), transparent 63%),
-    linear-gradient(rgba(255,252,250,.5), rgba(255,252,250,.5)),
-    url('caro-giang-sinh.jpg');
-  background-size:auto, auto, 100px 102px;
+    linear-gradient(rgba(255,252,250,var(--voan-gs)), rgba(255,252,250,var(--voan-gs))),
+    var(--nen-gs);
+  background-size:auto, auto, var(--co-gs);
 }
 html[data-mua="giang-sinh"][data-theme="dark"] body{
   background-image:
@@ -764,16 +771,15 @@ html[data-mua="giang-sinh"][data-theme="dark"] body{
     radial-gradient(820px 620px at -8% 30%, rgba(110,18,45,.34), transparent 56%),
     radial-gradient(760px 580px at 108% 82%, rgba(150,25,60,.30), transparent 58%),
     linear-gradient(rgba(21,12,16,.86), rgba(21,12,16,.86)),
-    url('caro-giang-sinh.jpg');
-  background-size:auto, auto, auto, auto, 100px 102px;
+    var(--nen-gs);
+  background-size:auto, auto, auto, auto, var(--co-gs);
 }
-/* chữ nằm thẳng trên nền caro: viền sáng mờ cho dễ đọc */
+/* chữ nằm thẳng trên nền: viền sáng mờ cho dễ đọc */
 html[data-mua="giang-sinh"]:not([data-theme="dark"]) :is(.overline,.gate-hint,.sec-head,.bot-count,.sap-nhan,.about-text,.footer,.tim-trong){
   text-shadow:0 0 6px rgba(255,252,250,.95), 0 0 2px rgba(255,252,250,.95);
 }
 @media (max-width:600px){
-  html[data-mua="giang-sinh"]:not([data-theme="dark"]) body{background-size:auto, auto, 72px 73px}
-  html[data-mua="giang-sinh"][data-theme="dark"] body{background-size:auto, auto, auto, auto, 72px 73px}
+  html[data-mua="giang-sinh"]{--co-gs:var(--co-gs-dt)}
 }
 /* thanh đầu: nền trắng kem, dây đèn nhấp nháy ngay dưới mép */
 html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255,252,249,.94)}
@@ -849,11 +855,62 @@ html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255
   [data-mua="giang-sinh"] .hero-art img,
   .man-cho-anh{animation:none}
 }
+/* ════════════════════ 18. [THƯƠNG VƯỜN] NÚT TRÒN GÓC TRÊN BÊN PHẢI + KHUNG LỜI NHẮN, ỦNG HỘ ════════════════════ */
+/* nút tròn nhỏ hơn nút sáng tối một chút, thả nổi góc trên bên phải; vào vườn thì nằm ngay dưới thanh đầu */
+.thuong-mo{
+  position:fixed;top:18px;right:18px;z-index:30;
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);
+  font-size:1rem;line-height:1;
+  box-shadow:0 6px 18px rgba(120,40,80,.2);
+  transition:transform .3s ease, border-color .3s ease;
+}
+.thuong-mo:hover{border-color:var(--rose);transform:translateY(-2px)}
+.gate.is-hidden ~ .thuong-mo{top:calc(var(--cao-topbar, 55px) + 16px)}
+[data-theme="dark"] .thuong-mo{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.thuong-box{max-width:480px;overflow-y:auto;padding-bottom:22px}
+.thuong-box > *{flex-shrink:0}
+.thuong-box [hidden]{display:none}
+.thuong-head{padding:28px 30px 4px;text-align:center}
+.thuong-head h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.6rem;color:var(--head);margin-bottom:8px}
+.thuong-head p{font-size:.9rem;color:var(--muted)}
+.thuong-ds{list-style:none;margin:14px 22px 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.thuong-ds li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid var(--line)}
+.thuong-icon{font-size:1.2rem;line-height:1.4}
+.thuong-ds b{display:block;font-weight:600;font-size:.92rem;color:var(--head);margin-bottom:3px}
+.thuong-ds p{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.thuong-ds a,.thuong-link{color:var(--rose-deep);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.thuong-link{padding:0;border:none;background:none;cursor:pointer;font:inherit;font-weight:500}
+.thuong-du{margin:16px 26px 0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--head)}
+.ung-ho-nut{
+  align-self:center;margin-top:14px;padding:7px 16px;cursor:pointer;
+  border:1px dashed var(--line);border-radius:999px;background:transparent;
+  font-family:inherit;font-size:.78rem;color:var(--muted);
+  transition:color .25s ease, border-color .25s ease;
+}
+.ung-ho-nut:hover,.ung-ho-nut[aria-expanded="true"]{color:var(--rose-deep);border-color:var(--rose)}
+.ung-ho-nut span{display:inline-block;transition:transform .25s ease}
+.ung-ho-nut[aria-expanded="true"] span{transform:rotate(180deg)}
+.ung-ho{margin:14px 22px 0;padding:18px 18px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,247,250,.85);text-align:center;animation:pop .3s ease}
+.ung-ho p{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.ung-ho-qr{display:block;width:100%;max-width:230px;height:auto;margin:14px auto;padding:10px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(77,43,57,.12)}
+.ung-ho .ung-ho-loi{margin:14px 0;color:var(--muted)}
+.ung-ho .ung-ho-nho{margin-top:6px;font-size:.76rem;color:var(--muted)}
+.ung-ho .ung-ho-cam-on{margin-top:12px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;color:var(--head)}
+[data-theme="dark"] .thuong-ds li{background:rgba(255,255,255,.04)}
+[data-theme="dark"] .ung-ho{background:rgba(255,255,255,.05)}
+[data-theme="dark"] .ung-ho-qr{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+@media (max-width:600px){
+  .thuong-mo{top:14px;right:14px}
+  .thuong-head{padding:26px 22px 4px}
+  .thuong-ds,.ung-ho{margin-left:14px;margin-right:14px}
+}
 </style>
 <script>
 document.documentElement.classList.add('js');
 try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
-/* [GIÁNG SINH] theme Giáng sinh (tuyết rơi, nền caro đỏ xanh, người tuyết cherry, dây đèn) tự bật mỗi năm
+/* [GIÁNG SINH] theme Giáng sinh (tuyết rơi, nền kẹo gậy, người tuyết cherry, dây đèn) tự bật mỗi năm
    từ ngày GS_TU tới hết ngày GS_DEN (ngày/tháng). Muốn tắt hẳn thì đổi GS_BAT thành false.
    GS_CHO: màn chờ người tuyết khi bấm Dạo vườn dài bao lâu, tính bằng mili giây (2600 = 2,6 giây; 0 = tắt màn chờ). */
 var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
@@ -1703,6 +1760,45 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
   </div>
 </div>
 
+<!-- [THƯƠNG VƯỜN] khung lời nhắn gửi, bên trong có nút nhỏ mở mã QR ủng hộ -->
+<div class="modal is-hidden" id="thuongOverlay">
+  <div class="modal-box thuong-box" role="dialog" aria-modal="true" aria-labelledby="thuongTitle">
+    <button class="modal-close" type="button" aria-label="Đóng">✕</button>
+    <div class="thuong-head">
+      <h3 id="thuongTitle">Gửi người thương vườn 🍒</h3>
+      <p>Nếu bạn thương Sherry và mấy anh chồng trong vườn, đây là vài việc nhỏ bạn có thể làm:</p>
+    </div>
+    <ul class="thuong-ds">
+      <li>
+        <span class="thuong-icon">💌</span>
+        <div>
+          <b>Kể Sherry nghe cảm nhận của bạn</b>
+          <p>Thích chồng nào, chồng nào còn chưa ổn, chỗ nào bị lỗi, bạn cứ nói thẳng. Viết vào <button class="thuong-link" type="button" id="thuongSoLuuBut">Sổ lưu bút</button> ngay trên trang này, hoặc nhắn riêng cho Sherry qua <a href="https://www.facebook.com/profile.php?id=61582234705602" target="_blank" rel="noopener">Facebook</a> hay <a href="https://discord.gg/nmnHydch33" target="_blank" rel="noopener">Discord</a> đều được.</p>
+        </div>
+      </li>
+      <li>
+        <span class="thuong-icon">🌸</span>
+        <div>
+          <b>Giới thiệu vườn cho bạn bè</b>
+          <p>Gửi trang này cho đứa bạn cùng gu, hay nhắc tên vườn trong nhóm RP bạn hay lui tới. Có thêm người biết tới mấy anh chồng là Sherry có thêm động lực trồng tiếp.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="thuong-du">Chỉ vậy thôi là đủ để Sherry vui lắm rồi.</p>
+
+    <!-- [ỦNG HỘ] ảnh QR để cùng chỗ với index.html, tên file đúng như data-src. Ảnh chỉ tải khi khách bấm mở -->
+    <button class="ung-ho-nut" type="button" id="ungHoNut" aria-expanded="false" aria-controls="ungHo">💧 Còn nếu muốn tưới cho vườn chút nước <span aria-hidden="true">▾</span></button>
+    <div class="ung-ho" id="ungHo" hidden>
+      <p>Nếu bạn muốn ủng hộ Sherry thêm một chút thì đây là mã QR. Một ly trà sữa hay nhiều hơn đều được, bao nhiêu Sherry cũng quý.</p>
+      <img class="ung-ho-qr" id="ungHoQr" data-src="qr-sherry.png" alt="Mã QR ủng hộ Sherry">
+      <p class="ung-ho-loi" id="ungHoLoi" hidden>Mã QR đang được cập nhật, bạn ghé lại sau nha.</p>
+      <p class="ung-ho-nho">Đang xem bằng điện thoại thì chụp màn hình lại, rồi mở app ngân hàng hoặc ví điện tử, chọn quét mã từ ảnh.</p>
+      <p class="ung-ho-nho">Muốn Sherry biết để cảm ơn thì ghi tên bạn vào nội dung chuyển khoản, còn muốn giấu tên thì ghi gì cũng được.</p>
+      <p class="ung-ho-cam-on">Cảm ơn bạn đã thương vườn 🍒</p>
+    </div>
+  </div>
+</div>
+
 <!-- khung SỔ LƯU BÚT & REVIEW -->
 <div class="modal is-hidden" id="reviewOverlay">
   <div class="modal-box review-box" role="dialog" aria-modal="true" aria-label="Sổ lưu bút và review">
@@ -1754,6 +1850,8 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
 
 <!-- nút bật/tắt chế độ Trăng Máu, thả nổi góc dưới trái ở mọi màn -->
 <button class="theme-toggle" type="button" title="Bật chế độ Trăng Máu">🌙</button>
+<!-- [THƯƠNG VƯỜN] nút tròn nhỏ góc trên bên phải, mở khung lời nhắn gửi và mã QR ủng hộ -->
+<button class="thuong-mo" type="button" id="thuongOpen" title="Góc nhỏ cho người thương vườn" aria-label="Góc nhỏ cho người thương vườn">💝</button>
 
 <script>
 /* ════════════════════════════════════════════════════════════════
@@ -2056,7 +2154,7 @@ var DuLieu = (function(){
     var tenTag = tags.map(function(t){ return t.chu; });
     tags.forEach(function(t){ if(!t.nguoiLon && tatCaTag.indexOf(t.chu) < 0) tatCaTag.push(t.chu); });
     var links = [];
-    [['data-link', 'data-link-label', 'Gặp chồng liền'], ['data-link2', 'data-link2-label', 'Bản 2']].forEach(function(a){
+    [['data-link', 'data-link-label', 'Gặp chồng liền'], ['data-link2', 'data-link2-label', 'Bản 2'], ['data-link3', 'data-link3-label', 'Bản 3']].forEach(function(a){
       var url = (the.getAttribute(a[0]) || '').trim();
       if(url) links.push({ url: url, nhan: the.getAttribute(a[1]) || a[2] });
     });
@@ -2680,6 +2778,44 @@ var DieuHuong = (function(){
     setTimeout(vao, GS_CHO);
     man.onclick = vao;
   });
+})();
+
+/* ════════════════════════════════════════════════════════════════
+   [THƯƠNG VƯỜN] nút tròn góc trên bên phải: mở khung lời nhắn gửi + mã QR ủng hộ.
+   Ảnh QR chỉ tải khi khách bấm mở phần ủng hộ.
+   ════════════════════════════════════════════════════════════════ */
+(function(){
+  var hop = $('thuongOverlay'), nutMo = $('thuongOpen'), nut = $('ungHoNut'), ungHo = $('ungHo'), qr = $('ungHoQr');
+  if(!hop || !nutMo) return;
+  function hienQr(){ if(!ungHo.hidden) ungHo.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  /* trong vườn: đo chiều cao thanh đầu để nút tròn nằm ngay bên dưới, kể cả khi thanh đầu xuống hai dòng */
+  function datCho(){
+    var tb = document.querySelector('.topbar');
+    if(tb && tb.offsetHeight) document.documentElement.style.setProperty('--cao-topbar', tb.offsetHeight + 'px');
+  }
+  window.addEventListener('hashchange', datCho);
+  window.addEventListener('resize', datCho);
+  datCho();
+  nutMo.addEventListener('click', function(){
+    ungHo.hidden = true;
+    nut.setAttribute('aria-expanded', 'false');
+    Khung.mo(hop);
+    hop.querySelector('.modal-box').scrollTop = 0;
+  });
+  $('thuongSoLuuBut').addEventListener('click', function(){
+    Khung.dong(hop);
+    $('reviewOpen').click();
+  });
+  nut.addEventListener('click', function(){
+    var mo = ungHo.hidden;
+    ungHo.hidden = !mo;
+    nut.setAttribute('aria-expanded', mo ? 'true' : 'false');
+    if(!mo) return;
+    if(!qr.getAttribute('src')) qr.src = qr.getAttribute('data-src');
+    hienQr();
+  });
+  qr.addEventListener('load', hienQr);
+  qr.addEventListener('error', function(){ qr.hidden = true; $('ungHoLoi').hidden = false; });
 })();
 
 /* đếm tym cả vườn theo thứ tự đang xếp: thẻ đầu có số trước, thường xong từ lúc khách còn đứng ở cổng */
