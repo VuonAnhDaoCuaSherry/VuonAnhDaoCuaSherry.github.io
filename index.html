@@ -801,17 +801,22 @@ html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255
   animation-delay:-1.4s;
 }
 @keyframes denNhay{from{opacity:.3}to{opacity:1}}
-/* cổng vườn: bông tuyết hai bên dòng chào, bờ tuyết dưới chân */
+/* cổng vườn: bông tuyết hai bên dòng chào */
 [data-mua="giang-sinh"] .gate .overline::before{content:"❄ "}
 [data-mua="giang-sinh"] .gate .overline::after{content:" ❄"}
-[data-mua="giang-sinh"] .gate::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:36px;pointer-events:none;
+/* bờ tuyết dưới chân màn hình, ở cả cổng lẫn trong vườn: nằm trên nội dung, ngay dưới các nút nổi,
+   cuộn trang thì vẫn đứng yên ở chân màn hình. Bấm xuyên qua được.
+   Muốn tuyết cao hơn nữa thì tăng hai số 27px, 36px (độ cao hai lớp đụn tuyết) và các số 38px, 50px đi kèm */
+[data-mua="giang-sinh"] body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;z-index:29;height:50px;pointer-events:none;
   background:
-    radial-gradient(ellipse 52px 20px at 50% 100%, rgba(255,255,255,.95) 96%, transparent 100%) 0 100%/104px 28px repeat-x,
-    radial-gradient(ellipse 76px 26px at 50% 100%, rgba(255,255,255,.8) 96%, transparent 100%) 46px 100%/150px 36px repeat-x;
+    radial-gradient(ellipse 56px 27px at 50% 100%, rgba(255,255,255,.95) 96%, transparent 100%) 0 100%/112px 38px repeat-x,
+    radial-gradient(ellipse 82px 36px at 50% 100%, rgba(255,255,255,.8) 96%, transparent 100%) 50px 100%/164px 50px repeat-x;
   filter:drop-shadow(0 -1px 3px rgba(150,100,130,.3));
 }
-[data-theme="dark"][data-mua="giang-sinh"] .gate::after{opacity:.2}
+[data-theme="dark"][data-mua="giang-sinh"] body::after{opacity:.2}
+/* chừa chỗ cuối trang để dòng chữ cuối cùng không bị tuyết che */
+[data-mua="giang-sinh"] .footer{padding-bottom:84px}
 /* điểm nhấn đỏ Giáng sinh cho nút chính, nhãn Mới, nút đang chọn */
 [data-mua="giang-sinh"] .btn-primary,
 [data-mua="giang-sinh"] .tc-links .visit,
