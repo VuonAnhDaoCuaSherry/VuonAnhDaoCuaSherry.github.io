@@ -911,6 +911,25 @@ html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255
   .thuong-head{padding:26px 22px 4px}
   .thuong-ds,.ung-ho{margin-left:14px;margin-right:14px}
 }
+/* ════════════════════ 19. VỪA CHĂM LẠI, SỔ TAY NHẬP VAI, CÙNG VŨ TRỤ ════════════════════ */
+/* nhãn "Vừa chăm lại" màu xanh lá, để không lẫn với nhãn Mới */
+.nhan-moi.nhan-cham,.tag.tag-moi.tag-cham{background:linear-gradient(120deg,#8cbb79,#5a9764)}
+.nhan-moi.nhan-cham{letter-spacing:.04em}
+[data-theme="dark"] .tag.tag-moi{color:#fff}
+#tcFb{display:flex;flex-wrap:wrap;gap:0 10px}
+.vt-ds{display:flex;flex-wrap:wrap;gap:12px}
+.vt-the{
+  display:flex;align-items:center;gap:14px;flex:1 1 230px;max-width:340px;
+  padding:8px 16px 8px 8px;border-radius:16px;text-decoration:none;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);
+  transition:border-color .2s ease;
+}
+.vt-the:hover{border-color:var(--rose)}
+.vt-anh{position:relative;flex:0 0 54px;height:72px;border-radius:11px;overflow:hidden}
+.vt-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.vt-anh .phoi .seal{width:70%}
+.vt-ten{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.22rem;line-height:1.25;color:var(--head)}
+[data-theme="dark"] .vt-the{background:rgba(255,255,255,.04)}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -1033,8 +1052,9 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
     <div class="grid" id="grid">
 
       <!-- ─── Bot 30: Kỷ Trầm Ứng ─── -->      
-      <article class="card reveal" data-bot="kytramung" data-chu="U" data-img="hubby/kytramung.png" data-ngay="12/12/2026"
+      <article class="card reveal" data-bot="kytramung" data-chamlai="26/12/2026" data-chu="U" data-img="hubby/kytramung.png" data-ngay="12/12/2026"
         data-fb="https://www.facebook.com/share/r/1JTicKtxG1/"
+        data-sotay="l.facebook.com/l.php?u=https%3A%2F%2Fdocs.google.com%2Fdocument%2Fd%2F10Sqn3Wh6v0l5t4yfKHwGgoiX0dqXvfFM11Q3K1V1aOA%2F&h=AUD-GA_lAynNKT_RbswsSRgPVccodIjOIf02h6GApyLqhTym1JXH0lSeOxMEC6VMvwYkgu4nFRfqelW8ACHWWLnoJGt73Z60wL1t8-P-oGMRbJy_6OBrqaCsLRRHnrCEnQW4PQv8CVut0nc8--MjITJGlW-xZ7Qk&__tn__=R"        
         data-link="https://aistudio.google.com/prompts/1zVUiqnwXpbaOm-fsp0m6UrNZQvxpAMSE">
         <div class="tags">
           <span class="tag">Hiện đại</span>
@@ -1056,6 +1076,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       <!-- ─── Bot 29: Mạc Vĩnh Thuyên ─── -->
       <article class="card reveal" data-bot="macvinhthuyen" data-ngay="21/11/2026" data-chu="T" data-img="hubby/macvinhthuyen.jpg"        
         data-fb="https://www.facebook.com/share/p/1KjTUbWuYX/"
+        data-sotay="DÁN LINK SỔ TAY VÀO ĐÂY"
         data-link="https://aistudio.google.com/prompts/1EZlPl_0kQm9N5MVot3PolF6rg2I6BfDC">
         <div class="tags">
           <span class="tag">Nam Bộ Xưa</span>
@@ -1618,7 +1639,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 3: Trần Khắc Hữu ─── -->
-      <article class="card reveal" data-bot="trankhachuu" data-chu="H" data-img="hubby/tran_khac_huu.jpg"
+      <article class="card reveal" data-bot="trankhachuu" data-chamlai="04/12/2026" data-chu="H" data-img="hubby/tran_khac_huu.jpg"
         data-fb="https://www.facebook.com/share/p/1JAUrcTEXt/"
         data-link="https://aistudio.google.com/prompts/1HQIZPWkrOWZKF5GnW1T1X_GL4v0qxpJ9" data-link-label="Bản mới"
         data-link2="https://aistudio.google.com/prompts/1N0Fv_gOg2aRVNAtpoKMWyvDKxkGTedMh" data-link2-label="Bản mới (siết thoại)"
@@ -2210,8 +2231,68 @@ var DuLieu = (function(){
   return { ds: ds, tags: tatCaTag, tim: function(k){ return theoKhoa[k] || null; } };
 })();
 
+/* ════════════════════════════════════════════════════════════════
+   VỪA CHĂM LẠI, SỔ TAY NHẬP VAI, CÙNG VŨ TRỤ
+     [VỪA CHĂM LẠI] viết lại bot cũ thì thêm data-chamlai="24/12/2026" vào thẻ của chồng đó. Thẻ mang nhãn
+                    "Vừa chăm lại" và đứng ngay sau các chồng Mới, hết SO_NGAY_MOI ngày thì tự về chỗ cũ.
+     [SỔ TAY]       thêm data-sotay="link sổ tay" vào thẻ thì trang chồng có nút Sổ tay nhập vai.
+     [CÙNG VŨ TRỤ]  bảng VU_TRU ngay dưới: mỗi dòng là tên nhóm và mã data-bot của các chồng trong nhóm.
+                    Chồng nào có tên trong bảng thì trang riêng tự hiện những người còn lại.
+   ════════════════════════════════════════════════════════════════ */
+var VU_TRU = [
+  { ten: 'Gia tộc Sterling', chong: ['arthursterling', 'dominicsterling', 'silassterling'] },
+  { ten: 'Nam Kỳ 1940', chong: ['trankhachuu', 'chauthaidinh', 'macvinhthuyen'] }
+];
+var PhanThem = (function(){
+  var homNay = new Date();
+  DuLieu.ds.forEach(function(c){
+    var ngay = docNgay(c.the.getAttribute('data-chamlai'));
+    c.soTay = (c.the.getAttribute('data-sotay') || '').trim();
+    c.chamLai = !!ngay && !c.moi && (homNay - ngay) / 86400000 < SO_NGAY_MOI;
+    if(!c.chamLai) return;
+    c.viTri = -ngay;   /* số âm nên đứng trước mọi chồng không có nhãn, ngày gần nhất trước */
+    var nhan = document.createElement('span');
+    nhan.className = 'nhan-moi nhan-cham';
+    nhan.textContent = 'Vừa chăm lại';
+    c.the.appendChild(nhan);
+  });
+
+  var khung = document.createElement('div');
+  khung.className = 'tc-khung is-hidden';
+  khung.innerHTML = '<h3 class="tc-muc">Cùng vũ trụ <span class="tc-dem"></span></h3>' +
+    '<p class="tc-phu">Mấy anh chồng này sống chung một thế giới, có khi bạn sẽ gặp anh này trong bot của anh kia.</p>' +
+    '<div class="vt-ds"></div>';
+  $('tcLore').parentNode.insertAdjacentElement('afterend', khung);
+
+  function veTrang(c){
+    if(c.chamLai) $('tcTags').insertAdjacentHTML('afterbegin', '<span class="tag tag-moi tag-cham">🌱 Vừa chăm lại</span>');
+    if(c.soTay) $('tcFb').insertAdjacentHTML('beforeend', '<a class="tc-fb" href="' + esc(c.soTay) + '" target="_blank" rel="noopener">📒 Sổ tay nhập vai</a>');
+    var tenNhom = [], quen = [];
+    VU_TRU.forEach(function(n){
+      if(n.chong.indexOf(c.khoa) < 0) return;
+      tenNhom.push(n.ten);
+      n.chong.map(DuLieu.tim).forEach(function(x){ if(x && x !== c && quen.indexOf(x) < 0) quen.push(x); });
+    });
+    khung.classList.toggle('is-hidden', !quen.length);
+    khung.querySelector('.tc-dem').textContent = tenNhom.join(', ');
+    var ds = khung.querySelector('.vt-ds');
+    ds.innerHTML = '';
+    quen.forEach(function(x){
+      var a = document.createElement('a'), ten = document.createElement('span');
+      a.className = 'vt-the';
+      a.href = '#garden/' + encodeURIComponent(x.khoa);
+      ten.className = 'vt-ten';
+      ten.textContent = x.tenChuan;
+      a.appendChild(khungAnh(x, 'vt-anh', true));
+      a.appendChild(ten);
+      ds.appendChild(a);
+    });
+  }
+  return { veTrang: veTrang };
+})();
+
 /* khung ảnh của chồng; chưa có ảnh (hoặc ảnh lỗi) thì hiện quả cherry */
-var anhHong = {};
+  var anhHong = {};
 function khungAnh(c, lop, taiCham){
   var khung = document.createElement('div');
   khung.className = lop;
@@ -2593,6 +2674,7 @@ var TrangChong = (function(){
       a.textContent = /facebook\.com|fb\.com|fb\.me/i.test(c.fb) ? '📖 Đọc full plot trên Facebook' : '📖 Đọc full plot';
       fb.appendChild(a);
     }
+    PhanThem.veTrang(c);
     $('tcNen').textContent = c.nenTang;
     $('tcNgay').textContent = c.ngay ? '🍒 Lên kệ ngày ' + inNgay(c.ngay) : '';
     $('tcLore').innerHTML = c.loreHTML || '<p>Lore đang được viết...</p>';
