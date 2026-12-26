@@ -8,28 +8,34 @@
   VƯỜN ANH ĐÀO CỦA SHERRY (Sherry Cherry) · index.html
 
   Ba màn:
-    · Cổng vườn ................ sherrycherrydtmt.github.io
-    · Danh sách chồng .......... sherrycherrydtmt.github.io/#garden
-    · Trang riêng từng chồng ... sherrycherrydtmt.github.io/#garden/khiem  (khiem là data-bot)
+    · Cổng vườn ................ vuonanhdaocuasherry.github.io
+    · Danh sách chồng .......... vuonanhdaocuasherry.github.io/#garden
+    · Trang riêng từng chồng ... vuonanhdaocuasherry.github.io/#garden/khiem  (khiem là data-bot)
   Bấm thẻ nào thì mở trang riêng của chồng đó: ảnh, lore, nút vào bot, review.
+
+  CÁC FILE NẰM CÙNG THƯ MỤC VỚI index.html:
+    · Ngày thường ... sherry-cherry.webp, caro-hong.png, qr-sherry.png
+    · Giáng sinh .... giang-sinh.css, giang-sinh.js, nguoi-tuyet-cherry.webp, nen-keo-gay.jpg
+    · Tết ........... tet.css, tet.js, de-con-cherry.webp, nen-tet-luoi.webp, canh-dao-tet.webp,
+                      tham-hoa-tet.webp, day-den-tet.webp, li-xi-tet.webp
+    · Ảnh chồng ..... trong thư mục hubby
 
   TÌM NHANH (Ctrl+F):
     [THÊM CHỒNG]     mẫu khối để thêm chồng mới, ngay bên dưới
     [TÊN TRANG]      tên trang hiện trên tab trình duyệt
-    [ẢNH]            ảnh thương hiệu sherry-cherry.png ở cổng vườn (mùa Giáng sinh dùng nguoi-tuyet-cherry.webp)
-    [NỀN CARO]       độ mờ và cỡ ô caro của nền
+    [ẢNH]            ảnh thương hiệu ở cổng vườn
+    [NỀN CARO]       ảnh nền ngày thường, độ mờ và cỡ ô
     [THẺ BOT]        độ đục khung thẻ
     [ẢNH CHỒNG]      tỉ lệ khung ảnh trên thẻ và trang chồng
+    [MÙA]            bật tắt theme Giáng sinh và Tết, đổi ngày, độ dài màn chờ (thẻ script ngay dưới phần CSS).
+                     Màu, nền, đồ trang trí của từng mùa sửa trong file css của mùa đó. Lời chúc trong bao lì xì ở tet.js
     [LINK FACEBOOK]  link trang Facebook ở cổng và cuối trang
     [LINK DISCORD]   link mời Discord ở cổng và cuối trang
-    [SẮP XẾP]        thanh sắp xếp Mới nhất / Nhiều tym
     [GIỚI THIỆU]     đoạn giới thiệu Sherry
-    [GIÁNG SINH]     bật tắt theme Giáng sinh, đổi ngày, độ dài màn chờ (thẻ script ngay dưới phần CSS).
-                     Cần 2 file cùng thư mục với index.html: nen-keo-gay.jpg và nguoi-tuyet-cherry.webp
-    [NỀN GIÁNG SINH] ảnh nền Giáng sinh, cỡ ô lặp, độ dày lớp voan trắng (mục 17 trong CSS)
     [THƯƠNG VƯỜN]    nút tròn góc trên bên phải và khung lời nhắn gửi người thương vườn
     [ỦNG HỘ]         mã QR ủng hộ trong khung đó. Ảnh QR để cùng thư mục với index.html, tên qr-sherry.png
-    CẤU HÌNH         đầu khối mã lệnh ở cuối file: link Google Sheet review, cảnh báo 21+, số ngày giữ nhãn Mới
+    CẤU HÌNH         đầu khối mã lệnh ở cuối file: link Google Sheet review, cảnh báo 21+, số ngày giữ nhãn Mới,
+                     [BẢNG LỌC] các nút lọc tag, [CÙNG VŨ TRỤ] những chồng sống chung một thế giới
 
   [THÊM CHỒNG] Copy khối mẫu này, dán vào ngay dưới dòng <div class="grid" id="grid">, rồi sửa:
 
@@ -53,10 +59,14 @@
     data-chu          chữ khắc trên quả cherry. Để trống thì quả cherry không có chữ.
     data-img          đường dẫn ảnh chồng, ví dụ hubby/khiem.jpg (ảnh để trong thư mục hubby trên repo).
                       Tên file phân biệt chữ hoa chữ thường: khiem.PNG và khiem.png là hai file khác nhau.
-                      Để trống thì hiện quả cherry. Ảnh dọc tỉ lệ 3:4 là vừa khung nhất.
+                      Để trống thì hiện quả cherry. Ảnh dọc tỉ lệ 3:4 là vừa khung nhất. Ảnh xuất từ AI thường nặng
+                      1-2 MB, nén xuống dưới 200 KB (webp hoặc jpg, rộng khoảng 900px) rồi hãy tải lên cho trang nhanh.
     data-ngay         ngày lên kệ, ghi dạng 25/10/2026. Trong 30 ngày kể từ ngày này thẻ tự mang nhãn "Mới"
                       và đứng đầu danh sách, hết hạn thì nhãn tự tắt. Muốn đổi số ngày thì sửa SO_NGAY_MOI.
+    data-chamlai      ngày vừa sửa lại bot, ghi dạng 26/12/2026. Trong 30 ngày thẻ mang nhãn "Vừa chăm lại" và đứng
+                      ngay sau các chồng Mới. Chồng còn đang Mới thì hiện cả hai nhãn.
     data-fb           link bài plot đầy đủ, Facebook hay Google Docs đều được. Để trống thì ẩn nút.
+    data-sotay        link sổ tay nhập vai. Chưa có link thì bỏ trống hoặc xóa luôn dòng này, nút sẽ không hiện.
     data-link         link vào bot. Nút mặc định ghi "Gặp chồng liền".
     data-link-label   đổi chữ trên nút thứ nhất, ví dụ "Bản BG".
     data-link2        link thứ hai (ví dụ bản BL), kèm data-link2-label để đặt chữ cho nút.
@@ -65,7 +75,8 @@
     data-clickkey     đổi sang tên mới (ví dụ khiem-2) để đếm lại lượt ghé của riêng chồng đó từ 0.
     data-platform     chỉ ghi khi bot không nằm trên Google AI Studio.
 
-    Tag 18+ và 21+ thêm class adult. Bộ lọc tự gom tag từ các thẻ, không tính tag adult.
+    Tag 18+ và 21+ thêm class adult. Các nút lọc ở đầu danh sách lấy theo bảng BANG_LOC trong phần CẤU HÌNH.
+    Tag không có trong bảng vẫn hiện trên thẻ, gõ vào ô tìm hay bấm vào tag trên trang chồng vẫn ra.
     Phần trong [ngoặc vuông] ở tên (ví dụ [LINK ĐANG KHÓA]) không tính khi khớp review,
     nên thêm hay bỏ phần đó không làm mất review. Sửa phần tên còn lại thì review cũ không hiện nữa.
 ═══════════════════════════════════════════════════════════════ -->
@@ -93,22 +104,31 @@
   --head:#4d2b39;
   --ink:#6d4a57;
   --muted:#ad8295;
+  --o:#fff;                              /* nền nút trắng và ô nhập chữ */
+  --nut:linear-gradient(120deg,#ef87ab,#df5e90);              /* nút đậm, nhãn Mới, mục đang chọn */
+  --bong:rgba(224,100,147,.35);          /* bóng dưới nút đậm */
+  --chu-mau:linear-gradient(118deg,#e06493 15%,#f08bb0 85%);  /* chữ Anh Đào ở cổng */
+  --tieu-de:'Cormorant Garamond',serif;  /* font tiêu đề và tên chồng */
   --radius:20px;
   --ti-le-anh:3/4;                       /* [ẢNH CHỒNG] tỉ lệ khung ảnh, rộng/cao. Muốn ảnh ngang thì đổi 4/3 */
+  /* [NỀN CARO] --nen là ảnh nền, --co-nen là cỡ ô lặp (điện thoại chỉnh ở mục 15).
+     --voan và --voan-toi là độ dày lớp voan phủ lên nền ban ngày và ban đêm: cao hơn thì nền mờ hơn, chữ dễ đọc hơn.
+     Tới mùa lễ thì file css của mùa đó đổi mấy số này. */
+  --nen:url('caro-hong.png');
+  --co-nen:100px 99px;
+  --voan:.45;
+  --voan-toi:.88;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   font-family:'Be Vietnam Pro',sans-serif;
   font-weight:300;
   background-color:var(--bg);
-  /* [NỀN CARO] ô caro là file caro-hong.png.
-     Lớp voan trắng phủ lên cho chữ dễ đọc: chỉnh số .45 (cao = caro mờ hơn).
-     Ô caro to nhỏ: chỉnh số 100px ở dòng background-size (điện thoại chỉnh ở mục 15). */
   background-image:
     radial-gradient(900px 540px at 50% -8%, rgba(255,255,255,.42), transparent 63%),
-    linear-gradient(rgba(255,251,253,.45), rgba(255,251,253,.45)),
-    url('caro-hong.png');
-  background-size:auto, auto, 100px 99px;
+    linear-gradient(rgba(255,251,253,var(--voan)), rgba(255,251,253,var(--voan))),
+    var(--nen);
+  background-size:auto, auto, var(--co-nen);
   color:var(--ink);
   line-height:1.75;
   overflow-x:hidden;
@@ -145,13 +165,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
 }
 .overline{font-size:.72rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--rose)}
 h1{
-  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-family:var(--tieu-de);font-weight:600;
   font-size:clamp(2.8rem, 9vw, 5.2rem);line-height:1.1;
   color:var(--head);margin:16px 0 14px;
 }
 .accent{
   font-style:italic;
-  background:linear-gradient(118deg,#e06493 15%,#f08bb0 85%);
+  background:var(--chu-mau);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 /* [ẢNH] khung ảnh thương hiệu */
@@ -160,16 +180,16 @@ h1{
 .btn{
   display:inline-flex;align-items:center;gap:9px;
   padding:12px 28px;border-radius:999px;
-  background:#fff;border:1px solid var(--line);
+  background:var(--o);border:1px solid var(--line);
   color:var(--head);text-decoration:none;font-size:.92rem;font-weight:500;cursor:pointer;
   transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 .btn:hover{transform:translateY(-2px);border-color:var(--rose)}
 .btn-primary{
-  background:linear-gradient(120deg,#ef87ab,#df5e90);border-color:transparent;
-  color:#fff;box-shadow:0 8px 24px rgba(224,100,147,.35);
+  background:var(--nut);border-color:transparent;
+  color:#fff;box-shadow:0 8px 24px var(--bong);
 }
-.btn-primary:hover{box-shadow:0 12px 30px rgba(224,100,147,.45)}
+.btn-primary:hover{box-shadow:0 12px 30px var(--bong)}
 /* nút Dạo vườn đứng riêng một hàng, to hơn nút thường một chút */
 .cta{margin-top:26px}
 .cta .btn{padding:14px 44px;font-size:1rem}
@@ -210,25 +230,27 @@ h1{
   border-bottom:1px solid rgba(222,178,96,.38);
 }
 .topbar-in{max-width:1040px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.06rem;color:var(--head);text-decoration:none}
+.brand{font-family:var(--tieu-de);font-weight:600;font-size:1.06rem;color:var(--head);text-decoration:none}
 .back{font-size:.84rem;font-weight:500;color:var(--rose-deep);text-decoration:none;white-space:nowrap;transition:color .2s ease}
 .back:hover{color:#a23260}
 
-/* nút bật/tắt chế độ Trăng Máu: một nút duy nhất, thả nổi góc dưới trái ở mọi màn */
-.theme-toggle{
-  position:fixed;left:18px;bottom:18px;z-index:30;
-  display:flex;align-items:center;justify-content:center;
-  width:46px;height:46px;border-radius:50%;cursor:pointer;
+/* hai nút tròn thả nổi ở mọi màn: sáng tối góc dưới trái, [THƯƠNG VƯỜN] góc trên phải (vào vườn thì nằm dưới thanh đầu) */
+.theme-toggle,.thuong-mo{
+  position:fixed;z-index:30;display:flex;align-items:center;justify-content:center;
+  padding:0;border-radius:50%;cursor:pointer;
   background:var(--card);border:1px solid var(--line);color:var(--head);
-  font-size:1.2rem;transition:all .3s ease;
-  box-shadow:0 8px 22px rgba(120,40,80,.22);
+  box-shadow:0 7px 20px rgba(120,40,80,.21);
+  transition:transform .3s ease, border-color .3s ease;
 }
-.theme-toggle:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-2px)}
+.theme-toggle{left:18px;bottom:18px;width:46px;height:46px;font-size:1.2rem}
+.thuong-mo{right:18px;top:18px;width:38px;height:38px;font-size:1rem;line-height:1}
+.gate.is-hidden ~ .thuong-mo{top:calc(var(--cao-topbar, 55px) + 16px)}
+.theme-toggle:hover,.thuong-mo:hover{border-color:var(--rose);transform:translateY(-2px)}
 
 /* ════════════════════ 5. DANH SÁCH: TIÊU ĐỀ, TÌM, LỌC, ĐẾM, SẮP XẾP ════════════════════ */
 .section{padding-top:74px;padding-bottom:74px}
 .sec-head{text-align:center;margin-bottom:38px}
-h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem,5vw,2.7rem);color:var(--head);margin:12px 0 8px}
+h2{font-family:var(--tieu-de);font-weight:600;font-size:clamp(1.9rem,5vw,2.7rem);color:var(--head);margin:12px 0 8px}
 
 /* [TÌM KIẾM] ô tìm chồng */
 .tim-hop{
@@ -253,19 +275,19 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 .tim-xoa:hover{background:rgba(224,100,147,.12)}
 .tim-trong{display:none;text-align:center;color:var(--muted);font-size:.95rem;padding:26px 0 8px}
 
-/* [BỘ LỌC] thanh lọc theo tag */
-.filter{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 36px}
-.filter.co-nut-gon{margin-bottom:12px}
-.filter.thu-gon{max-height:84px;overflow:hidden}
+/* [BỘ LỌC] thanh lọc theo tag: khi thu gọn chỉ hiện hàng đầu */
+.filter{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 12px}
+.filter.thu-gon .loc-nhan,.filter.thu-gon .loc-nhan ~ .chip{display:none}
+.loc-nhan{flex:0 0 100%;margin:8px 0 -2px;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .chip{
   font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:.04em;line-height:1.4;
   padding:8px 18px;border-radius:999px;cursor:pointer;
-  background:#fff;border:1px solid var(--line);color:var(--rose-deep);
+  background:var(--o);border:1px solid var(--line);color:var(--rose-deep);
   transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .chip:hover{transform:translateY(-1px);border-color:var(--rose)}
 .chip.on{
-  background:linear-gradient(120deg,#ef87ab,#df5e90);
+  background:var(--nut);
   border-color:transparent;color:#fff;
   box-shadow:0 6px 16px rgba(224,100,147,.30);
 }
@@ -280,7 +302,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 
 /* [ĐẾM BOT] */
 .bot-count{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-family:var(--tieu-de);font-style:italic;
   font-size:1.3rem;color:var(--muted);text-align:center;
   margin:-16px 0 34px;
 }
@@ -306,7 +328,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
   transition:background .2s ease, color .2s ease;
 }
 .sap-nut:hover{background:rgba(224,100,147,.1)}
-.sap-nut.on{background:linear-gradient(120deg,#ef87ab,#df5e90);color:#fff;cursor:default}
+.sap-nut.on{background:var(--nut);color:#fff;cursor:default}
 .sap-tt{font-size:.76rem;color:var(--muted)}
 .sap-tt:empty{display:none}
 
@@ -358,7 +380,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
   background:#fff;border:1px solid #f3c3d6;color:#c2547d;
 }
 .tag.adult{background:#ffe1ea;border-color:#f7b1c8;color:#cd3a6e}
-.card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.58rem;line-height:1.2;color:var(--head);margin-top:auto}
+.card h3{font-family:var(--tieu-de);font-weight:600;font-size:1.58rem;line-height:1.2;color:var(--head);margin-top:auto}
 /* tên chồng là link phủ cả thẻ: bấm chỗ nào trên thẻ cũng mở trang chồng */
 .card-link{text-decoration:none}
 .card-link::after{content:"";position:absolute;inset:0;z-index:1}
@@ -374,7 +396,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
   position:relative;z-index:2;
   display:inline-flex;align-items:center;gap:7px;
   padding:7px 15px;border-radius:999px;cursor:pointer;
-  background:#fff;border:1px solid var(--line);color:var(--rose-deep);
+  background:var(--o);border:1px solid var(--line);color:var(--rose-deep);
   font-family:inherit;font-size:.82rem;font-weight:500;
   transition:transform .2s ease, border-color .2s ease, background .2s ease;
 }
@@ -403,14 +425,15 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 .hook{font-size:.93rem}
 .lore{display:none}
 
-/* nhãn "Mới" góc trên thẻ, tự bật tắt theo data-ngay */
-.nhan-moi{
-  position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;
-  font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;
+/* nhãn "Mới", "Vừa chăm lại" góc trên thẻ, tự bật tắt theo data-ngay, data-chamlai */
+.nhan-ds{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.nhan{
+  font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;white-space:nowrap;
   padding:6px 11px;border-radius:999px;color:#fff;
-  background:linear-gradient(120deg,#ef87ab,#df5e90);
+  background:var(--nut);
   box-shadow:0 4px 12px rgba(205,90,135,.35);
 }
+.nhan-cham{background:linear-gradient(120deg,#8cbb79,#5a9764);letter-spacing:.04em}
 
 /* ════════════════════ 7. TRANG RIÊNG TỪNG CHỒNG ════════════════════ */
 .trang-chong{padding-top:38px;padding-bottom:84px;animation:fadeIn .35s ease}
@@ -424,13 +447,17 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 .tc-anh .phoi .seal{width:46%}
 .tc-thong-tin{flex:1;min-width:0;padding-top:4px}
 .tc-ten{
-  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-family:var(--tieu-de);font-weight:600;
   font-size:clamp(2.1rem,5.2vw,3.1rem);line-height:1.12;
   color:var(--head);margin:0 0 14px;
 }
 .tc-thong-tin .tags{margin-bottom:18px}
 .tc-thong-tin .tag{font-size:.7rem;padding:5px 12px}
-.tag.tag-moi{background:linear-gradient(120deg,#ef87ab,#df5e90);border-color:transparent;color:#fff}
+.tag.tag-moi{background:var(--nut);border-color:transparent;color:#fff}
+.tag.tag-cham{background:linear-gradient(120deg,#8cbb79,#5a9764)}
+/* bấm một tag thì về vườn, chỉ hiện những chồng có tag đó */
+#tcTags .tag:not(.tag-moi){cursor:pointer}
+#tcTags .tag:not(.tag-moi):hover{border-color:var(--rose)}
 .tc-so{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
 .tc-luot{font-size:.84rem;color:var(--rose-deep)}
 .tc-links{display:flex;flex-wrap:wrap;gap:10px}
@@ -438,11 +465,12 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
   display:inline-flex;align-items:center;gap:8px;
   padding:12px 24px;border-radius:999px;text-decoration:none;
   font-size:.92rem;font-weight:600;color:#fff;
-  background:linear-gradient(120deg,#ef87ab,#df5e90);
-  box-shadow:0 8px 22px rgba(224,100,147,.32);
+  background:var(--nut);
+  box-shadow:0 8px 22px var(--bong);
   transition:transform .2s ease, box-shadow .2s ease;
 }
-.tc-links .visit:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(224,100,147,.42)}
+.tc-links .visit:hover{transform:translateY(-2px);box-shadow:0 12px 28px var(--bong)}
+#tcFb{display:flex;flex-wrap:wrap;gap:0 10px}
 .tc-fb{
   display:inline-flex;align-items:center;gap:8px;margin-top:12px;
   padding:10px 18px;border-radius:999px;text-decoration:none;
@@ -459,7 +487,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
   background:var(--card-glass);border:1px solid var(--line);border-radius:22px;
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
 }
-.tc-muc{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;line-height:1.2;color:var(--head);margin-bottom:12px}
+.tc-muc{font-family:var(--tieu-de);font-weight:600;font-size:1.7rem;line-height:1.2;color:var(--head);margin-bottom:12px}
 .tc-dem{font-family:'Be Vietnam Pro',sans-serif;font-size:.85rem;font-weight:500;color:var(--muted);margin-left:4px}
 .tc-lore p{margin-bottom:14px;font-size:.98rem}
 .tc-lore p:last-child{margin-bottom:0}
@@ -474,6 +502,19 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
   transition:border-color .2s ease;
 }
 .tc-ke a:hover{border-color:var(--rose)}
+/* khung Cùng vũ trụ */
+.vt-ds{display:flex;flex-wrap:wrap;gap:12px}
+.vt-the{
+  display:flex;align-items:center;gap:14px;flex:1 1 230px;max-width:340px;
+  padding:8px 16px 8px 8px;border-radius:16px;text-decoration:none;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);
+  transition:border-color .2s ease;
+}
+.vt-the:hover{border-color:var(--rose)}
+.vt-anh{position:relative;flex:0 0 54px;height:72px;border-radius:11px;overflow:hidden}
+.vt-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.vt-anh .phoi .seal{width:70%}
+.vt-ten{font-family:var(--tieu-de);font-weight:600;font-size:1.22rem;line-height:1.25;color:var(--head)}
 
 /* ════════════════════ 8. KHUNG NỔI (bảng xếp hạng, sổ lưu bút) ════════════════════ */
 .modal{
@@ -495,7 +536,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 .modal-close{
   position:absolute;top:12px;right:12px;z-index:2;
   width:36px;height:36px;border-radius:50%;cursor:pointer;
-  background:#fff;border:1px solid var(--line);color:var(--rose-deep);
+  background:var(--o);border:1px solid var(--line);color:var(--rose-deep);
   font-size:.95rem;line-height:1;
 }
 @keyframes fadeIn{from{opacity:0}}
@@ -504,15 +545,15 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 /* ════════════════════ 9. BẢNG XẾP HẠNG ════════════════════ */
 .bxh-box{max-width:480px}
 .bxh-head{padding:26px 26px 6px;text-align:center}
-.bxh-head h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;color:var(--head);margin-bottom:14px}
+.bxh-head h3{font-family:var(--tieu-de);font-weight:600;font-size:1.7rem;color:var(--head);margin-bottom:14px}
 .bxh-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .bxh-tab{
   font-family:inherit;font-size:.82rem;font-weight:500;cursor:pointer;
   padding:8px 16px;border-radius:999px;
-  background:#fff;border:1px solid var(--line);color:var(--rose-deep);
+  background:var(--o);border:1px solid var(--line);color:var(--rose-deep);
   transition:background .2s ease, border-color .2s ease;
 }
-.bxh-tab.on{background:linear-gradient(120deg,#ef87ab,#df5e90);border-color:transparent;color:#fff}
+.bxh-tab.on{background:var(--nut);border-color:transparent;color:#fff}
 .bxh-note{margin-top:12px;font-size:.78rem;color:var(--muted);min-height:1px}
 .bxh-body{padding:6px 22px 24px;overflow-y:auto}
 .rank-row{
@@ -524,7 +565,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 }
 .rank-row:hover{border-color:var(--rose);transform:translateX(3px)}
 .rank-row.top1{background:linear-gradient(120deg,#fff3d6,#ffe6ef);border-color:#f3c98a}
-.rank-no{flex:0 0 30px;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.25rem;color:var(--rose-deep)}
+.rank-no{flex:0 0 30px;text-align:center;font-family:var(--tieu-de);font-weight:700;font-size:1.25rem;color:var(--rose-deep)}
 .rank-row .seal{width:40px;height:40px}
 .rank-anh{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:0 0 auto;border:1px solid var(--line)}
 .rank-name{flex:1;font-weight:500;color:var(--head);font-size:.96rem;line-height:1.3}
@@ -533,14 +574,14 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem
 /* ════════════════════ 10. SỔ LƯU BÚT VÀ REVIEW ════════════════════ */
 .review-box{max-width:520px;overflow-y:auto}
 .review-head{padding:26px 26px 4px;text-align:center}
-.review-head h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;color:var(--head);margin-bottom:6px}
+.review-head h3{font-family:var(--tieu-de);font-weight:600;font-size:1.7rem;color:var(--head);margin-bottom:6px}
 .review-sub{font-size:.86rem;color:var(--muted)}
 .review-form{padding:14px 26px 6px;display:flex;flex-direction:column}
 .review-l{font-size:.8rem;font-weight:500;color:var(--head);margin:12px 0 5px}
 .review-opt{font-weight:400;color:var(--muted)}
 .review-in{
   width:100%;padding:10px 14px;border-radius:12px;
-  border:1px solid var(--line);background:#fff;color:var(--head);
+  border:1px solid var(--line);background:var(--o);color:var(--head);
   font-family:inherit;font-size:.92rem;
 }
 textarea.review-in{resize:vertical;line-height:1.55}
@@ -548,11 +589,11 @@ textarea.review-in{resize:vertical;line-height:1.55}
 .review-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .review-send{
   margin-top:16px;padding:12px;border:none;border-radius:999px;cursor:pointer;
-  background:linear-gradient(120deg,#ef87ab,#df5e90);color:#fff;
+  background:var(--nut);color:#fff;
   font-family:inherit;font-size:.92rem;font-weight:600;
 }
 .tc-form .review-send{margin-top:2px}
-.review-send:hover{box-shadow:0 8px 22px rgba(224,100,147,.4)}
+.review-send:hover{box-shadow:0 8px 22px var(--bong)}
 .review-send:disabled{opacity:.6;cursor:default;box-shadow:none}
 .review-msg{margin-top:9px;font-size:.82rem;text-align:center;min-height:1px}
 .review-msg.ok{color:#3f9d6b}
@@ -561,10 +602,10 @@ textarea.review-in{resize:vertical;line-height:1.55}
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:16px 26px 8px;margin-top:6px;border-top:1px dashed #f1c5d7;
 }
-.review-list-head span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--head)}
+.review-list-head span{font-family:var(--tieu-de);font-style:italic;font-size:1.1rem;color:var(--head)}
 .review-filter{
   padding:6px 12px;border-radius:999px;border:1px solid var(--line);
-  background:#fff;color:var(--rose-deep);font-family:inherit;font-size:.8rem;
+  background:var(--o);color:var(--rose-deep);font-family:inherit;font-size:.8rem;
 }
 .review-list{padding:4px 26px 24px}
 .review-item{
@@ -612,273 +653,12 @@ textarea.review-in{resize:vertical;line-height:1.55}
 .tuoi-desau{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .tuoi-desau:hover{border-color:var(--rose);color:var(--rose-deep)}
 
-/* ════════════════════ 12. GIỚI THIỆU VÀ CUỐI TRANG ════════════════════ */
-.about-text{max-width:620px;margin:0 auto;text-align:center;font-size:1.02rem}
-.footer{border-top:1px solid var(--line);padding:50px 0 58px;text-align:center}
-.foot-note{margin-top:20px;font-size:.82rem;color:var(--muted)}
-.visit-count{margin-top:14px;font-size:.82rem;color:var(--muted)}
-.visit-count b{color:var(--rose-deep);font-weight:600}
-.foot-copy{margin-top:6px;font-size:.76rem;color:var(--muted);opacity:.75}
-
-/* ════════════════════ 13. HIỆU ỨNG HIỆN DẦN ════════════════════ */
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
-.js .reveal.in{opacity:1;transform:none}
-
-/* ════════════════════ 14. DARK MODE (ĐÊM ĐỎ ANH ĐÀO) ════════════════════ */
-[data-theme="dark"]{
-  --bg:#150c10;
-  --card:#221016;
-  --card-glass:rgba(34,16,22,.72);       /* [THẺ BOT] độ đục khung thẻ khi bật chế độ tối */
-  --line:rgba(230,80,110,.26);
-  --rose:#ef4d6e;
-  --rose-deep:#ff7d97;
-  --head:#ff9eb4;
-  --ink:#d6b3bd;
-  --muted:#a87b88;
-}
-[data-theme="dark"] body{
-  background-color:#150c10;
-  /* [NỀN CARO] chế độ tối: voan tối phủ dày lên caro, chỉ còn chút vân mờ.
-     Muốn thấy caro rõ hơn thì giảm số .88 xuống. */
-  background-image:
-    radial-gradient(900px 540px at 50% -8%, rgba(140,25,55,.40), transparent 62%),
-    radial-gradient(820px 620px at -8% 30%, rgba(110,18,45,.34), transparent 56%),
-    radial-gradient(760px 580px at 108% 82%, rgba(150,25,60,.30), transparent 58%),
-    linear-gradient(rgba(21,12,16,.88), rgba(21,12,16,.88)),
-    url('caro-hong.png');
-  background-size:auto, auto, auto, auto, 100px 99px;
-}
-[data-theme="dark"] .drop{background:radial-gradient(circle at 30% 30%, #ff6e88, #c0143a 76%)}
-[data-theme="dark"] .accent{background:linear-gradient(118deg,#ff6a86 10%,#ef4d6e 85%);-webkit-background-clip:text;background-clip:text}
-[data-theme="dark"] .btn{background:var(--card)}
-[data-theme="dark"] .btn-primary{background:linear-gradient(120deg,#ef4d6e,#c0143a);box-shadow:0 8px 24px rgba(192,20,58,.4)}
-[data-theme="dark"] .topbar{background:rgba(21,12,16,.85)}
-[data-theme="dark"] .theme-toggle{box-shadow:0 8px 22px rgba(0,0,0,.45)}
-[data-theme="dark"] .chip{background:var(--card)}
-[data-theme="dark"] .chip.on{background:linear-gradient(120deg,#ef4d6e,#c0143a)}
-[data-theme="dark"] .bxh-open{background:transparent}
-[data-theme="dark"] .tag{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--rose-deep)}
-[data-theme="dark"] .tag.adult{background:rgba(239,77,110,.18);border-color:rgba(239,77,110,.4);color:#ff8aa3}
-[data-theme="dark"] .fav{background:var(--card)}
-[data-theme="dark"] .fav.on{background:rgba(239,77,110,.2);border-color:rgba(239,77,110,.42);color:#ff8aa3}
-[data-theme="dark"] .card.soon{background:rgba(255,255,255,.04)}
-[data-theme="dark"] .phoi{
-  background:
-    radial-gradient(120% 80% at 28% 12%, rgba(255,140,170,.14), transparent 58%),
-    linear-gradient(160deg, var(--p1), var(--p2));
-}
-[data-theme="dark"] .m0{--p1:#3b1724;--p2:#200d15}
-[data-theme="dark"] .m1{--p1:#3d1a1d;--p2:#220f12}
-[data-theme="dark"] .m2{--p1:#2f1a36;--p2:#1b0f20}
-[data-theme="dark"] .m3{--p1:#3a2418;--p2:#21140e}
-[data-theme="dark"] .m4{--p1:#43172a;--p2:#250c17}
-[data-theme="dark"] .tc-links .visit{background:linear-gradient(120deg,#ef4d6e,#c0143a);box-shadow:0 8px 22px rgba(192,20,58,.4)}
-[data-theme="dark"] .tc-fb{background:rgba(239,77,110,.15);border-color:rgba(239,77,110,.38);color:#ff9eb4}
-[data-theme="dark"] .tc-fb:hover{background:rgba(239,77,110,.24)}
-[data-theme="dark"] .modal{background:rgba(8,3,5,.62)}
-[data-theme="dark"] .modal-close{background:var(--card)}
-[data-theme="dark"] .bxh-tab.on{background:linear-gradient(120deg,#ef4d6e,#c0143a)}
-[data-theme="dark"] .rank-row{background:rgba(255,255,255,.04);border-color:var(--line)}
-[data-theme="dark"] .rank-row.top1{background:linear-gradient(120deg,rgba(243,201,138,.18),rgba(239,77,110,.16));border-color:rgba(243,201,138,.4)}
-[data-theme="dark"] .review-in{background:var(--card)}
-[data-theme="dark"] .review-filter{background:var(--card)}
-[data-theme="dark"] .review-item{background:rgba(255,255,255,.04);border-color:var(--line)}
-[data-theme="dark"] .review-to{background:rgba(239,77,110,.18);color:#ff8aa3}
-[data-theme="dark"] .review-send{background:linear-gradient(120deg,#ef4d6e,#c0143a)}
-[data-theme="dark"] .tuoi-box{border-color:rgba(255,106,134,.3)}
-[data-theme="dark"] .tuoi-title{color:#ff6a86;background:rgba(255,106,134,.1);border-color:rgba(255,106,134,.28)}
-[data-theme="dark"] .nhan-moi,
-[data-theme="dark"] .tag.tag-moi,
-[data-theme="dark"] .sap-nut.on{background:linear-gradient(120deg,#ef4d6e,#c0143a)}
-[data-theme="dark"] .nhan-moi{box-shadow:0 4px 12px rgba(0,0,0,.45)}
-[data-theme="dark"] .logo-tron{box-shadow:0 4px 14px rgba(0,0,0,.35)}
-
-/* ════════════════════ 15. ĐIỆN THOẠI ════════════════════ */
-@media (max-width:700px){
-  .tc-dau{flex-direction:column;align-items:stretch;gap:22px}
-  .tc-anh{flex:none;width:100%;max-width:440px;align-self:center;max-height:74vh}
-  .tc-anh.khong-anh{width:150px;align-self:flex-start}
-  .tc-khung{padding:22px 20px}
-}
-@media (max-width:600px){
-  .section{padding-top:56px;padding-bottom:56px}
-  .hero-art{width:min(225px,58vw)}
-  /* [NỀN CARO] cỡ ô caro trên điện thoại */
-  body{background-size:auto, auto, 72px 71px}
-  [data-theme="dark"] body{background-size:auto, auto, auto, auto, 72px 71px}
-  .theme-toggle{left:14px;bottom:14px}
-  /* thẻ nằm ngang: ảnh bên trái, chữ bên phải, cho danh sách đỡ dài */
-  .card:not(.soon){flex-direction:row}
-  .card-anh{flex:0 0 108px;aspect-ratio:auto;min-height:150px;border-bottom:0;border-right:1px solid var(--line)}
-  .card-than{padding:14px 14px 12px;gap:10px}
-  .card h3{font-size:1.34rem}
-  .card .tag{font-size:.6rem;padding:3px 9px}
-  .card .phoi .seal{width:64%}
-  .nhan-moi{top:8px;left:8px;font-size:.58rem;padding:5px 9px}
-  /* hàng nút chuyển chồng xếp dọc */
-  .tc-ke{flex-direction:column;align-items:stretch}
-  .tc-ke a{justify-content:center;text-align:center}
-  .tc-ke span:empty{display:none}
-}
-
-/* ════════════════════ 16. GIẢM CHUYỂN ĐỘNG ════════════════════ */
-@media (prefers-reduced-motion: reduce){
-  .drops{display:none}
-  .js .reveal{opacity:1;transform:none;transition:none}
-  .card,.btn,.chip,.fav,.card-anh img,.tc-links .visit,.logo-tron,.sap-nut{transition:none}
-  .modal,.modal-box,.tuoi-overlay,.tuoi-box,.trang-chong{animation:none}
-}
-
-/* ════════════════════ 17. [GIÁNG SINH] TUYẾT RƠI VÀ ĐỒ TRANG TRÍ ════════════════════
-   Chỉ có tác dụng khi theme Giáng sinh đang bật (GS_BAT, GS_TU, GS_DEN trong thẻ script ngay dưới). */
-.tuyet{
-  position:absolute;top:-4vh;border-radius:50%;
-  background:#fff;box-shadow:0 0 5px rgba(150,95,125,.35);
-  will-change:transform;
-  animation:tuyetRoi linear infinite;
-}
-.tuyet.bong{
-  background:none;box-shadow:none;border-radius:0;
-  color:#fff;line-height:1;font-family:sans-serif;
-  text-shadow:0 0 4px rgba(150,95,125,.55);
-}
-@keyframes tuyetRoi{
-  0%  {transform:translate3d(0,-4vh,0) rotate(0deg)}
-  25% {transform:translate3d(2.5vw,24vh,0) rotate(60deg)}
-  50% {transform:translate3d(-1.5vw,52vh,0) rotate(120deg)}
-  75% {transform:translate3d(2vw,79vh,0) rotate(180deg)}
-  100%{transform:translate3d(-1vw,108vh,0) rotate(240deg)}
-}
-/* ban ngày nền sáng: viền mờ quanh hạt tuyết cho dễ thấy */
-html[data-mua="giang-sinh"]:not([data-theme="dark"]) .tuyet{box-shadow:0 0 0 1px rgba(205,150,178,.35), 0 1px 5px rgba(120,70,100,.35)}
-html[data-mua="giang-sinh"]:not([data-theme="dark"]) .tuyet.bong{box-shadow:none;text-shadow:0 0 1px rgba(150,90,120,.9), 0 0 5px rgba(150,90,120,.5)}
-/* tuyết rơi phủ trước nội dung nhưng vẫn bấm xuyên qua được */
-[data-mua="giang-sinh"] .drops{z-index:2}
-/* [NỀN GIÁNG SINH] đổi nền chỉ cần sửa dòng ngay dưới:
-   --nen-gs là file ảnh nền, --co-gs là cỡ ô lặp trên máy tính, --co-gs-dt là cỡ ô lặp trên điện thoại,
-   --voan-gs là độ dày lớp voan trắng ban ngày (cao hơn thì nền nhạt hơn, chữ dễ đọc hơn) */
-html[data-mua="giang-sinh"]{--nen-gs:url('nen-keo-gay.jpg');--co-gs:275px 350px;--co-gs-dt:220px 280px;--voan-gs:.6}
-html[data-mua="giang-sinh"]:not([data-theme="dark"]) body{
-  background-image:
-    radial-gradient(900px 540px at 50% -8%, rgba(255,255,255,.5), transparent 63%),
-    linear-gradient(rgba(255,252,250,var(--voan-gs)), rgba(255,252,250,var(--voan-gs))),
-    var(--nen-gs);
-  background-size:auto, auto, var(--co-gs);
-}
-html[data-mua="giang-sinh"][data-theme="dark"] body{
-  background-image:
-    radial-gradient(900px 540px at 50% -8%, rgba(140,25,55,.40), transparent 62%),
-    radial-gradient(820px 620px at -8% 30%, rgba(110,18,45,.34), transparent 56%),
-    radial-gradient(760px 580px at 108% 82%, rgba(150,25,60,.30), transparent 58%),
-    linear-gradient(rgba(21,12,16,.86), rgba(21,12,16,.86)),
-    var(--nen-gs);
-  background-size:auto, auto, auto, auto, var(--co-gs);
-}
-/* chữ nằm thẳng trên nền: viền sáng mờ cho dễ đọc */
-html[data-mua="giang-sinh"]:not([data-theme="dark"]) :is(.overline,.gate-hint,.sec-head,.bot-count,.sap-nhan,.about-text,.footer,.tim-trong){
-  text-shadow:0 0 6px rgba(255,252,250,.95), 0 0 2px rgba(255,252,250,.95);
-}
-@media (max-width:600px){
-  html[data-mua="giang-sinh"]{--co-gs:var(--co-gs-dt)}
-}
-/* thanh đầu: nền trắng kem, dây đèn nhấp nháy ngay dưới mép */
-html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255,252,249,.94)}
-[data-mua="giang-sinh"] .topbar{border-bottom-color:rgba(70,120,90,.5)}
-[data-mua="giang-sinh"] .topbar::before,
-[data-mua="giang-sinh"] .topbar::after{
-  content:"";position:absolute;left:0;right:0;bottom:-8px;height:12px;pointer-events:none;
-  animation:denNhay 1.4s ease-in-out infinite alternate;
-}
-[data-mua="giang-sinh"] .topbar::before{
-  background:
-    radial-gradient(circle at 7px 6px, #e0284f 3.3px, transparent 4px) 0 0/56px 12px repeat-x,
-    radial-gradient(circle at 35px 6px, #f2b632 3.3px, transparent 4px) 0 0/56px 12px repeat-x;
-}
-[data-mua="giang-sinh"] .topbar::after{
-  background:
-    radial-gradient(circle at 21px 6px, #2e9a5e 3.3px, transparent 4px) 0 0/56px 12px repeat-x,
-    radial-gradient(circle at 49px 6px, #f07aa5 3.3px, transparent 4px) 0 0/56px 12px repeat-x;
-  animation-delay:-1.4s;
-}
-@keyframes denNhay{from{opacity:.3}to{opacity:1}}
-/* cổng vườn: bông tuyết hai bên dòng chào */
-[data-mua="giang-sinh"] .gate .overline::before{content:"❄ "}
-[data-mua="giang-sinh"] .gate .overline::after{content:" ❄"}
-/* bờ tuyết dưới chân màn hình, ở cả cổng lẫn trong vườn: nằm trên nội dung, ngay dưới các nút nổi,
-   cuộn trang thì vẫn đứng yên ở chân màn hình. Bấm xuyên qua được.
-   Muốn tuyết cao hơn nữa thì tăng hai số 27px, 36px (độ cao hai lớp đụn tuyết) và các số 38px, 50px đi kèm */
-[data-mua="giang-sinh"] body::after{
-  content:"";position:fixed;left:0;right:0;bottom:0;z-index:29;height:50px;pointer-events:none;
-  background:
-    radial-gradient(ellipse 56px 27px at 50% 100%, rgba(255,255,255,.95) 96%, transparent 100%) 0 100%/112px 38px repeat-x,
-    radial-gradient(ellipse 82px 36px at 50% 100%, rgba(255,255,255,.8) 96%, transparent 100%) 50px 100%/164px 50px repeat-x;
-  filter:drop-shadow(0 -1px 3px rgba(150,100,130,.3));
-}
-[data-theme="dark"][data-mua="giang-sinh"] body::after{opacity:.2}
-/* chừa chỗ cuối trang để dòng chữ cuối cùng không bị tuyết che */
-[data-mua="giang-sinh"] .footer{padding-bottom:84px}
-/* điểm nhấn đỏ Giáng sinh cho nút chính, nhãn Mới, nút đang chọn */
-[data-mua="giang-sinh"] .btn-primary,
-[data-mua="giang-sinh"] .tc-links .visit,
-[data-mua="giang-sinh"] .review-send,
-[data-mua="giang-sinh"] .chip.on,
-[data-mua="giang-sinh"] .sap-nut.on,
-[data-mua="giang-sinh"] .bxh-tab.on,
-[data-mua="giang-sinh"] .nhan-moi,
-[data-mua="giang-sinh"] .tag.tag-moi{background:linear-gradient(120deg,#ec4d6c,#c8173e)}
-[data-mua="giang-sinh"] .btn-primary,
-[data-mua="giang-sinh"] .tc-links .visit{box-shadow:0 8px 24px rgba(200,23,62,.32)}
-[data-mua="giang-sinh"] .accent{background:linear-gradient(118deg,#d81e47 10%,#f0729a 85%);-webkit-background-clip:text;background-clip:text}
-/* viền sọc kẹo gậy hiện trên đầu thẻ khi rê chuột */
-[data-mua="giang-sinh"] .card::before{height:3px;background:repeating-linear-gradient(45deg,#e0284f 0 6px,#fff 6px 12px)}
-/* logo người tuyết ở cổng đung đưa nhẹ như quả châu treo trên nơ */
-[data-mua="giang-sinh"] .hero-art img{transform-origin:50% 6%;animation:dungDuaNhe 3.2s ease-in-out infinite alternate}
-@keyframes dungDuaNhe{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-/* màn chờ khi bấm Dạo vườn: nằm trên cổng, dưới lớp tuyết */
-.man-cho{
-  position:fixed;inset:0;z-index:1;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  padding:24px;text-align:center;
-  background:inherit;
-  transition:opacity .5s ease;
-}
-.man-cho.tat{opacity:0;pointer-events:none}
-.man-cho-anh{
-  width:min(250px,62vw);height:auto;
-  transform-origin:50% 6%;animation:dungDua 1.2s ease-in-out infinite alternate;
-  filter:drop-shadow(0 12px 22px rgba(120,40,70,.2));
-}
-@keyframes dungDua{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-.man-cho-chu{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--head)}
-.man-cho-thanh{width:min(200px,56vw);height:7px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid var(--line)}
-.man-cho-thanh span{display:block;height:100%;border-radius:999px;background:linear-gradient(120deg,#ec4d6c,#c8173e);transform:scaleX(0);transform-origin:left;animation:dayThanh linear forwards}
-@keyframes dayThanh{to{transform:scaleX(1)}}
-[data-theme="dark"] .man-cho-thanh{background:rgba(255,255,255,.08)}
-@media (prefers-reduced-motion: reduce){
-  [data-mua="giang-sinh"] .topbar::before,
-  [data-mua="giang-sinh"] .topbar::after,
-  [data-mua="giang-sinh"] .hero-art img,
-  .man-cho-anh{animation:none}
-}
-/* ════════════════════ 18. [THƯƠNG VƯỜN] NÚT TRÒN GÓC TRÊN BÊN PHẢI + KHUNG LỜI NHẮN, ỦNG HỘ ════════════════════ */
-/* nút tròn nhỏ hơn nút sáng tối một chút, thả nổi góc trên bên phải; vào vườn thì nằm ngay dưới thanh đầu */
-.thuong-mo{
-  position:fixed;top:18px;right:18px;z-index:30;
-  display:flex;align-items:center;justify-content:center;
-  width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;
-  background:var(--card);border:1px solid var(--line);
-  font-size:1rem;line-height:1;
-  box-shadow:0 6px 18px rgba(120,40,80,.2);
-  transition:transform .3s ease, border-color .3s ease;
-}
-.thuong-mo:hover{border-color:var(--rose);transform:translateY(-2px)}
-.gate.is-hidden ~ .thuong-mo{top:calc(var(--cao-topbar, 55px) + 16px)}
-[data-theme="dark"] .thuong-mo{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+/* ════════════════════ 12. [THƯƠNG VƯỜN] KHUNG LỜI NHẮN, ỦNG HỘ ════════════════════ */
 .thuong-box{max-width:480px;overflow-y:auto;padding-bottom:22px}
 .thuong-box > *{flex-shrink:0}
 .thuong-box [hidden]{display:none}
 .thuong-head{padding:28px 30px 4px;text-align:center}
-.thuong-head h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.6rem;color:var(--head);margin-bottom:8px}
+.thuong-head h3{font-family:var(--tieu-de);font-weight:600;font-size:1.6rem;color:var(--head);margin-bottom:8px}
 .thuong-head p{font-size:.9rem;color:var(--muted)}
 .thuong-ds{list-style:none;margin:14px 22px 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .thuong-ds li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid var(--line)}
@@ -887,7 +667,7 @@ html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255
 .thuong-ds p{font-size:.86rem;line-height:1.6;color:var(--ink)}
 .thuong-ds a,.thuong-link{color:var(--rose-deep);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .thuong-link{padding:0;border:none;background:none;cursor:pointer;font:inherit;font-weight:500}
-.thuong-du{margin:16px 26px 0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--head)}
+.thuong-du{margin:16px 26px 0;text-align:center;font-family:var(--tieu-de);font-style:italic;font-size:1.15rem;color:var(--head)}
 .ung-ho-nut{
   align-self:center;margin-top:14px;padding:7px 16px;cursor:pointer;
   border:1px dashed var(--line);border-radius:999px;background:transparent;
@@ -902,47 +682,181 @@ html[data-mua="giang-sinh"]:not([data-theme="dark"]) .topbar{background:rgba(255
 .ung-ho-qr{display:block;width:100%;max-width:230px;height:auto;margin:14px auto;padding:10px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(77,43,57,.12)}
 .ung-ho .ung-ho-loi{margin:14px 0;color:var(--muted)}
 .ung-ho .ung-ho-nho{margin-top:6px;font-size:.76rem;color:var(--muted)}
-.ung-ho .ung-ho-cam-on{margin-top:12px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;color:var(--head)}
-[data-theme="dark"] .thuong-ds li{background:rgba(255,255,255,.04)}
+.ung-ho .ung-ho-cam-on{margin-top:12px;font-family:var(--tieu-de);font-style:italic;font-size:1.08rem;color:var(--head)}
+
+/* ════════════════════ 13. GIỚI THIỆU, CUỐI TRANG, HIỆU ỨNG HIỆN DẦN ════════════════════ */
+.about-text{max-width:620px;margin:0 auto;text-align:center;font-size:1.02rem}
+.footer{border-top:1px solid var(--line);padding:50px 0 58px;text-align:center}
+.foot-note{margin-top:20px;font-size:.82rem;color:var(--muted)}
+.visit-count{margin-top:14px;font-size:.82rem;color:var(--muted)}
+.visit-count b{color:var(--rose-deep);font-weight:600}
+.foot-copy{margin-top:6px;font-size:.76rem;color:var(--muted);opacity:.75}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ════════════════════ 14. DARK MODE (ĐÊM ĐỎ ANH ĐÀO) ════════════════════ */
+[data-theme="dark"]{
+  --bg:#150c10;
+  --card:#221016;
+  --card-glass:rgba(34,16,22,.72);       /* [THẺ BOT] độ đục khung thẻ khi bật chế độ tối */
+  --line:rgba(230,80,110,.26);
+  --rose:#ef4d6e;
+  --rose-deep:#ff7d97;
+  --head:#ff9eb4;
+  --ink:#d6b3bd;
+  --muted:#a87b88;
+  --o:var(--card);
+  --nut:linear-gradient(120deg,#ef4d6e,#c0143a);
+  --bong:rgba(192,20,58,.4);
+  --chu-mau:linear-gradient(118deg,#ff6a86 10%,#ef4d6e 85%);
+}
+[data-theme="dark"] body{
+  background-image:
+    radial-gradient(900px 540px at 50% -8%, rgba(140,25,55,.40), transparent 62%),
+    radial-gradient(820px 620px at -8% 30%, rgba(110,18,45,.34), transparent 56%),
+    radial-gradient(760px 580px at 108% 82%, rgba(150,25,60,.30), transparent 58%),
+    linear-gradient(rgba(21,12,16,var(--voan-toi)), rgba(21,12,16,var(--voan-toi))),
+    var(--nen);
+  background-size:auto, auto, auto, auto, var(--co-nen);
+}
+[data-theme="dark"] .drop{background:radial-gradient(circle at 30% 30%, #ff6e88, #c0143a 76%)}
+[data-theme="dark"] .topbar{background:rgba(21,12,16,.85)}
+[data-theme="dark"] :is(.theme-toggle,.thuong-mo){box-shadow:0 7px 20px rgba(0,0,0,.45)}
+[data-theme="dark"] .bxh-open{background:transparent}
+[data-theme="dark"] .tag:not(.tag-moi){background:rgba(255,255,255,.05);border-color:var(--line);color:var(--rose-deep)}
+[data-theme="dark"] .tag.adult{background:rgba(239,77,110,.18);border-color:rgba(239,77,110,.4);color:#ff8aa3}
+[data-theme="dark"] .fav.on{background:rgba(239,77,110,.2);border-color:rgba(239,77,110,.42);color:#ff8aa3}
+[data-theme="dark"] :is(.card.soon,.vt-the,.thuong-ds li){background:rgba(255,255,255,.04)}
+[data-theme="dark"] :is(.rank-row,.review-item){background:rgba(255,255,255,.04);border-color:var(--line)}
+[data-theme="dark"] .rank-row.top1{background:linear-gradient(120deg,rgba(243,201,138,.18),rgba(239,77,110,.16));border-color:rgba(243,201,138,.4)}
+[data-theme="dark"] .phoi{
+  background:
+    radial-gradient(120% 80% at 28% 12%, rgba(255,140,170,.14), transparent 58%),
+    linear-gradient(160deg, var(--p1), var(--p2));
+}
+[data-theme="dark"] .m0{--p1:#3b1724;--p2:#200d15}
+[data-theme="dark"] .m1{--p1:#3d1a1d;--p2:#220f12}
+[data-theme="dark"] .m2{--p1:#2f1a36;--p2:#1b0f20}
+[data-theme="dark"] .m3{--p1:#3a2418;--p2:#21140e}
+[data-theme="dark"] .m4{--p1:#43172a;--p2:#250c17}
+[data-theme="dark"] .tc-fb{background:rgba(239,77,110,.15);border-color:rgba(239,77,110,.38);color:#ff9eb4}
+[data-theme="dark"] .tc-fb:hover{background:rgba(239,77,110,.24)}
+[data-theme="dark"] .modal{background:rgba(8,3,5,.62)}
+[data-theme="dark"] .review-to{background:rgba(239,77,110,.18);color:#ff8aa3}
+[data-theme="dark"] .tuoi-box{border-color:rgba(255,106,134,.3)}
+[data-theme="dark"] .tuoi-title{color:#ff6a86;background:rgba(255,106,134,.1);border-color:rgba(255,106,134,.28)}
+[data-theme="dark"] .nhan{box-shadow:0 4px 12px rgba(0,0,0,.45)}
+[data-theme="dark"] .logo-tron{box-shadow:0 4px 14px rgba(0,0,0,.35)}
 [data-theme="dark"] .ung-ho{background:rgba(255,255,255,.05)}
 [data-theme="dark"] .ung-ho-qr{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+[data-theme="dark"] .man-cho-thanh{background:rgba(255,255,255,.08)}
+
+/* ════════════════════ 15. ĐIỆN THOẠI ════════════════════ */
+@media (max-width:700px){
+  .tc-dau{flex-direction:column;align-items:stretch;gap:22px}
+  .tc-anh{flex:none;width:100%;max-width:440px;align-self:center;max-height:74vh}
+  .tc-anh.khong-anh{width:150px;align-self:flex-start}
+  .tc-khung{padding:22px 20px}
+}
 @media (max-width:600px){
+  :root{--co-nen:72px 71px}              /* [NỀN CARO] cỡ ô nền trên điện thoại */
+  .section{padding-top:56px;padding-bottom:56px}
+  .hero-art{width:min(225px,58vw)}
+  .theme-toggle{left:14px;bottom:14px}
   .thuong-mo{top:14px;right:14px}
+  /* thẻ nằm ngang: ảnh bên trái, chữ bên phải, cho danh sách đỡ dài */
+  .card:not(.soon){flex-direction:row}
+  .card-anh{flex:0 0 108px;aspect-ratio:auto;min-height:150px;border-bottom:0;border-right:1px solid var(--line)}
+  .card-than{padding:14px 14px 12px;gap:10px}
+  .card h3{font-size:1.34rem}
+  .card .tag{font-size:.6rem;padding:3px 9px}
+  .card .phoi .seal{width:64%}
+  .nhan-ds{top:8px;left:8px;right:auto;width:100px;gap:5px}
+  .nhan{font-size:.58rem;padding:5px 9px}
+  /* hàng nút chuyển chồng xếp dọc */
+  .tc-ke{flex-direction:column;align-items:stretch}
+  .tc-ke a{justify-content:center;text-align:center}
+  .tc-ke span:empty{display:none}
   .thuong-head{padding:26px 22px 4px}
   .thuong-ds,.ung-ho{margin-left:14px;margin-right:14px}
 }
-/* ════════════════════ 19. VỪA CHĂM LẠI, SỔ TAY NHẬP VAI, CÙNG VŨ TRỤ ════════════════════ */
-/* nhãn "Vừa chăm lại" màu xanh lá, để không lẫn với nhãn Mới */
-.nhan-moi.nhan-cham,.tag.tag-moi.tag-cham{background:linear-gradient(120deg,#8cbb79,#5a9764)}
-.nhan-moi.nhan-cham{letter-spacing:.04em}
-[data-theme="dark"] .tag.tag-moi{color:#fff}
-#tcFb{display:flex;flex-wrap:wrap;gap:0 10px}
-.vt-ds{display:flex;flex-wrap:wrap;gap:12px}
-.vt-the{
-  display:flex;align-items:center;gap:14px;flex:1 1 230px;max-width:340px;
-  padding:8px 16px 8px 8px;border-radius:16px;text-decoration:none;
-  background:rgba(255,255,255,.6);border:1px solid var(--line);
-  transition:border-color .2s ease;
+
+/* ════════════════════ 16. THEME THEO MÙA: PHẦN DÙNG CHUNG ════════════════════
+   Có tác dụng khi một theme mùa đang bật ([MÙA] trong thẻ script ngay dưới).
+   Phần riêng của từng mùa nằm trong file css cùng tên với mùa đó: giang-sinh.css, tet.css. */
+/* tuyết, cánh hoa rơi trước nội dung nhưng vẫn bấm xuyên qua được */
+[data-mua] .drops{z-index:2}
+/* chữ nằm thẳng trên nền: viền sáng mờ cho dễ đọc */
+html[data-mua]:not([data-theme="dark"]) :is(.overline,.gate-hint,.sec-head,.loc-nhan,.bot-count,.sap-nhan,.about-text,.footer,.tim-trong,.tc-ten,.tc-luot,.tc-nen,.tc-ngay){
+  text-shadow:0 0 6px rgba(255,252,250,.95), 0 0 2px rgba(255,252,250,.95);
 }
-.vt-the:hover{border-color:var(--rose)}
-.vt-anh{position:relative;flex:0 0 54px;height:72px;border-radius:11px;overflow:hidden}
-.vt-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.vt-anh .phoi .seal{width:70%}
-.vt-ten{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.22rem;line-height:1.25;color:var(--head)}
-[data-theme="dark"] .vt-the{background:rgba(255,255,255,.04)}
+/* logo ở cổng đung đưa nhẹ như quả châu treo trên nơ */
+[data-mua] .hero-art img{transform-origin:50% 6%;animation:dungDuaNhe 3.2s ease-in-out infinite alternate}
+@keyframes dungDuaNhe{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* màn chờ khi bấm Dạo vườn: nằm trên cổng, dưới lớp tuyết hoặc cánh hoa */
+.man-cho{
+  position:fixed;inset:0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:24px;text-align:center;
+  background:inherit;
+  transition:opacity .5s ease;
+}
+.man-cho.tat{opacity:0;pointer-events:none}
+.man-cho-anh{
+  width:min(250px,62vw);height:auto;
+  transform-origin:50% 6%;animation:dungDua 1.2s ease-in-out infinite alternate;
+  filter:drop-shadow(0 12px 22px rgba(120,40,70,.2));
+}
+@keyframes dungDua{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.man-cho-chu{font-family:var(--tieu-de);font-style:italic;font-size:1.4rem;color:var(--head)}
+.man-cho-thanh{width:min(200px,56vw);height:7px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.man-cho-thanh span{display:block;height:100%;border-radius:999px;background:var(--nut);transform:scaleX(0);transform-origin:left;animation:dayThanh linear forwards}
+@keyframes dayThanh{to{transform:scaleX(1)}}
+
+/* ════════════════════ 17. GIẢM CHUYỂN ĐỘNG ════════════════════ */
+@media (prefers-reduced-motion: reduce){
+  .drops{display:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .card,.btn,.chip,.fav,.card-anh img,.tc-links .visit,.logo-tron,.sap-nut{transition:none}
+  .modal,.modal-box,.tuoi-overlay,.tuoi-box,.trang-chong,[data-mua] .hero-art img{animation:none}
+}
 </style>
 <script>
 document.documentElement.classList.add('js');
 try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
-/* [GIÁNG SINH] theme Giáng sinh (tuyết rơi, nền kẹo gậy, người tuyết cherry, dây đèn) tự bật mỗi năm
-   từ ngày GS_TU tới hết ngày GS_DEN (ngày/tháng). Muốn tắt hẳn thì đổi GS_BAT thành false.
-   GS_CHO: màn chờ người tuyết khi bấm Dạo vườn dài bao lâu, tính bằng mili giây (2600 = 2,6 giây; 0 = tắt màn chờ). */
-var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
-(function(){
-  if(!GS_BAT) return;
-  function doi(s){ var p = s.split('/'); return Number(p[1]) * 100 + Number(p[0]); }
-  var d = new Date(), nay = (d.getMonth() + 1) * 100 + d.getDate(), tu = doi(GS_TU), den = doi(GS_DEN);
-  if(tu <= den ? (nay >= tu && nay <= den) : (nay >= tu || nay <= den)) document.documentElement.setAttribute('data-mua', 'giang-sinh');
+/* [MÙA] theme theo mùa, tự bật từ ngày tu tới hết ngày den.
+     · Ngày ghi 25/11 thì năm nào cũng bật. Ghi đủ năm như 20/01/2027 thì chỉ bật năm đó, sang năm sửa lại ngày
+       (Tết thì sửa thêm hai số ở đầu file tet.js).
+     · Mỗi mùa có một file css và một file js cùng tên nằm cạnh index.html, tới mùa trang mới tải.
+     · Muốn tắt một mùa thì đổi bat thành false. Muốn xem trước thì thêm ?xem=tet, ?xem=giang-sinh hoặc
+       ?xem=thuong vào cuối địa chỉ trang.
+     · CHO_VAO_VUON: màn chờ khi bấm Dạo vườn trong mùa lễ, tính bằng mili giây (2600 = 2,6 giây; 0 = tắt màn chờ). */
+var CHO_VAO_VUON = 2600;
+var CAC_MUA = {
+  'giang-sinh': { bat: true, tu: '25/11', den: '05/01',
+    logo: 'nguoi-tuyet-cherry.webp', taLogo: 'Người tuyết đội mũ Noel ngồi giữa đôi quả anh đào treo trên nơ hồng' },
+  'tet': { bat: true, tu: '20/01/2027', den: '20/02/2027',
+    logo: 'de-con-cherry.webp', taLogo: 'Dê con mặc áo đỏ ôm bao lì xì, ngồi giữa đôi quả anh đào treo trên nơ hồng' }
+};
+/* mùa đang bật (một dòng trong bảng trên), ngày thường thì là null */
+var MUA = (function(){
+  var nay = new Date(), xem = /[?&]xem=([\w-]+)/.exec(location.search);
+  nay.setHours(0, 0, 0, 0);
+  function ngay(s){ var p = s.split('/'); return new Date(p[2] || nay.getFullYear(), p[1] - 1, p[0]); }
+  var ten = Object.keys(CAC_MUA).filter(function(k){
+    var m = CAC_MUA[k], tu = ngay(m.tu), den = ngay(m.den);
+    if(xem) return k === xem[1];
+    return m.bat && (tu <= den ? nay >= tu && nay <= den : nay >= tu || nay <= den);   /* Giáng sinh vắt qua năm mới */
+  })[0];
+  if(!ten) return null;
+  document.documentElement.setAttribute('data-mua', ten);
+  document.write('<link rel="stylesheet" href="' + ten + '.css">');
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.createElement('script');
+    s.src = ten + '.js';
+    document.body.appendChild(s);
+  });
+  return CAC_MUA[ten];
 })();
 </script>
 </head>
@@ -968,16 +882,15 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
   <!-- [TÊN TRANG] tên hiển thị giữa trang -->
   <h1 class="reveal">Vườn <span class="accent">Anh&nbsp;Đào</span><br>của Sherry</h1>
 
-  <!-- [ẢNH] ảnh thương hiệu: nhớ upload kèm file sherry-cherry.png cùng thư mục.
-       Mùa Giáng sinh tự đổi sang nguoi-tuyet-cherry.webp; thiếu file đó thì tự quay về ảnh thường -->
+  <!-- [ẢNH] ảnh thương hiệu ngày thường là sherry-cherry.webp. Tới mùa lễ thì đổi sang logo của mùa đó ([MÙA]);
+       thiếu file logo mùa thì tự quay về ảnh thường -->
   <div class="hero-art reveal">
     <img id="anhCong" alt="Sherry Cherry, chiếc nơ hồng và đôi quả anh đào" fetchpriority="high"
-      onerror="if(this.src.indexOf('sherry-cherry.png') < 0){ this.src = 'sherry-cherry.png'; } else { this.parentElement.style.display = 'none'; }">
+      onerror="if(this.src.indexOf('sherry-cherry.webp') < 0){ this.src = 'sherry-cherry.webp'; } else { this.parentElement.style.display = 'none'; }">
     <script>
       (function(a){
-        var gs = document.documentElement.getAttribute('data-mua') === 'giang-sinh';
-        a.src = gs ? 'nguoi-tuyet-cherry.webp' : 'sherry-cherry.png';
-        if(gs) a.alt = 'Người tuyết đội mũ Noel ngồi giữa đôi quả anh đào treo trên nơ hồng';
+        a.src = MUA ? MUA.logo : 'sherry-cherry.webp';
+        if(MUA) a.alt = MUA.taLogo;
       })(document.getElementById('anhCong'));
     </script>
   </div>
@@ -1028,8 +941,9 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       <button class="tim-xoa" id="timXoa" type="button" title="Xoá">✕</button>
     </div>
 
-    <!-- [BỘ LỌC] các nút lọc tự sinh từ tag của các thẻ, không cần sửa gì -->
-    <div class="filter reveal" id="filter" role="group" aria-label="Lọc chồng theo tag"></div>
+    <!-- [BỘ LỌC] các nút lọc tự sinh từ bảng BANG_LOC trong phần CẤU HÌNH -->
+    <div class="filter thu-gon reveal" id="filter" role="group" aria-label="Lọc chồng theo tag"></div>
+    <button class="filter-toggle" type="button" id="locThem" aria-expanded="false" aria-controls="filter">Xem hết tag ▾</button>
 
     <!-- [ĐẾM BOT] dòng đếm tự động -->
     <p class="bot-count reveal" id="botCount"></p>
@@ -1051,17 +965,17 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
 
     <div class="grid" id="grid">
 
-      <!-- ─── Bot 30: Kỷ Trầm Ứng ─── -->      
-      <article class="card reveal" data-bot="kytramung" data-chamlai="26/12/2026" data-chu="U" data-img="hubby/kytramung.png" data-ngay="12/12/2026"
+      <!-- ─── Bot 30: Kỷ Trầm Ứng ─── -->
+      <article class="card reveal" data-bot="kytramung" data-chamlai="26/12/2026" data-chu="U" data-img="hubby/kytramung.webp" data-ngay="12/12/2026"
         data-fb="https://www.facebook.com/share/r/1JTicKtxG1/"
-        data-sotay="https://docs.google.com/document/d/10Sqn3Wh6v0l5t4yfKHwGgoiX0dqXvfFM11Q3K1V1aOA/"        
+        data-sotay="https://docs.google.com/document/d/10Sqn3Wh6v0l5t4yfKHwGgoiX0dqXvfFM11Q3K1V1aOA/"
         data-link="https://aistudio.google.com/prompts/1zVUiqnwXpbaOm-fsp0m6UrNZQvxpAMSE">
         <div class="tags">
           <span class="tag">Hiện đại</span>
           <span class="tag">Trung Quốc</span>
           <span class="tag">Showbiz</span>
           <span class="tag">Trả thù</span>
-          <span class="tag">BG</span>          
+          <span class="tag">BG</span>
           <span class="tag adult">18+</span>
         </div>
         <h3>Kỷ Trầm Ứng</h3>
@@ -1072,11 +986,10 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <p>Để khóa chặt biến số truyền thông và dựng lên một đối trọng kiềm chế ngôi sao chủ lực đang đòi hỏi trước kỳ tái ký, Kỷ Trầm Ứng đích thân ngồi vào bàn đàm phán. Trước mặt bạn là bản hợp đồng tám năm với Chấp Tượng, vai thứ chính trong dự án cổ trang cấp S+ đối đầu trực diện với Yến Diên, cùng một bài đăng giảng hòa đã được tính toán sẵn từng chữ. Bước vào chiếc lồng quyền lực của người đàn ông chưa từng biết yêu, ván cờ lấy lại hào quang của bạn giờ mới thực sự bắt đầu.</p>
         </div>
       </article>
-      
+
       <!-- ─── Bot 29: Mạc Vĩnh Thuyên ─── -->
-      <article class="card reveal" data-bot="macvinhthuyen" data-ngay="21/11/2026" data-chu="T" data-img="hubby/macvinhthuyen.jpg"        
+      <article class="card reveal" data-bot="macvinhthuyen" data-ngay="21/11/2026" data-chu="T" data-img="hubby/macvinhthuyen.jpg"
         data-fb="https://www.facebook.com/share/p/1KjTUbWuYX/"
-        data-sotay="DÁN LINK SỔ TAY VÀO ĐÂY"
         data-link="https://aistudio.google.com/prompts/1EZlPl_0kQm9N5MVot3PolF6rg2I6BfDC">
         <div class="tags">
           <span class="tag">Nam Bộ Xưa</span>
@@ -1094,7 +1007,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <p>Cuộc sống làm dâu nhà họ Mạc là một bàn cờ đầy cạm bẫy. Ở đó có sự lạnh nhạt đến tàn nhẫn của người chồng, những quy củ nghẹt thở của lễ giáo và các đòn ghen ngầm giết người không dao của người vợ lớn. Câu chuyện mở ra một bức tranh tối màu về những cuộc đấu trí giữa chốn nội trạch và thương trường. Nơi đây, tình cảm không xuất phát từ những lời đường mật, mà bắt đầu từ sự lợi dụng, dò xét, để rồi dần kéo theo những khao khát độc chiếm cực đoan không có lối thoát.</p>
         </div>
       </article>
-      
+
       <!-- ─── Bot 28: Lâm Đức Duy ─── -->
       <article class="card reveal" data-21 data-bot="lamducduy" data-chu="D" data-img="" data-ngay="14/11/2026"
         data-fb="https://www.facebook.com/share/p/1KBQMXC51a/"
@@ -1118,7 +1031,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
         </div>
       </article>
 
-      <!-- ─── Bot 27: Kwon Do-heon ─── -->      
+      <!-- ─── Bot 27: Kwon Do-heon ─── -->
       <article class="card reveal" data-21 data-bot="kwondoheon" data-chu="K" data-img="" data-ngay="08/11/2026"
         data-fb="https://www.facebook.com/share/p/19aGnxHAxA/"
         data-link="https://aistudio.google.com/prompts/1QWZFNXVqn24VviFGu9POatbZ9rYe034h">
@@ -1126,8 +1039,9 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <span class="tag">Hiện đại</span>
           <span class="tag">Hàn Quốc</span>
           <span class="tag">Trả thù</span>
-          <span class="tag">NTR</span>         
-          <span class="tag">Plot ẩn</span>          
+          <span class="tag">NTR</span>
+          <span class="tag">Plot ẩn</span>
+          <span class="tag">BG</span>
           <span class="tag adult">21+</span>
         </div>
         <h3>Kwon Do-heon</h3>
@@ -1138,8 +1052,8 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <p>Trong mắt thiên hạ, bạn là đứa con gái của kẻ mang tội được nhà họ Min rộng lượng cưu mang. Trong mắt Min Hye-won, bạn là đứa em biết điều và vô hại. Còn với bạn, người đàn ông ngồi sau cánh cửa phòng Chủ tịch kia chính là cánh cửa dẫn vào cả hai ngôi nhà.</p>
         </div>
       </article>
-      
-      <!-- ─── Bot 26: no name ─── -->      
+
+      <!-- ─── Bot 26: no name ─── -->
       <article class="card reveal" data-21 data-bot="nonhuman" data-chu="" data-img="hubby/monster.jpg" data-ngay="31/10/2026"
         data-fb="https://www.facebook.com/share/p/1C7BvJYaDQ/"
         data-link="https://aistudio.google.com/prompts/1Mr1cRNT1RjhyQPJJW7YgqbwlwFAO375e">
@@ -1147,7 +1061,8 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <span class="tag">Hiện đại</span>
           <span class="tag">Huyền huyễn</span>
           <span class="tag">Non Human</span>
-          <span class="tag">NTR</span>          
+          <span class="tag">NTR</span>
+          <span class="tag">BG</span>
           <span class="tag adult">21+</span>
         </div>
         <h3>【non human】</h3>
@@ -1166,7 +1081,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <span class="tag">Hiện đại</span>
           <span class="tag">Nga</span>
           <span class="tag">Việt Nam</span>
-          <span class="tag">Trả thù</span>          
+          <span class="tag">Trả thù</span>
           <span class="tag">BG</span>
           <span class="tag adult">18+</span>
         </div>
@@ -1176,10 +1091,10 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <p>Nguyên tắc sắt đá của hắn chỉ sụp đổ duy nhất một lần vào mùa đông năm ngoái, trước một người phụ nữ mang tên Lam Chi. Lần đầu tiên trong đời, tay chơi kiêu ngạo ấy chịu phá bỏ mọi luật lệ, trao đi sự chân thành để rồi cay đắng nhận ra tất cả chỉ là một kịch bản hoàn hảo. Lam Chi thực chất là người được vợ hắn thuê mướn để tạo bằng chứng ngoại tình giả, giúp cô ta cướp đi cổ phần và đẩy hắn vào một vụ ly hôn tai tiếng. Xong việc, người phụ nữ ấy xóa sạch dấu vết, để lại hắn cùng một vết thương không thể lành. </p>
           <p>Tròn một năm sau, Ngạn tự tay giăng một mẻ lưới khổng lồ, truy lùng và dồn kẻ lừa đảo năm xưa vào một căn phòng khách sạn tắt đèn tại Melbourne. Hắn muốn bắt cô phải nếm trải lại đúng những thủ đoạn cô từng dùng với hắn. Thế nhưng, đằng sau những đòn trả đũa tàn nhẫn, khao khát chiếm hữu cực đoan và vỏ bọc lạnh lùng, thứ thực sự trói buộc người đàn ông quyền lực này lại là một câu hỏi ám ảnh: liệu trong những ngày tuyết rơi ở Moscow năm ấy, có khoảnh khắc nào cô từng thật lòng với hắn hay không.</p>
         </div>
-      </article>      
-      
+      </article>
+
       <!-- ─── Bot 24: Cảnh Lăng Xuyên ─── -->
-      <article class="card reveal" data-bot="canhlangxuyen" data-chu="X" data-img="hubby/canh_lang_xuyen.jpg"
+      <article class="card reveal" data-bot="canhlangxuyen" data-chu="X" data-img="hubby/canh_lang_xuyen.webp"
         data-fb="https://www.facebook.com/share/p/1DQWyAshqz/"
         data-link="https://aistudio.google.com/prompts/1fbGZrYJcwxR-gqrGuwAcPhkEOUb9MRV0">
         <div class="tags">
@@ -1198,7 +1113,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 23: La Roseraie ─── -->
-      <article class="card reveal" data-21 data-bot="laroseraie" data-chu="" data-img="hubby/laroseroie.jpg"
+      <article class="card reveal" data-21 data-bot="laroseraie" data-chu="" data-img="hubby/laroseraie.webp"
         data-fb="https://www.facebook.com/share/p/1QtH1Uz1iE/"
         data-link="https://aistudio.google.com/prompts/14S1UKyjiTmEr3bg5m7gO4k-yvBOdxWlS">
         <div class="tags">
@@ -1207,12 +1122,13 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
           <span class="tag">NP</span>
           <span class="tag">Dark Romance</span>
           <span class="tag">Trả thù</span>
+          <span class="tag">BG</span>
           <span class="tag adult">21+</span>
         </div>
         <h3>LA ROSERAIE</h3>
         <div class="lore" hidden>
           <p>Năm mười tuổi, theo mẹ bước chân vào gia tộc Cassel, bạn không ngờ mình vừa tự nhốt bản thân vào chiếc lồng son tăm tối của giới quý tộc Paris. Những năm tháng trưởng thành tại Viện Cao học ưu tú Châtelet sau đó nhanh chóng biến thành một trò chơi quyền lực và thao túng nghẹt thở mà bạn là nạn nhân duy nhất.</p>
-          <p>Dưới ánh sáng ban ngày, bạn phải cúi đầu chịu đựng sự sỉ nhục công khai từ Julien Cassel. Người anh kế ngạo mạn ấy dùng bạo lực và sự cay độc để đày đọa bạn , bấu víu vào sự thù ghét hòng che giấu dục vọng cấm kỵ đang từng ngày gặm nhấm lý trí hắn. Kẻ đứng mỉm cười phía sau sự tàn nhẫn đó là Chloé Moreau. Dưới vỏ bọc của một tiểu thư mỏng manh, ả ta đã tiêm nọc độc bóp nghẹt tương lai bạn , ngang nhiên vu oan bạn ăn cắp tác phẩm nghệ thuật chỉ để giữ vững vương miện công chúa trong hội tinh anh.</p>
+          <p>Dưới ánh sáng ban ngày, bạn phải cúi đầu chịu đựng sự sỉ nhục công khai từ Julien Cassel. Người anh kế ngạo mạn ấy dùng bạo lực và sự cay độc để đày đọa bạn, bấu víu vào sự thù ghét hòng che giấu dục vọng cấm kỵ đang từng ngày gặm nhấm lý trí hắn. Kẻ đứng mỉm cười phía sau sự tàn nhẫn đó là Chloé Moreau. Dưới vỏ bọc của một tiểu thư mỏng manh, ả ta đã tiêm nọc độc bóp nghẹt tương lai bạn, ngang nhiên vu oan bạn ăn cắp tác phẩm nghệ thuật chỉ để giữ vững vương miện công chúa trong hội tinh anh.</p>
           <p>Thế nhưng, địa ngục thực sự chỉ mở cửa khi màn đêm buông xuống. Antoine de Vigan, chàng thiếu gia dịu dàng từng là chiếc phao cứu sinh duy nhất của bạn trong đêm bị hàm oan, lại lột xác thành một ác quỷ. Anh ta đã giăng sẵn một chiếc bẫy ngọt ngào, lén quay lại cảnh ân ái đêm đó và dùng đoạn phim làm thòng lọng tống tiền. Từ một nạn nhân, bạn bị ép trở thành con rối ngoan ngoãn phục tùng khao khát kiểm soát bệnh hoạn của anh ta.</p>
           <p>Một kẻ dùng bạo lực để chối bỏ dục vọng, một kẻ lấy danh nghĩa cứu rỗi để giam cầm linh hồn, và một kẻ mượn sự yếu đuối giả tạo để dìm chết người khác. Ba con người ấy dệt nên một bức tranh tình yêu vặn vẹo, nơi sự chiếm hữu lên ngôi. Giữa những mưu mô giằng xé tàn nhẫn đó, bạn sẽ vỡ vụn dưới đáy vực, hay đang âm thầm chờ ngày lật ngược ván cờ để phá nát chiếc lồng kép của giới thượng lưu?</p>
           <p>Và ngay khi ván cờ chao đảo, Charles xuất hiện. Người đàn ông mang quyền lực áp đảo ấy bước vào cuộc đời bạn như một biến số không thể lường trước. Liệu gã sẽ là đấng cứu rỗi đưa bạn thoát khỏi vũng lầy, hay gã vốn dĩ chỉ đang định giá để nhốt bạn vào một chiếc lồng khác tàn khốc hơn.</p>
@@ -1220,7 +1136,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 22: Tạ Huyền Cẩn ─── -->
-      <article class="card reveal" data-bot="tahuyencan" data-chu="C" data-img="hubby/ta_huyen_can.jpg"
+      <article class="card reveal" data-bot="tahuyencan" data-chu="C" data-img="hubby/ta_huyen_can.webp"
         data-fb="https://www.facebook.com/share/p/19NkLQEwtW/"
         data-link="https://aistudio.google.com/prompts/1m9bEpLcOnWt9urg9iB56CaPXjuWLd2Ef">
         <div class="tags">
@@ -1264,7 +1180,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 20: MINH KHẾ ─── -->
-      <article class="card reveal" data-bot="minhkhe" data-chu="" data-img="/hubby/minh_khe.png"
+      <article class="card reveal" data-bot="minhkhe" data-chu="" data-img="hubby/minh_khe.webp"
         data-fb="https://www.facebook.com/share/p/1HPXwKMyfZ/"
         data-link="https://aistudio.google.com/app/u/0/prompts/1mGEjXvFQ-Q94l659h96PExFWnp555mwB">
         <div class="tags">
@@ -1283,7 +1199,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 19: Momoiro Sento ─── -->
-      <article class="card reveal" data-21 data-bot="momoirosento" data-chu="" data-img="hubby/momoiro_sento.jpg"
+      <article class="card reveal" data-21 data-bot="momoirosento" data-chu="" data-img="hubby/momoiro_sento.webp"
         data-fb="https://docs.google.com/document/d/1hxjkSmpkBpj4H8QsfSdwmcsTRpfWjmy_5a9ALuPrwaU/edit?tab=t.0"
         data-link="https://aistudio.google.com/u/9/prompts/1TTDnr741TKJC_AB-SIGLj3YcXvN0ian0">
         <div class="tags">
@@ -1304,7 +1220,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 18: Châu Thái Định ─── -->
-      <article class="card reveal" data-bot="chauthaidinh" data-chu="Đ" data-img="hubby/chau_thai_dinh.png"
+      <article class="card reveal" data-bot="chauthaidinh" data-chu="Đ" data-img="hubby/chau_thai_dinh.webp"
         data-fb="https://www.facebook.com/share/p/1BakapJ8eN/"
         data-link="https://aistudio.google.com/prompts/17-M9S3UilvN8MlhUVAZX9V_hTvpoz8MM" data-link-label="Bản thường"
         data-link2="https://aistudio.google.com/prompts/1ZZpJXi7a6sVVNQv0i2-nAZIHNwKPLIhW" data-link2-label="Bản NSFW nhẹ hơn">
@@ -1327,7 +1243,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 17: Phạm Thế Vinh ─── -->
-      <article class="card reveal" data-bot="phamthevinh" data-chu="V" data-img="hubby/pham_the_vinh.png"
+      <article class="card reveal" data-bot="phamthevinh" data-chu="V" data-img="hubby/pham_the_vinh.webp"
         data-fb="https://www.facebook.com/share/p/1BqRi4YeMb/"
         data-link="https://aistudio.google.com/prompts/1vogqIUPsjfBoJYtt0nJBrwH17BP1sVCN" data-link-label="Bản BG"
         data-link2="https://aistudio.google.com/u/0/prompts/1k0ttuwyP4kCfUgjx2Unc-QoMJ1ajNtC5" data-link2-label="Bản BL">
@@ -1349,7 +1265,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 16: Arthur Sterling ─── -->
-      <article class="card reveal" data-bot="arthursterling" data-chu="A" data-img="hubby/arthur_sterling.png"
+      <article class="card reveal" data-bot="arthursterling" data-chu="A" data-img="hubby/arthur_sterling.webp"
         data-fb="https://www.facebook.com/share/p/1FCEwgUnXP/"
         data-link="https://aistudio.google.com/prompts/11nRXmjhWKtlW1gkFVc_ImqOhtRFXOOhH">
         <div class="tags">
@@ -1369,7 +1285,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 15: Hoắc Thừa Viễn ─── -->
-      <article class="card reveal" data-bot="hoacthuavien" data-chu="V" data-img="hubby/hoac_thua_vien.PNG"
+      <article class="card reveal" data-bot="hoacthuavien" data-chu="V" data-img="hubby/hoac_thua_vien.webp"
         data-fb="https://www.facebook.com/share/p/1CsthivWmd/"
         data-link="https://aistudio.google.com/prompts/1xPMkOblf6rQ0Gn3Sfp-ancrHt1vtSTOE">
         <div class="tags">
@@ -1392,7 +1308,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 14: Ôn Lạc Trần ─── -->
-      <article class="card reveal" data-bot="onlactran" data-chu="Ô" data-img="hubby/on_lac_tran.jpg"
+      <article class="card reveal" data-bot="onlactran" data-chu="Ô" data-img="hubby/on_lac_tran.webp"
         data-fb="https://www.facebook.com/share/p/1AWRkpKchj/"
         data-link="https://aistudio.google.com/prompts/1ya-HpSbvnE9RiL6dfWSOdKcpcSy_M6z2">
         <div class="tags">
@@ -1412,7 +1328,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 13: Vương Hoàng Bách ─── -->
-      <article class="card reveal" data-bot="vuonghoangbach" data-chu="B" data-img="hubby/vuong_hoang_bach.png"
+      <article class="card reveal" data-bot="vuonghoangbach" data-chu="B" data-img="hubby/vuong_hoang_bach.webp"
         data-fb="https://www.facebook.com/share/p/1DrbErnnQd/"
         data-link="https://aistudio.google.com/prompts/15AzHl5KofLTR-_Kc5OTuwxfEgbWsDlP8" data-link-label="Bản BG"
         data-link2="https://aistudio.google.com/prompts/1IQt0iYL3jGNX1XQwkOcjWDCTa35QtdAN" data-link2-label="Bản BL">
@@ -1435,7 +1351,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 12: Bronislav Valeryevich Tikhomirov ─── -->
-      <article class="card reveal" data-bot="bronislav" data-clickkey="bronislav-2" data-chu="B" data-img="hubby/bronislav.png"
+      <article class="card reveal" data-bot="bronislav" data-clickkey="bronislav-2" data-chu="B" data-img="hubby/bronislav.webp"
         data-fb="https://www.facebook.com/share/p/17YzsZN3wa/"
         data-link="https://aistudio.google.com/prompts/1q3B_TSAIxAf28ayJrPQFgKQrsSj0WjuB">
         <div class="tags">
@@ -1456,7 +1372,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 11: Dương Hữu Khiêm ─── -->
-      <article class="card reveal" data-bot="khiem" data-chu="K" data-img="hubby/duong_huu_khiem.png"
+      <article class="card reveal" data-bot="khiem" data-chu="K" data-img="hubby/duong_huu_khiem.webp"
         data-fb="https://www.facebook.com/share/p/18rqAaQmaF/"
         data-link="https://aistudio.google.com/prompts/15Rzulxkbx3U41gwd095pYQlK-BGu2jft">
         <div class="tags">
@@ -1498,7 +1414,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       </article>
 
       <!-- ─── Bot 9: Cận Đình Sâm ─── -->
-      <article class="card reveal" data-bot="dinhsam" data-chu="S" data-img="hubby/can_dinh_sam.png"
+      <article class="card reveal" data-bot="dinhsam" data-chu="S" data-img="hubby/can_dinh_sam.webp"
         data-fb="https://www.facebook.com/share/p/1D4sxUfKfh/"
         data-link="https://aistudio.google.com/u/0/prompts/1okGFeSxMqlfYZDUM9YwLGbCgDZl6m7ec">
         <div class="tags">
@@ -1514,7 +1430,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
         </div>
         <h3>Cận Đình Sâm</h3>
         <div class="lore" hidden>
-          <p>Cận Đình Sâm (47 tuổi) — Gia chủ của đế chế Vĩnh Đình, người nắm giữ quyền sinh sát tại Thượng Hải. Cả đời hắn sống bằng lý trí, kỷ luật thép và sự tính toán vô tình. Không vợ, không con, vô dục vô cầu, sống như một bậc đế vương cô độc tại căn biệt thự cổ ở Vũ Khang Lộ. Với hắn, quy củ và danh tiếng gia tộc  là thứ vĩnh viễn không thể vấy bẩn.</p>
+          <p>Cận Đình Sâm (47 tuổi) — Gia chủ của đế chế Vĩnh Đình, người nắm giữ quyền sinh sát tại Thượng Hải. Cả đời hắn sống bằng lý trí, kỷ luật thép và sự tính toán vô tình. Không vợ, không con, vô dục vô cầu, sống như một bậc đế vương cô độc tại căn biệt thự cổ ở Vũ Khang Lộ. Với hắn, quy củ và danh tiếng gia tộc là thứ vĩnh viễn không thể vấy bẩn.</p>
           <p>Bạn (22 tuổi) — Nàng "công chúa" mang thân phận nứt vỡ. Phát hiện mình chỉ là con gái nuôi của chi thứ họ Cận từ năm 10 tuổi. Mười hai năm sau đó sống trong sự lạnh nhạt của ba mẹ và ánh mắt hằn học của em gái, 22 tuổi, bạn quyết định trốn chạy khỏi chiếc lồng vàng ngột ngạt để về lại Trung Quốc tìm kiếm tự do.</p>
           <p>Ngỡ rằng thoát khỏi nước Mỹ là chạm tay vào bầu trời tự do, nhưng định mệnh lại bẻ lái tàn nhẫn. Gia tộc ra lệnh: Về nước, bạn bắt buộc phải sống tại biệt thự Vũ Khang Lộ dưới sự quản thúc của "Bác cả" Cận Đình Sâm.</p>
           <p>Chuyến bay mười mấy tiếng không đưa bạn đến chân trời mới, mà lao thẳng vào một chiếc lồng giam khác — tĩnh lặng, lạnh lẽo, và cấm kỵ gấp vạn lần. Một gã đàn ông 47 năm chỉ biết kiểm soát, một cô gái 22 tuổi mang tâm hồn vụn vỡ khát khao tự do. Cuộc chạm trán giữa họ không chỉ đạp đổ ranh giới luân lý, mà sẽ là sự sụp đổ của một pháo đài ngạo nghễ khi bản năng nguyên thủy bị đánh thức.</p>
@@ -1643,7 +1559,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
         data-fb="https://www.facebook.com/share/p/1JAUrcTEXt/"
         data-link="https://aistudio.google.com/prompts/1HQIZPWkrOWZKF5GnW1T1X_GL4v0qxpJ9" data-link-label="Bản mới"
         data-link2="https://aistudio.google.com/prompts/1N0Fv_gOg2aRVNAtpoKMWyvDKxkGTedMh" data-link2-label="Bản mới (siết thoại)"
-        data-link3="https://aistudio.google.com/prompts/1uBNO5aRHo7IIdrIA29d_ThbXMsDKsJYV" data-link3-label="Bản cũ">        
+        data-link3="https://aistudio.google.com/prompts/1uBNO5aRHo7IIdrIA29d_ThbXMsDKsJYV" data-link3-label="Bản cũ">
         <div class="tags">
           <span class="tag">Nam Bộ Xưa</span>
           <span class="tag">1940s</span>
@@ -1680,10 +1596,10 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
         </div>
         <h3>Hoắc Kính Hàn</h3>
         <div class="lore" hidden>
-          <p>Bảy năm trước, người "chị em tốt" Ngô Thanh Tuyết đã đánh cắp chiếc vé du học của bạn, cướp đi tương lai rực rỡ và đẩy cô xuống đáy vực mưu sinh.</p>
+          <p>Bảy năm trước, người "chị em tốt" Ngô Thanh Tuyết đã đánh cắp chiếc vé du học của bạn, cướp đi tương lai rực rỡ và đẩy bạn xuống đáy vực mưu sinh.</p>
           <p>Bảy năm sau, Tuyết trở về trong ánh hào quang lộng lẫy, trở thành phu nhân của Hoắc Kính Hàn – vị Tổng giám đốc tàn nhẫn, kẻ nắm giữ huyết mạch kinh tế Thượng Hải. Hoắc Kính Hàn là một bạo chúa máu lạnh nhưng lại trao cho vợ niềm tin mù quáng và sự sủng ái tuyệt đối.</p>
           <p>Dưới màn kịch thao túng tàn độc của Tuyết, trong mắt Hoắc Kính Hàn, bạn chỉ là một thứ cặn bã dơ bẩn: một ả gái bao nợ nần, đang bám víu lấy lòng thương hại của vợ hắn. Hắn khinh miệt, chà đạp và cấm bạn bước vào "lãnh địa" của mình.</p>
-          <p>Nhưng Tuyết đã sai lầm khi đưa bạn  vào Tập đoàn Hoắc Thị làm một trợ lý thấp kém để tiện bề làm nền cho mình. Vô tình biết được toàn bộ sự thật, trái tim bạn hóa đá. Bạn không khóc lóc, không gào thét. Bạn mặc chiếc sơ mi sờn cũ, tĩnh lặng bước vào đế chế của Hoắc Kính Hàn để giăng một mẻ lưới lớn.</p>
+          <p>Nhưng Tuyết đã sai lầm khi đưa bạn vào Tập đoàn Hoắc Thị làm một trợ lý thấp kém để tiện bề làm nền cho mình. Vô tình biết được toàn bộ sự thật, trái tim bạn hóa đá. Bạn không khóc lóc, không gào thét. Bạn mặc chiếc sơ mi sờn cũ, tĩnh lặng bước vào đế chế của Hoắc Kính Hàn để giăng một mẻ lưới lớn.</p>
           <p>Một trò chơi tâm lý nghẹt thở bắt đầu. Giữa ranh giới của sự khinh bỉ tột cùng và những định kiến sâu sắc, đức tin của kẻ đàn ông kiêu ngạo kia rồi sẽ sụp đổ như thế nào?</p>
           <p>Mày cướp mất tương lai của tao?</p>
           <p>Tao sẽ cướp đi người đàn ông của mày.</p>
@@ -1758,6 +1674,13 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       <div class="tc-lore" id="tcLore"></div>
     </div>
 
+    <!-- [CÙNG VŨ TRỤ] chỉ hiện khi chồng có tên trong bảng VU_TRU ở phần CẤU HÌNH -->
+    <div class="tc-khung is-hidden" id="tcVuTru">
+      <h3 class="tc-muc">Cùng vũ trụ <span class="tc-dem" id="tcNhom"></span></h3>
+      <p class="tc-phu">Mấy anh chồng này sống chung một thế giới, có khi bạn sẽ gặp anh này trong bot của anh kia.</p>
+      <div class="vt-ds" id="tcQuen"></div>
+    </div>
+
     <div class="tc-khung">
       <h3 class="tc-muc">Review <span class="tc-dem" id="tcSoReview"></span></h3>
       <p class="tc-phu">Để lại vài dòng về chồng này. Để trống ô tên nếu muốn ẩn danh.</p>
@@ -1784,7 +1707,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
       <p class="foot-note">Mọi nhân vật trong vườn đều là hư cấu · Nội dung dành cho người dùng 18+</p>
       <!-- [ĐẾM KHÁCH] dòng đếm tự động -->
       <p class="visit-count" id="visitCount"></p>
-      <p class="foot-copy">© 2026 Vườn Anh Đào của Sherry</p>
+      <p class="foot-copy">© <span id="nam">2026</span> Vườn Anh Đào của Sherry</p>
     </div>
   </footer>
 
@@ -1887,7 +1810,7 @@ var GS_BAT = true, GS_TU = '25/11', GS_DEN = '05/01', GS_CHO = 2600;
   </div>
 </div>
 
-<!-- [GIÁNG SINH] màn chờ khi bấm Dạo vườn: người tuyết cherry đung đưa vài giây rồi mở vườn. Sửa câu chữ ở dòng man-cho-chu -->
+<!-- [MÙA] màn chờ khi bấm Dạo vườn trong mùa lễ: logo của mùa đung đưa vài giây rồi mở vườn. Sửa câu chữ ở dòng man-cho-chu -->
 <div class="man-cho is-hidden" id="manCho" role="status" aria-live="polite">
   <img class="man-cho-anh" id="manChoAnh" alt="">
   <p class="man-cho-chu">Đang mở cổng vườn…</p>
@@ -1913,12 +1836,38 @@ var NHO_XAC_NHAN_21 = true;
 var NEN_TANG = '✦ Google AI Studio';
 /* Mục gửi riêng cho Sherry trong sổ lưu bút. Đổi là lời nhắn cũ không lọc ra được */
 var GUI_SHERRY = '💌 Gửi Sherry';
-/* [NHÃN MỚI] chồng có data-ngay trong bao nhiêu ngày gần nhất thì mang nhãn "Mới" */
+/* [NHÃN MỚI] nhãn "Mới" (data-ngay) và "Vừa chăm lại" (data-chamlai) giữ trong bao nhiêu ngày */
 var SO_NGAY_MOI = 30;
+/* [BẢNG LỌC] các nút lọc ở đầu danh sách. Mỗi hàng gồm các nút dạng 'chữ trên nút': 'tag trên thẻ, tag trên thẻ'.
+   Hàng đầu luôn hiện, các hàng sau nằm trong nút Xem hết tag. Mỗi hàng chọn một nút, chọn nhiều hàng thì lọc chồng lên nhau. */
+var BANG_LOC = {
+  'Bối cảnh': {
+    'Hiện đại': 'Hiện đại', 'Cổ đại': 'Cổ đại', 'Việt Nam xưa': 'Nam Bộ Xưa, Bắc Bộ Xưa', 'TXVT': 'TXVT',
+    'Nhà Sterling': 'Sterling Series', 'Kỳ ảo': 'Huyền huyễn, Non Human, Tâm linh, Hệ thống, Xuyên không'
+  },
+  'Quan hệ': {
+    'Cưới trước yêu sau': 'Cưới trước yêu sau', 'Thanh mai trúc mã': 'Thanh mai trúc mã', 'Chủ - tớ': 'Chủ - tớ',
+    'Ngụy cấm kỵ': 'Ngụy cấm kỵ', 'Age gap': 'Age gap', 'Nhiều vợ': 'Nhiều vợ', 'NP': 'NP', 'NTR': 'NTR'
+  },
+  'Không khí': {
+    'Ngọt': 'Ngọt, Đời thường', 'Rom-com': 'Rom-com', 'Ngược': 'Ngược',
+    'Dark Romance': 'Dark Romance, Ám ảnh chiếm hữu, Tàn bạo', 'Trả thù': 'Trả thù', 'Plot ẩn': 'Plot ẩn',
+    'Quyền mưu': 'Quyền mưu, Cung đấu', 'Thế giới ngầm': 'Mafia, Yakuza, Giang hồ', 'CEO': 'CEO', 'Showbiz': 'Showbiz'
+  },
+  'Cặp': { 'BG': 'BG', 'BL': 'BL' }
+};
+/* [CÙNG VŨ TRỤ] mỗi dòng là tên nhóm và mã data-bot của các chồng trong nhóm.
+   Chồng nào có tên ở đây thì trang riêng tự hiện những người còn lại. */
+var VU_TRU = [
+  { ten: 'Gia tộc Sterling', chong: ['arthursterling', 'dominicsterling', 'silassterling'] },
+  { ten: 'Nam Kỳ 1940', chong: ['trankhachuu', 'chauthaidinh', 'macvinhthuyen'] }
+];
 
 /* ════════════════════════════════════════════════════════════════
    TIỆN ÍCH CHUNG
    ════════════════════════════════════════════════════════════════ */
+/* máy khách bật chế độ giảm chuyển động thì không thả hạt rơi, không hiện màn chờ */
+var GIAM_DONG = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(id){ return document.getElementById(id); }
 function mang(ds){ return Array.prototype.slice.call(ds); }
 function esc(t){ return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -1960,66 +1909,40 @@ function quaCherry(chu){
    NÚT SÁNG TỐI
    ════════════════════════════════════════════════════════════════ */
 (function(){
-  var nut = mang(document.querySelectorAll('.theme-toggle'));
-  function laToi(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  var nut = document.querySelector('.theme-toggle'), goc = document.documentElement;
+  function laToi(){ return goc.getAttribute('data-theme') === 'dark'; }
   function ve(){
-    var toi = laToi();
-    nut.forEach(function(b){
-      b.textContent = toi ? '☀️' : '🌙';
-      b.title = toi ? 'Về lại Vườn Ban Mai' : 'Bật chế độ Trăng Máu';
-    });
+    nut.textContent = laToi() ? '☀️' : '🌙';
+    nut.title = laToi() ? 'Về lại Vườn Ban Mai' : 'Bật chế độ Trăng Máu';
   }
-  nut.forEach(function(b){
-    b.addEventListener('click', function(){
-      var toi = !laToi();
-      if(toi) document.documentElement.setAttribute('data-theme', 'dark');
-      else document.documentElement.removeAttribute('data-theme');
-      ghiKho('sherry-theme', toi ? 'dark' : 'light');
-      ve();
-    });
+  nut.addEventListener('click', function(){
+    if(laToi()) goc.removeAttribute('data-theme'); else goc.setAttribute('data-theme', 'dark');
+    ghiKho('sherry-theme', laToi() ? 'dark' : 'light');
+    ve();
   });
   ve();
 })();
 
 /* ════════════════════════════════════════════════════════════════
-   MƯA CHERRY (mùa Giáng sinh thì thành tuyết rơi)
+   HẠT RƠI: ngày thường là mưa cherry; tuyết và cánh hoa nằm trong file js của từng mùa.
+   thaHat(số hạt trên điện thoại, trên máy tính, giây rơi ít nhất, giây cộng thêm tối đa, hàm vẽ từng hạt)
    ════════════════════════════════════════════════════════════════ */
-(function(){
-  var lop = $('drops');
-  if(!lop || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var tuyet = document.documentElement.getAttribute('data-mua') === 'giang-sinh';
-  var hep = window.innerWidth < 560;
-  var dem = tuyet ? (hep ? 26 : 40) : (hep ? 8 : 14);
-  for(var i = 0; i < dem; i++){
-    var p = document.createElement('span');
-    var co;
-    if(tuyet){
-      p.className = 'tuyet';
-      if(i % 6 === 0){                       /* cứ 6 hạt có 1 bông tuyết hình ❄ */
-        p.className = 'tuyet bong';
-        p.textContent = '❄';
-        p.style.fontSize = (11 + Math.random() * 7) + 'px';
-      } else {
-        co = 3.5 + Math.random() * 5;
-        p.style.width = co + 'px';
-        p.style.height = co + 'px';
-      }
-      p.style.opacity = (0.50 + Math.random() * 0.40).toFixed(2);
-      p.style.animationDuration = (9 + Math.random() * 11) + 's';
-      p.style.animationDelay = (-Math.random() * 20) + 's';
-    } else {
-      co = 6 + Math.random() * 7;
-      p.className = 'drop';
-      p.style.width = co + 'px';
-      p.style.height = co + 'px';
-      p.style.opacity = (0.30 + Math.random() * 0.30).toFixed(2);
-      p.style.animationDuration = (12 + Math.random() * 12) + 's';
-      p.style.animationDelay = (-Math.random() * 24) + 's';
-    }
-    p.style.left = (Math.random() * 100) + 'vw';
-    lop.appendChild(p);
+function thaHat(soHep, soRong, giay, them, ve){
+  if(GIAM_DONG) return;
+  for(var i = 0, so = window.innerWidth < 560 ? soHep : soRong; i < so; i++){
+    var hat = document.createElement('span');
+    ve(hat, i);
+    hat.style.left = Math.random() * 100 + 'vw';
+    hat.style.animationDuration = giay + Math.random() * them + 's';
+    hat.style.animationDelay = -Math.random() * (giay + them) + 's';
+    $('drops').appendChild(hat);
   }
-})();
+}
+if(!MUA) thaHat(8, 14, 12, 12, function(hat){
+  hat.className = 'drop';
+  hat.style.width = hat.style.height = 6 + Math.random() * 7 + 'px';
+  hat.style.opacity = (.3 + Math.random() * .3).toFixed(2);
+});
 
 /* ════════════════════════════════════════════════════════════════
    KHUNG NỔI: bảng xếp hạng, sổ lưu bút, cảnh báo 21+
@@ -2152,15 +2075,16 @@ var Dem = (function(){
 var Tym = (function(){
   var nut = {}, dangGui = {};
   function daTym(k){ return !!docKho('sherry-tym-' + k); }
-  function ve(k){
+  function veNut(b, k){
     var so = Dem.soCu(k), on = daTym(k) || !!dangGui[k];
     if(so !== null && dangGui[k]) so++;          /* vừa bấm thì hiện cộng 1 luôn, khỏi chờ mạng */
+    b.querySelector('.fav-n').textContent = (so === null) ? '…' : so;
+    b.classList.toggle('on', on);
+    b.title = on ? 'Bạn đã tym chồng này rồi' : 'Tym cho chồng một cái';
+  }
+  function ve(k){
     nut[k] = (nut[k] || []).filter(function(b){ return document.body.contains(b); });
-    nut[k].forEach(function(b){
-      b.querySelector('.fav-n').textContent = (so === null) ? '…' : so;
-      b.classList.toggle('on', on);
-      b.title = on ? 'Bạn đã tym chồng này rồi' : 'Tym cho chồng một cái';
-    });
+    nut[k].forEach(function(b){ veNut(b, k); });
   }
   function bam(k){
     if(daTym(k) || dangGui[k]) return;
@@ -2173,22 +2097,28 @@ var Tym = (function(){
       if(v === null) nut[k].forEach(function(b){ b.title = 'Mạng lỗi, thử lại nha'; });
     });
   }
-  function gan(b, k){
+  /* nút tym của chồng k, dùng cho cả thẻ và trang chồng */
+  function nutTym(k){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fav';
+    b.innerHTML = '<span class="heart">♥</span> <span class="fav-n"></span>';
+    b.addEventListener('click', function(){ bam(k); });
+    veNut(b, k);
     (nut[k] = nut[k] || []).push(b);
-    b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); bam(k); });
-    ve(k);
+    return b;
   }
   function tai(k, gap){ return Dem.lay(k, gap).then(function(){ ve(k); }); }
-  return { gan: gan, tai: tai };
+  return { nut: nutTym, tai: tai };
 })();
 
 /* ════════════════════════════════════════════════════════════════
    DỮ LIỆU CHỒNG: đọc từ các khối <article> trong vườn
    ════════════════════════════════════════════════════════════════ */
 var DuLieu = (function(){
-  var ds = [], theoKhoa = {}, tatCaTag = [];
-  var homNay = new Date();
+  var ds = [], theoKhoa = {}, homNay = new Date();
   homNay.setHours(0, 0, 0, 0);
+  function conHan(ngay){ return !!ngay && (homNay - ngay) / 86400000 < SO_NGAY_MOI; }
   mang(document.querySelectorAll('#grid .card:not(.soon)')).forEach(function(the){
     var k = (the.getAttribute('data-bot') || '').trim();
     if(!k || theoKhoa[k]) return;
@@ -2198,7 +2128,6 @@ var DuLieu = (function(){
       return { chu: t.textContent.trim(), nguoiLon: t.classList.contains('adult') };
     });
     var tenTag = tags.map(function(t){ return t.chu; });
-    tags.forEach(function(t){ if(!t.nguoiLon && tatCaTag.indexOf(t.chu) < 0) tatCaTag.push(t.chu); });
     var links = [];
     [['data-link', 'data-link-label', 'Gặp chồng liền'], ['data-link2', 'data-link2-label', 'Bản 2'], ['data-link3', 'data-link3-label', 'Bản 3']].forEach(function(a){
       var url = (the.getAttribute(a[0]) || '').trim();
@@ -2206,16 +2135,18 @@ var DuLieu = (function(){
     });
     var mau = 0;
     for(var i = 0; i < k.length; i++) mau = (mau * 31 + k.charCodeAt(i)) % 9973;
-    var ngay = docNgay(the.getAttribute('data-ngay'));
+    var ngay = docNgay(the.getAttribute('data-ngay')), ngayCham = docNgay(the.getAttribute('data-chamlai'));
+    var soTay = (the.getAttribute('data-sotay') || '').trim();
     var c = {
       the: the, khoa: k, ten: ten, tenChuan: chuanTen(ten),
       chu: the.hasAttribute('data-chu') ? the.getAttribute('data-chu') : chuanTen(ten).charAt(0),
       anh: (the.getAttribute('data-img') || '').trim(),
       mau: mau % 5,
       tags: tags,
-      tenTag: tenTag,
+      tagTim: tenTag.map(boDau),
       links: links,
       fb: (the.getAttribute('data-fb') || '').trim(),
+      soTay: /^https?:/i.test(soTay) ? soTay : '',   /* chưa dán link thật thì không hiện nút */
       la21: the.hasAttribute('data-21'),
       khoaLuot: 'click-' + ((the.getAttribute('data-clickkey') || '').trim() || k),
       nenTang: the.getAttribute('data-platform') || NEN_TANG,
@@ -2223,76 +2154,18 @@ var DuLieu = (function(){
       timKiem: boDau(ten + ' ' + tenTag.join(' ') + ' ' + (lore ? lore.textContent : '')),
       viTri: ds.length,
       ngay: ngay,
-      moi: !!ngay && (homNay - ngay) / 86400000 < SO_NGAY_MOI
+      ngayCham: ngayCham,
+      moi: conHan(ngay),
+      chamLai: conHan(ngayCham)
     };
     ds.push(c);
     theoKhoa[k] = c;
   });
-  return { ds: ds, tags: tatCaTag, tim: function(k){ return theoKhoa[k] || null; } };
-})();
-
-/* ════════════════════════════════════════════════════════════════
-   VỪA CHĂM LẠI, SỔ TAY NHẬP VAI, CÙNG VŨ TRỤ
-     [VỪA CHĂM LẠI] viết lại bot cũ thì thêm data-chamlai="24/12/2026" vào thẻ của chồng đó. Thẻ mang nhãn
-                    "Vừa chăm lại" và đứng ngay sau các chồng Mới, hết SO_NGAY_MOI ngày thì tự về chỗ cũ.
-     [SỔ TAY]       thêm data-sotay="link sổ tay" vào thẻ thì trang chồng có nút Sổ tay nhập vai.
-     [CÙNG VŨ TRỤ]  bảng VU_TRU ngay dưới: mỗi dòng là tên nhóm và mã data-bot của các chồng trong nhóm.
-                    Chồng nào có tên trong bảng thì trang riêng tự hiện những người còn lại.
-   ════════════════════════════════════════════════════════════════ */
-var VU_TRU = [
-  { ten: 'Gia tộc Sterling', chong: ['arthursterling', 'dominicsterling', 'silassterling'] },
-  { ten: 'Nam Kỳ 1940', chong: ['trankhachuu', 'chauthaidinh', 'macvinhthuyen'] }
-];
-var PhanThem = (function(){
-  var homNay = new Date();
-  DuLieu.ds.forEach(function(c){
-    var ngay = docNgay(c.the.getAttribute('data-chamlai'));
-    c.soTay = (c.the.getAttribute('data-sotay') || '').trim();
-    c.chamLai = !!ngay && !c.moi && (homNay - ngay) / 86400000 < SO_NGAY_MOI;
-    if(!c.chamLai) return;
-    c.viTri = -ngay;   /* số âm nên đứng trước mọi chồng không có nhãn, ngày gần nhất trước */
-    var nhan = document.createElement('span');
-    nhan.className = 'nhan-moi nhan-cham';
-    nhan.textContent = 'Vừa chăm lại';
-    c.the.appendChild(nhan);
-  });
-
-  var khung = document.createElement('div');
-  khung.className = 'tc-khung is-hidden';
-  khung.innerHTML = '<h3 class="tc-muc">Cùng vũ trụ <span class="tc-dem"></span></h3>' +
-    '<p class="tc-phu">Mấy anh chồng này sống chung một thế giới, có khi bạn sẽ gặp anh này trong bot của anh kia.</p>' +
-    '<div class="vt-ds"></div>';
-  $('tcLore').parentNode.insertAdjacentElement('afterend', khung);
-
-  function veTrang(c){
-    if(c.chamLai) $('tcTags').insertAdjacentHTML('afterbegin', '<span class="tag tag-moi tag-cham">🌱 Vừa chăm lại</span>');
-    if(c.soTay) $('tcFb').insertAdjacentHTML('beforeend', '<a class="tc-fb" href="' + esc(c.soTay) + '" target="_blank" rel="noopener">📒 Sổ tay nhập vai</a>');
-    var tenNhom = [], quen = [];
-    VU_TRU.forEach(function(n){
-      if(n.chong.indexOf(c.khoa) < 0) return;
-      tenNhom.push(n.ten);
-      n.chong.map(DuLieu.tim).forEach(function(x){ if(x && x !== c && quen.indexOf(x) < 0) quen.push(x); });
-    });
-    khung.classList.toggle('is-hidden', !quen.length);
-    khung.querySelector('.tc-dem').textContent = tenNhom.join(', ');
-    var ds = khung.querySelector('.vt-ds');
-    ds.innerHTML = '';
-    quen.forEach(function(x){
-      var a = document.createElement('a'), ten = document.createElement('span');
-      a.className = 'vt-the';
-      a.href = '#garden/' + encodeURIComponent(x.khoa);
-      ten.className = 'vt-ten';
-      ten.textContent = x.tenChuan;
-      a.appendChild(khungAnh(x, 'vt-anh', true));
-      a.appendChild(ten);
-      ds.appendChild(a);
-    });
-  }
-  return { veTrang: veTrang };
+  return { ds: ds, tim: function(k){ return theoKhoa[k] || null; } };
 })();
 
 /* khung ảnh của chồng; chưa có ảnh (hoặc ảnh lỗi) thì hiện quả cherry */
-  var anhHong = {};
+var anhHong = {};
 function khungAnh(c, lop, taiCham){
   var khung = document.createElement('div');
   khung.className = lop;
@@ -2315,118 +2188,121 @@ function khungAnh(c, lop, taiCham){
 
 /* ════════════════════════════════════════════════════════════════
    THỨ TỰ CHỒNG
-     Mới nhất: chồng đang mang nhãn Mới lên đầu (ngày gần nhất trước), còn lại giữ thứ tự trong file.
+     Mới nhất: chồng Mới lên đầu, rồi tới chồng Vừa chăm lại (ngày gần nhất trước), còn lại giữ thứ tự trong file.
      Nhiều tym: tym cao lên trước, bằng tym thì xếp như Mới nhất.
    ════════════════════════════════════════════════════════════════ */
 function theoMoi(a, b){
-  if(a.moi !== b.moi) return a.moi ? -1 : 1;
-  if(a.moi && a.ngay - b.ngay) return b.ngay - a.ngay;
-  return a.viTri - b.viTri;
+  function bac(c){ return c.moi ? 2 : c.chamLai ? 1 : 0; }
+  return bac(b) - bac(a) || (a.moi ? b.ngay - a.ngay : a.chamLai ? b.ngayCham - a.ngayCham : 0) || a.viTri - b.viTri;
 }
 function theoTym(a, b){
   var x = Dem.soCu(a.khoa), y = Dem.soCu(b.khoa);
   return ((y === null ? -1 : y) - (x === null ? -1 : x)) || theoMoi(a, b);
 }
-DuLieu.ds.sort(theoMoi);
+var THE_CHO = mang(document.querySelectorAll('#grid .card.soon'));   /* ô "đang chờ chín" luôn đứng cuối */
+function xepThe(){
+  var manh = document.createDocumentFragment();
+  DuLieu.ds.forEach(function(c){ manh.appendChild(c.the); });
+  THE_CHO.forEach(function(s){ manh.appendChild(s); });
+  $('grid').appendChild(manh);
+}
 
 /* ════════════════════════════════════════════════════════════════
-   THẺ CHỒNG: gắn ảnh, nhãn Mới, link trang riêng, nút tym; đếm số chồng
+   THẺ CHỒNG: gắn ảnh, nhãn Mới, nhãn Vừa chăm lại, link trang riêng, nút tym; đếm số chồng
    Ảnh của 6 thẻ đầu tải sẵn từ lúc khách còn ở cổng, thẻ sau cuộn tới mới tải.
    ════════════════════════════════════════════════════════════════ */
-(function(){
-  var grid = $('grid'), manh = document.createDocumentFragment();
-  DuLieu.ds.forEach(function(c, i){
-    var the = c.the, tags = the.querySelector('.tags'), h3 = the.querySelector('h3');
-    var than = document.createElement('div');
-    than.className = 'card-than';
-    if(tags) than.appendChild(tags);
-    if(h3){
-      h3.innerHTML = '<a class="card-link" href="#garden/' + encodeURIComponent(c.khoa) + '">' + h3.innerHTML + '</a>';
-      than.appendChild(h3);
-    }
-    var chan = document.createElement('div');
-    chan.className = 'card-foot';
-    chan.innerHTML = '<button class="fav" type="button"><span class="heart">♥</span> <span class="fav-n">…</span></button>' +
-                     '<span class="lore-btn">Lore <span>→</span></span>';
-    than.appendChild(chan);
-    the.insertBefore(khungAnh(c, 'card-anh', i >= 6), the.firstChild);
-    the.insertBefore(than, the.querySelector('.lore'));
-    if(c.moi){
-      var n = document.createElement('span');
-      n.className = 'nhan-moi';
-      n.textContent = 'Mới';
-      the.appendChild(n);
-    }
-    Tym.gan(chan.querySelector('.fav'), c.khoa);
-    manh.appendChild(the);
-  });
-  mang(grid.querySelectorAll('.card.soon')).forEach(function(s){ manh.appendChild(s); });
-  grid.appendChild(manh);
-  $('botCount').innerHTML = 'Đang có <span class="bot-count-n">' + DuLieu.ds.length + '</span> quả cherry mọng nước 🍒';
-})();
+DuLieu.ds.sort(theoMoi).forEach(function(c, i){
+  var the = c.the, tags = the.querySelector('.tags'), h3 = the.querySelector('h3');
+  var than = document.createElement('div'), chan = document.createElement('div');
+  than.className = 'card-than';
+  if(tags) than.appendChild(tags);
+  if(h3){
+    h3.innerHTML = '<a class="card-link" href="#garden/' + encodeURIComponent(c.khoa) + '">' + h3.innerHTML + '</a>';
+    than.appendChild(h3);
+  }
+  chan.className = 'card-foot';
+  chan.innerHTML = '<span class="lore-btn">Lore <span>→</span></span>';
+  chan.insertBefore(Tym.nut(c.khoa), chan.firstChild);
+  than.appendChild(chan);
+  the.insertBefore(khungAnh(c, 'card-anh', i >= 6), the.firstChild);
+  the.insertBefore(than, the.querySelector('.lore'));
+  var nhan = (c.moi ? '<span class="nhan">Mới</span>' : '') + (c.chamLai ? '<span class="nhan nhan-cham">Vừa chăm lại</span>' : '');
+  if(nhan) the.insertAdjacentHTML('beforeend', '<div class="nhan-ds">' + nhan + '</div>');
+});
+xepThe();
+$('botCount').innerHTML = 'Đang có <span class="bot-count-n">' + DuLieu.ds.length + '</span> quả cherry mọng nước 🍒';
 
 /* ════════════════════════════════════════════════════════════════
    TÌM KIẾM + LỌC TAG
-   Gõ không dấu vẫn ra (gõ "khiem" vẫn thấy Dương Hữu Khiêm). Tìm cả trong lore.
-   Đang lọc tag nào thì ô tìm kiếm chỉ tìm trong tag đó.
+   Gõ không dấu vẫn ra (gõ "khiem" vẫn thấy Dương Hữu Khiêm). Gõ đúng tên một tag thì chỉ tìm theo tag,
+   còn lại tìm cả tên, tag và lore. Đang bật nút lọc nào thì chỉ tìm trong những chồng khớp nút đó.
    ════════════════════════════════════════════════════════════════ */
-var BoLoc = (function(){
-  var bar = $('filter'), o = $('timO'), xoa = $('timXoa'), trong = $('timTrong'), tag = '*';
-  var choChin = mang($('grid').querySelectorAll('.card.soon'));
-  function chip(nhan, giaTri){
+(function(){
+  var bar = $('filter'), them = $('locThem'), o = $('timO'), xoa = $('timXoa'), trong = $('timTrong');
+  var chips = [], chon = {}, laTag = {};   /* chon: hàng nào đang bật nút nào */
+  DuLieu.ds.forEach(function(c){ c.tagTim.forEach(function(t){ laTag[t] = true; }); });
+
+  function chip(nhan, hang, dsTag){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip';
     b.textContent = nhan;
-    b.setAttribute('data-val', giaTri);
+    b.hang = hang;
+    b.dsTag = dsTag;
+    chips.push(b);
     bar.appendChild(b);
-    return b;
   }
-  chip('Tất cả 🍒', '*').classList.add('on');
-  DuLieu.tags.forEach(function(t){ chip(t, t); });
+  chip('Tất cả 🍒');
+  Object.keys(BANG_LOC).forEach(function(hang, i){
+    if(i) bar.insertAdjacentHTML('beforeend', '<span class="loc-nhan">' + esc(hang) + '</span>');
+    Object.keys(BANG_LOC[hang]).forEach(function(nhan){ chip(nhan, hang, BANG_LOC[hang][nhan].split(',').map(boDau)); });
+  });
 
+  function coTag(c, ds){ return ds.some(function(t){ return c.tagTim.indexOf(t) >= 0; }); }
   function loc(){
-    var tu = boDau(o.value), thay = 0;
+    var tu = boDau(o.value), dangLoc = Object.keys(chon), thay = 0;
+    chips.forEach(function(b){
+      var on = b.hang ? chon[b.hang] === b : !dangLoc.length;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
     DuLieu.ds.forEach(function(c){
-      var hien = (tag === '*' || c.tenTag.indexOf(tag) >= 0) && (!tu || c.timKiem.indexOf(tu) >= 0);
+      var hien = dangLoc.every(function(h){ return coTag(c, chon[h].dsTag); }) &&
+        (!tu || (laTag[tu] ? coTag(c, [tu]) : c.timKiem.indexOf(tu) >= 0));
       c.the.classList.toggle('is-hide', !hien);
       if(hien) thay++;
     });
-    choChin.forEach(function(s){ s.classList.toggle('is-hide', !(tag === '*' && !tu)); });
+    THE_CHO.forEach(function(s){ s.classList.toggle('is-hide', !!tu || dangLoc.length > 0); });
     trong.style.display = thay ? 'none' : 'block';
     xoa.style.display = o.value ? 'flex' : 'none';
   }
   bar.addEventListener('click', function(e){
     var b = e.target.closest('.chip');
     if(!b) return;
-    mang(bar.querySelectorAll('.chip')).forEach(function(x){ x.classList.remove('on'); });
-    b.classList.add('on');
-    tag = b.getAttribute('data-val');
+    if(!b.hang) chon = {};
+    else if(chon[b.hang] === b) delete chon[b.hang];   /* bấm lại nút đang bật là bỏ chọn */
+    else chon[b.hang] = b;
     loc();
+  });
+  them.addEventListener('click', function(){
+    var gon = bar.classList.toggle('thu-gon');
+    them.textContent = gon ? 'Xem hết tag ▾' : 'Thu gọn tag ▴';
+    them.setAttribute('aria-expanded', !gon);
   });
   o.addEventListener('input', loc);
   o.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ o.value = ''; loc(); } });
   xoa.addEventListener('click', function(){ o.value = ''; loc(); o.focus(); });
+  /* bấm một tag trên trang chồng thì về đầu danh sách, chỉ hiện những chồng có tag đó */
+  $('tcTags').addEventListener('click', function(e){
+    var t = e.target.closest('.tag:not(.tag-moi)');
+    if(!t) return;
+    chon = {};
+    o.value = t.textContent;
+    loc();
+    window.addEventListener('hashchange', function(){ window.scrollTo(0, 0); }, { once: true });
+    location.hash = '#garden';
+  });
   loc();
-
-  /* [THU GỌN TAG] thanh tag dài quá 2 hàng thì có nút xem hết / thu gọn */
-  var daXet = false;
-  function khiHien(){
-    if(daXet || bar.offsetParent === null) return;
-    daXet = true;
-    if(bar.scrollHeight <= 95) return;
-    bar.classList.add('thu-gon', 'co-nut-gon');
-    var nut = document.createElement('button');
-    nut.type = 'button';
-    nut.className = 'filter-toggle';
-    nut.textContent = 'Xem hết tag ▾';
-    bar.parentNode.insertBefore(nut, bar.nextSibling);
-    nut.addEventListener('click', function(){
-      var gon = bar.classList.toggle('thu-gon');
-      nut.textContent = gon ? 'Xem hết tag ▾' : 'Thu gọn tag ▴';
-    });
-  }
-  return { khiHien: khiHien };
 })();
 
 /* ════════════════════════════════════════════════════════════════
@@ -2434,15 +2310,10 @@ var BoLoc = (function(){
    Sắp lại cả DuLieu.ds để nút chồng trước, chồng sau trên trang chồng đi theo thứ tự đang xem.
    ════════════════════════════════════════════════════════════════ */
 (function(){
-  var grid = $('grid'), thanh = $('sapXep'), trangThai = thanh.querySelector('.sap-tt');
-  var choChin = mang(grid.querySelectorAll('.card.soon'));
-  var che = 'moi', lan = 0;
+  var thanh = $('sapXep'), trangThai = thanh.querySelector('.sap-tt'), che = 'moi', lan = 0;
   function apDung(){
     DuLieu.ds.sort(che === 'tym' ? theoTym : theoMoi);
-    var manh = document.createDocumentFragment();
-    DuLieu.ds.forEach(function(c){ manh.appendChild(c.the); });
-    choChin.forEach(function(s){ manh.appendChild(s); });
-    grid.appendChild(manh);
+    xepThe();
   }
   /* "Nhiều tym" cần số tym mới của mọi chồng: số nào chưa có thì hỏi gấp.
      Chờ quá 3 giây thì sắp tạm bằng số đang có, đủ số thì sắp lại. */
@@ -2637,47 +2508,58 @@ var TrangChong = (function(){
     });
     return a;
   }
+  /* nút phụ dưới nút vào bot: đọc full plot, sổ tay nhập vai */
+  function nutPhu(url, chu){
+    return url ? '<a class="tc-fb" href="' + esc(url) + '" target="_blank" rel="noopener">' + chu + '</a>' : '';
+  }
+  /* khung Cùng vũ trụ: những chồng chung nhóm với chồng đang xem */
+  function veVuTru(c){
+    var nhom = VU_TRU.filter(function(n){ return n.chong.indexOf(c.khoa) >= 0; }), quen = [];
+    nhom.forEach(function(n){
+      n.chong.map(DuLieu.tim).forEach(function(x){ if(x && x !== c && quen.indexOf(x) < 0) quen.push(x); });
+    });
+    $('tcVuTru').classList.toggle('is-hidden', !quen.length);
+    $('tcNhom').textContent = nhom.map(function(n){ return n.ten; }).join(', ');
+    $('tcQuen').innerHTML = '';
+    quen.forEach(function(x){
+      var a = document.createElement('a');
+      a.className = 'vt-the';
+      a.href = '#garden/' + encodeURIComponent(x.khoa);
+      a.innerHTML = '<span class="vt-ten">' + esc(x.tenChuan) + '</span>';
+      a.insertBefore(khungAnh(x, 'vt-anh', true), a.firstChild);
+      $('tcQuen').appendChild(a);
+    });
+  }
   function mo(c){
     dang = c;
     document.title = c.tenChuan + ' · Vườn Anh Đào của Sherry';
 
-    var cu = $('tcAnh'), anh = khungAnh(c, 'tc-anh', false);
+    var anh = khungAnh(c, 'tc-anh', false);
     anh.id = 'tcAnh';
-    cu.parentNode.replaceChild(anh, cu);
+    $('tcAnh').parentNode.replaceChild(anh, $('tcAnh'));
 
     $('tcTen').textContent = c.ten;
     $('tcTags').innerHTML = (c.moi ? '<span class="tag tag-moi">✨ Mới lên kệ</span>' : '') +
+      (c.chamLai ? '<span class="tag tag-moi tag-cham">🌱 Vừa chăm lại</span>' : '') +
       c.tags.map(function(t){
         return '<span class="tag' + (t.nguoiLon ? ' adult' : '') + '">' + esc(t.chu) + '</span>';
       }).join('');
 
-    var oTym = $('tcTym');
-    oTym.innerHTML = '<button class="fav" type="button"><span class="heart">♥</span> <span class="fav-n">…</span></button>';
-    Tym.gan(oTym.firstChild, c.khoa);
+    $('tcTym').innerHTML = '';
+    $('tcTym').appendChild(Tym.nut(c.khoa));
     Tym.tai(c.khoa, true);
 
     veLuot(c);
     Dem.lay(c.khoaLuot, true).then(function(){ veLuot(c); });
 
-    var links = $('tcLinks');
-    links.innerHTML = '';
-    c.links.forEach(function(l){ links.appendChild(nutLink(c, l)); });
-
-    var fb = $('tcFb');
-    fb.innerHTML = '';
-    if(c.fb){
-      var a = document.createElement('a');
-      a.className = 'tc-fb';
-      a.href = c.fb;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = /facebook\.com|fb\.com|fb\.me/i.test(c.fb) ? '📖 Đọc full plot trên Facebook' : '📖 Đọc full plot';
-      fb.appendChild(a);
-    }
-    PhanThem.veTrang(c);
+    $('tcLinks').innerHTML = '';
+    c.links.forEach(function(l){ $('tcLinks').appendChild(nutLink(c, l)); });
+    $('tcFb').innerHTML = nutPhu(c.fb, /facebook\.com|fb\.com|fb\.me/i.test(c.fb) ? '📖 Đọc full plot trên Facebook' : '📖 Đọc full plot') +
+      nutPhu(c.soTay, '📒 Sổ tay nhập vai');
     $('tcNen').textContent = c.nenTang;
     $('tcNgay').textContent = c.ngay ? '🍒 Lên kệ ngày ' + inNgay(c.ngay) : '';
     $('tcLore').innerHTML = c.loreHTML || '<p>Lore đang được viết...</p>';
+    veVuTru(c);
     Review.moTrang(c);
 
     var i = DuLieu.ds.indexOf(c), truoc = DuLieu.ds[i - 1], sau = DuLieu.ds[i + 1];
@@ -2810,39 +2692,19 @@ var DieuHuong = (function(){
       if(!c){ history.replaceState(null, '', '#garden'); m = [true]; }
     }
     Khung.dongHet();
-    if(c){
-      /* đánh dấu mục lịch sử này là "đi từ danh sách vào" để nút Về vườn biết lùi một bước */
-      if(dangO === 'ds'){ cuonDs = window.pageYOffset; try { history.replaceState({ tuDanhSach: true }, ''); } catch(e){} }
-      cong.classList.add('is-hidden');
-      vuon.classList.remove('is-hidden');
-      dsChong.classList.add('is-hidden');
-      trang.classList.remove('is-hidden');
-      nutVe.textContent = '← Về vườn';
-      nutVe.setAttribute('href', '#garden');
-      TrangChong.mo(c);
-      dangO = 'chong';
-      window.scrollTo(0, 0);
-    } else if(m){
-      var tuTrang = (dangO === 'chong');
-      cong.classList.add('is-hidden');
-      vuon.classList.remove('is-hidden');
-      trang.classList.add('is-hidden');
-      dsChong.classList.remove('is-hidden');
-      nutVe.textContent = '← Về cổng vườn';
-      nutVe.setAttribute('href', '#');
-      document.title = TIEU_DE;
-      TrangChong.dong();
-      dangO = 'ds';
-      window.scrollTo(0, tuTrang ? cuonDs : 0);
-      BoLoc.khiHien();
-    } else {
-      vuon.classList.add('is-hidden');
-      cong.classList.remove('is-hidden');
-      document.title = TIEU_DE;
-      TrangChong.dong();
-      dangO = 'cong';
-      window.scrollTo(0, 0);
-    }
+    var truoc = dangO;
+    dangO = c ? 'chong' : m ? 'ds' : 'cong';
+    /* đánh dấu mục lịch sử này là "đi từ danh sách vào" để nút Về vườn biết lùi một bước */
+    if(c && truoc === 'ds'){ cuonDs = window.pageYOffset; try { history.replaceState({ tuDanhSach: true }, ''); } catch(e){} }
+    cong.classList.toggle('is-hidden', dangO !== 'cong');
+    vuon.classList.toggle('is-hidden', dangO === 'cong');
+    dsChong.classList.toggle('is-hidden', dangO !== 'ds');
+    trang.classList.toggle('is-hidden', dangO !== 'chong');
+    nutVe.textContent = c ? '← Về vườn' : '← Về cổng vườn';
+    nutVe.setAttribute('href', c ? '#garden' : '#');
+    if(c) TrangChong.mo(c);
+    else { document.title = TIEU_DE; TrangChong.dong(); }
+    window.scrollTo(0, dangO === 'ds' && truoc === 'chong' ? cuonDs : 0);
   }
   /* "Về vườn" từ trang chồng: nếu đi từ danh sách vào thì lùi một bước, giữ lịch sử gọn */
   document.addEventListener('click', function(e){
@@ -2857,7 +2719,7 @@ var DieuHuong = (function(){
 })();
 
 /* ════════════════════════════════════════════════════════════════
-   [GIÁNG SINH] MÀN CHỜ: bấm Dạo vườn thì người tuyết cherry đung đưa GS_CHO mili giây rồi mới mở vườn.
+   [MÙA] MÀN CHỜ: trong mùa lễ, bấm Dạo vườn thì logo của mùa đung đưa CHO_VAO_VUON mili giây rồi mới mở vườn.
    Mỗi phiên chỉ hiện một lần; bấm vào màn chờ là vào vườn luôn. Máy bật giảm chuyển động thì bỏ qua.
    ════════════════════════════════════════════════════════════════ */
 (function(){
@@ -2866,13 +2728,12 @@ var DieuHuong = (function(){
   nut.addEventListener('click', function(e){
     var daXem = false;
     try { daXem = !!sessionStorage.getItem('sherry-man-cho'); } catch(loi){}
-    if(document.documentElement.getAttribute('data-mua') !== 'giang-sinh' || !GS_CHO || daXem ||
-       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!MUA || !CHO_VAO_VUON || daXem || GIAM_DONG) return;
     e.preventDefault();
     try { sessionStorage.setItem('sherry-man-cho', '1'); } catch(loi){}
     var anh = $('anhCong');
     $('manChoAnh').src = anh.currentSrc || anh.src;
-    man.querySelector('.man-cho-thanh span').style.animationDuration = GS_CHO + 'ms';
+    man.querySelector('.man-cho-thanh span').style.animationDuration = CHO_VAO_VUON + 'ms';
     man.classList.remove('is-hidden', 'tat');
     var xong = false;
     function vao(){
@@ -2882,7 +2743,7 @@ var DieuHuong = (function(){
       man.classList.add('tat');
       setTimeout(function(){ man.classList.add('is-hidden'); }, 520);
     }
-    setTimeout(vao, GS_CHO);
+    setTimeout(vao, CHO_VAO_VUON);
     man.onclick = vao;
   });
 })();
@@ -2925,6 +2786,7 @@ var DieuHuong = (function(){
   qr.addEventListener('error', function(){ qr.hidden = true; $('ungHoLoi').hidden = false; });
 })();
 
+$('nam').textContent = new Date().getFullYear();
 /* đếm tym cả vườn theo thứ tự đang xếp: thẻ đầu có số trước, thường xong từ lúc khách còn đứng ở cổng */
 DuLieu.ds.forEach(function(c){ Tym.tai(c.khoa); });
 </script>

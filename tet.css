@@ -1,0 +1,135 @@
+/* ════════════════════ THEME TẾT: NỀN HOA, CÀNH ĐÀO, LÌ XÌ ════════════════════
+   index.html chỉ tải file này trong những ngày theme Tết đang bật.
+   [NỀN TẾT] --nen là ảnh nền, --co-nen là cỡ ô lặp (điện thoại chỉnh ở cuối file),
+   --voan là độ dày lớp voan sáng ở giữa trang, chỗ có chữ (cao hơn thì nền nhạt hơn, chữ dễ đọc hơn).
+   --nut là màu nút chính, nhãn Mới, mục đang chọn. */
+:root{
+  --nen:url('nen-tet-luoi.webp');
+  --co-nen:600px 600px;
+  --voan:.4;
+  --voan-toi:.9;
+  --nut:linear-gradient(120deg,#ea4c5b,#c3152f);
+  --bong:rgba(196,21,47,.32);
+  --chu-mau:linear-gradient(118deg,#d3203b 10%,#f0729a 85%);
+}
+:root:not([data-theme="dark"]) body{
+  background-image:
+    linear-gradient(90deg, rgba(255,250,246,.06), rgba(255,250,246,var(--voan)) 20% 80%, rgba(255,250,246,.06)),
+    var(--nen);
+  background-size:auto, var(--co-nen);background-position:0 0, 50% 0;
+}
+:root:not([data-theme="dark"]) .gate{
+  background:
+    radial-gradient(farthest-side at 0 0, rgba(255,250,246,.9) 45%, rgba(255,250,246,0)) 0 0/min(480px,74vw) 200px no-repeat,
+    radial-gradient(closest-side, rgba(255,250,246,.76) 48%, rgba(255,250,246,0)) 50% 50%/min(720px,122vw) 108% no-repeat;
+}
+[data-theme="dark"] body{
+  background-image:
+    radial-gradient(900px 540px at 50% -8%, rgba(150,30,50,.42), transparent 62%),
+    radial-gradient(760px 580px at 108% 82%, rgba(150,60,30,.26), transparent 58%),
+    linear-gradient(rgba(26,11,17,var(--voan-toi)), rgba(26,11,17,var(--voan-toi))),
+    var(--nen);
+  background-size:auto, auto, auto, var(--co-nen);background-position:0 0, 0 0, 0 0, 50% 0;
+}
+/* cánh đào, cánh mai rơi */
+.canh-hoa{
+  position:absolute;top:-4vh;border-radius:82% 8% 74% 12%;
+  background:linear-gradient(135deg,#ffd3df,#f48dac);
+  will-change:transform;animation:hoaRoi linear infinite;
+}
+.canh-hoa.mai{background:linear-gradient(135deg,#ffe99a,#f6b62c);border-radius:60% 34% 62% 30%}
+@keyframes hoaRoi{
+  0%  {transform:translate3d(0,-4vh,0) rotate(0deg)}
+  25% {transform:translate3d(5vw,24vh,0) rotate(110deg) rotateX(60deg)}
+  50% {transform:translate3d(-2vw,52vh,0) rotate(200deg)}
+  75% {transform:translate3d(4vw,79vh,0) rotate(300deg) rotateX(60deg)}
+  100%{transform:translate3d(-1vw,108vh,0) rotate(400deg)}
+}
+/* thanh đầu: dây lồng đèn, lì xì treo dưới mép */
+:root:not([data-theme="dark"]) .topbar{background:rgba(255,250,246,.95)}
+.topbar{border-bottom-color:rgba(222,172,80,.6)}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:36px;pointer-events:none;
+  background:url('day-den-tet.webp') 50% 0/118.8px 36px repeat-x;
+}
+/* cổng: cành đào góc trên trái, bao lì xì treo trên cành, câu đối hai bên (chỉ máy tính) */
+.gate .overline::before{content:"🌸 "}
+.gate .overline::after{content:" 🌸"}
+.gate::before{
+  content:"";position:absolute;left:0;top:0;width:min(440px,60vw);aspect-ratio:480/180;pointer-events:none;
+  background:url('canh-dao-tet.webp') 0 0/100% auto no-repeat;
+}
+.li-xi{
+  position:absolute;left:min(236px,31vw);top:min(62px,8.6vw);
+  display:flex;flex-direction:column;align-items:center;padding:0;border:none;background:none;cursor:pointer;font-family:inherit;
+  transform-origin:50% 0;animation:liXiDua 3s ease-in-out infinite alternate;
+}
+.li-xi::before{content:"";width:1.5px;height:34px;background:#dcaa4c}
+.li-xi img{width:38px;height:auto;filter:drop-shadow(0 5px 8px rgba(150,20,40,.28))}
+.li-xi span{margin-top:3px;font-family:inherit;font-size:.68rem;font-weight:600;white-space:nowrap;color:#c4203a;text-shadow:0 0 5px #fff, 0 0 5px #fff}
+.li-xi.phu{left:min(338px,46vw);top:min(66px,9vw);animation-duration:2.4s;pointer-events:none}
+.li-xi.phu::before{height:16px}
+.li-xi.phu img{width:24px}
+[data-theme="dark"] .li-xi span{color:#ffc9b8;text-shadow:none}
+@keyframes liXiDua{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.cau-doi{display:none}
+@media (min-width:1000px){
+  .cau-doi{
+    position:absolute;top:55%;transform:translateY(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:2px;width:82px;padding:20px 0 22px;
+    border-radius:12px;border:2px solid #f3cb72;
+    background:linear-gradient(170deg,#e2404f,#b8152f);
+    box-shadow:inset 0 0 0 4px #b8152f, inset 0 0 0 5px rgba(243,203,114,.7), 0 16px 34px rgba(150,20,40,.26);
+    font-family:var(--tieu-de);font-weight:700;font-style:italic;font-size:1.62rem;line-height:1.42;color:#ffe6a6;
+  }
+  .cau-doi.trai{left:calc(50% - 470px)}
+  .cau-doi.phai{right:calc(50% - 470px)}
+}
+/* thảm hoa dưới chân màn hình; trong vườn có thêm một bao lì xì cắm ở góc phải, bốc rồi thì tự ẩn */
+body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;z-index:29;height:60px;pointer-events:none;
+  background:url('tham-hoa-tet.webp') 0 100%/394px 60px repeat-x;
+  filter:drop-shadow(0 -2px 4px rgba(190,70,110,.18));
+}
+[data-theme="dark"] body::after{opacity:.55}
+.footer{padding-bottom:92px}
+.li-xi-vuon{
+  position:fixed;right:20px;bottom:26px;z-index:28;padding:0;border:none;background:none;cursor:pointer;
+  transform-origin:50% 100%;animation:liXiDua 1.6s ease-in-out infinite alternate;
+}
+.li-xi-vuon img{display:block;width:44px;height:auto;filter:drop-shadow(0 5px 9px rgba(150,20,40,.3))}
+.gate:not(.is-hidden) ~ .li-xi-vuon,.da-boc .li-xi-vuon{display:none}
+/* khung mở bao lì xì */
+.loc-box{max-width:360px;overflow-y:auto}
+.loc-dau{position:relative;flex-shrink:0;height:92px;background:radial-gradient(120% 150% at 50% 0, #ea4c5b, #bf152f);border-bottom:3px solid #f3cb72}
+.loc-dau span{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:14px;
+  color:#ffe6a6;font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+}
+.loc-dau::after{
+  content:"";position:absolute;left:50%;bottom:-23px;width:44px;height:44px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffe9ae,#efb94a);border:2px solid #fff6e4;box-shadow:0 4px 12px rgba(150,90,10,.3);
+}
+.loc-than{padding:36px 26px 22px;text-align:center}
+.loc-anh{position:relative;width:96px;height:96px;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:3px solid #f3cb72}
+.loc-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.loc-anh .phoi .seal{width:62%}
+.loc-ten{font-family:var(--tieu-de);font-weight:600;font-size:1.5rem;line-height:1.25;color:var(--head)}
+.loc-loi{margin:10px 0 18px;font-family:var(--tieu-de);font-style:italic;font-weight:500;font-size:1.28rem;line-height:1.5;color:var(--ink)}
+.loc-nho{margin-top:12px;font-size:.74rem;color:var(--muted)}
+.loc-nho:empty{display:none}
+/* viền vàng quanh nút Dạo vườn, viền đỏ vàng trên đầu thẻ khi rê chuột */
+.cta .btn{box-shadow:0 0 0 2px #fff6e4, 0 0 0 3.5px #f0c264, 0 10px 26px rgba(196,21,47,.3)}
+.card::before{height:3px;background:linear-gradient(90deg,#e2404f,#f3cb72,#e2404f)}
+@media (max-width:600px){
+  :root{--co-nen:520px 520px}
+  .gate{padding-top:138px;padding-bottom:84px}
+  .li-xi::before{height:22px}
+  .li-xi img{width:32px}
+  .li-xi.phu::before{height:12px}
+  .li-xi.phu img{width:19px}
+  .li-xi-vuon{right:16px;bottom:24px}
+}
+@media (prefers-reduced-motion: reduce){
+  .li-xi,.li-xi-vuon{animation:none}
+}

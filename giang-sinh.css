@@ -1,0 +1,79 @@
+/* ════════════════════ THEME GIÁNG SINH: NỀN KẸO GẬY, TUYẾT RƠI, DÂY ĐÈN ════════════════════
+   index.html chỉ tải file này trong những ngày theme Giáng sinh đang bật.
+   [NỀN GIÁNG SINH] --nen là ảnh nền, --co-nen là cỡ ô lặp (điện thoại chỉnh ở cuối file),
+   --voan và --voan-toi là độ dày lớp voan ban ngày và ban đêm (cao hơn thì nền nhạt hơn, chữ dễ đọc hơn).
+   --nut là màu nút chính, nhãn Mới, mục đang chọn. */
+:root{
+  --nen:url('nen-keo-gay.jpg');
+  --co-nen:275px 350px;
+  --voan:.6;
+  --voan-toi:.86;
+  --nut:linear-gradient(120deg,#ec4d6c,#c8173e);
+  --bong:rgba(200,23,62,.32);
+  --chu-mau:linear-gradient(118deg,#d81e47 10%,#f0729a 85%);
+}
+/* hạt tuyết và bông tuyết */
+.tuyet{
+  position:absolute;top:-4vh;border-radius:50%;
+  background:#fff;box-shadow:0 0 5px rgba(150,95,125,.35);
+  will-change:transform;
+  animation:tuyetRoi linear infinite;
+}
+.tuyet.bong{
+  background:none;box-shadow:none;border-radius:0;
+  color:#fff;line-height:1;font-family:sans-serif;
+  text-shadow:0 0 4px rgba(150,95,125,.55);
+}
+@keyframes tuyetRoi{
+  0%  {transform:translate3d(0,-4vh,0) rotate(0deg)}
+  25% {transform:translate3d(2.5vw,24vh,0) rotate(60deg)}
+  50% {transform:translate3d(-1.5vw,52vh,0) rotate(120deg)}
+  75% {transform:translate3d(2vw,79vh,0) rotate(180deg)}
+  100%{transform:translate3d(-1vw,108vh,0) rotate(240deg)}
+}
+/* ban ngày nền sáng: viền mờ quanh hạt tuyết cho dễ thấy */
+:root:not([data-theme="dark"]) .tuyet:not(.bong){box-shadow:0 0 0 1px rgba(205,150,178,.35), 0 1px 5px rgba(120,70,100,.35)}
+:root:not([data-theme="dark"]) .tuyet.bong{text-shadow:0 0 1px rgba(150,90,120,.9), 0 0 5px rgba(150,90,120,.5)}
+/* thanh đầu: nền trắng kem, dây đèn nhấp nháy ngay dưới mép */
+:root:not([data-theme="dark"]) .topbar{background:rgba(255,252,249,.94)}
+.topbar{border-bottom-color:rgba(70,120,90,.5)}
+.topbar::before,.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:12px;pointer-events:none;
+  animation:denNhay 1.4s ease-in-out infinite alternate;
+}
+.topbar::before{
+  background:
+    radial-gradient(circle at 7px 6px, #e0284f 3.3px, transparent 4px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 35px 6px, #f2b632 3.3px, transparent 4px) 0 0/56px 12px repeat-x;
+}
+.topbar::after{
+  background:
+    radial-gradient(circle at 21px 6px, #2e9a5e 3.3px, transparent 4px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 49px 6px, #f07aa5 3.3px, transparent 4px) 0 0/56px 12px repeat-x;
+  animation-delay:-1.4s;
+}
+@keyframes denNhay{from{opacity:.3}to{opacity:1}}
+/* cổng vườn: bông tuyết hai bên dòng chào */
+.gate .overline::before{content:"❄ "}
+.gate .overline::after{content:" ❄"}
+/* bờ tuyết dưới chân màn hình, ở cả cổng lẫn trong vườn: nằm trên nội dung, ngay dưới các nút nổi,
+   cuộn trang thì vẫn đứng yên ở chân màn hình. Bấm xuyên qua được.
+   Muốn tuyết cao hơn nữa thì tăng hai số 27px, 36px (độ cao hai lớp đụn tuyết) và các số 38px, 50px đi kèm */
+body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;z-index:29;height:50px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 56px 27px at 50% 100%, rgba(255,255,255,.95) 96%, transparent 100%) 0 100%/112px 38px repeat-x,
+    radial-gradient(ellipse 82px 36px at 50% 100%, rgba(255,255,255,.8) 96%, transparent 100%) 50px 100%/164px 50px repeat-x;
+  filter:drop-shadow(0 -1px 3px rgba(150,100,130,.3));
+}
+[data-theme="dark"] body::after{opacity:.2}
+/* chừa chỗ cuối trang để dòng chữ cuối cùng không bị tuyết che */
+.footer{padding-bottom:84px}
+/* viền sọc kẹo gậy hiện trên đầu thẻ khi rê chuột */
+.card::before{height:3px;background:repeating-linear-gradient(45deg,#e0284f 0 6px,#fff 6px 12px)}
+@media (max-width:600px){
+  :root{--co-nen:220px 280px}
+}
+@media (prefers-reduced-motion: reduce){
+  .topbar::before,.topbar::after{animation:none}
+}
