@@ -17,11 +17,9 @@ var LOI_CHUC = {
   nonhuman: '“Người ta nói Tết là phải ngồi sát nhau cho ấm. Anh học được rồi. Em lại đây.”',
   nghiemthengan: '“Năm ngoái em biến mất đúng mùa tuyết. Năm nay tôi lì xì trước, để xem em tính chạy đi đâu.”',
   canhlangxuyen: '“Đêm giao thừa không được trèo tường ra phố xem pháo hoa. Muốn xem thì qua Đông Cung, ta cho người đốt.”',
-  laroseraie: 'Ba phong bao đỏ đặt trước cửa phòng bạn, không cái nào ghi tên. Cả ba người đều đang chờ xem bạn cầm cái nào lên trước.',
   tahuyencan: '“Giao thừa, Trẫm ở Trữ Tú cung. Miễn lễ.”',
   hoangvidangkhoa: '“Dạ shop chúc khách iu năm mới, tặng bé mèo hai hũ pate cá hồi nha. Cho shop hỏi xíu, Tết này khách đi chơi với ai vậy ạ?”',
   minhkhe: '“Chín cái Tết, năm nào anh cũng bày thêm một đôi đũa. Em có về hay không thì mâm cơm vẫn đủ hai người.”',
-  momoirosento: 'Ba ông chú mặt hầm hầm đứng trước cửa nhà tắm từ sáng sớm. Sau lưng mỗi người giấu một bao lì xì.',
   chauthaidinh: '“Ba ngày Tết tôi không tiếp khách, ngồi nhà nghe mình ca thôi. Bao đỏ tôi để trong hộp phấn, mình mở ra coi.”',
   phamthevinh: '“Tiền mừng tuổi đây, cầm lấy. Đứng đực ra đấy làm gì, xuống bếp ăn cho no rồi hẵng làm.”',
   arthursterling: '“Năm mới, little lamb. Trong bao là chìa khóa vườn hồng, không phải chìa khóa cổng.”',
@@ -93,8 +91,9 @@ thaHat(18, 28, 10, 11, function(hat, i){
     $('locNgay').textContent = ngayAm();
     $('locAnh').innerHTML = c ? '' : '<div class="phoi m0">' + quaCherry('') + '</div>';
     if(c) $('locAnh').appendChild(khungAnh(c, '', false));
-    $('locTen').textContent = c ? c.tenChuan : 'Sherry';
-    $('locLoi').textContent = LOI_CHUC[ai];
+    /* tên hiện trên bao cho bot đặt tên theo plot. Thêm người thì ghi tiếp, cách nhau bằng dấu phẩy */
+    $('locTen').textContent = { minhkhe: 'Tô Diễn Hành' }[ai] || (c ? c.tenChuan : 'Sherry');
+     $('locLoi').textContent = LOI_CHUC[ai];
     nut.textContent = c ? 'Ghé thăm chồng →' : 'Chúc lại Sherry →';
     nut.href = c ? '#garden/' + encodeURIComponent(ai) : '#garden';
     nut.onclick = c ? null : function(e){ e.preventDefault(); Khung.dong(khung); $('reviewOpen').click(); };
