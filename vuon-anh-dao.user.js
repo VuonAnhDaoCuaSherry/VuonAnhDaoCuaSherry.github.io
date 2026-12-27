@@ -2,7 +2,7 @@
 // @name         Vườn Anh Đào cho AI Studio
 // @namespace    https://sherrycherrydtmt.github.io/
 // @homepageURL  https://vuonanhdaocuasherry.github.io/
-// @version      1.4.1
+// @version      1.4.4
 // @description  Theme, nền và công cụ nhập vai (RP) cho khung chat của Google AI Studio
 // @author       Sherry Cherry
 // @match        https://aistudio.google.com/*
@@ -15,7 +15,7 @@
 
 (function run() {
   'use strict';
-  const VERSION = '1.4.1', rank = v => String(v).split('.').reduce((a, x) => a * 100 + +x, 0), older = window.__vuonAnhDao, restOld = window.__vuonAnhDaoNghi; // older: có bản cũ cài song song và đã chạy trước, restOld: cách bảo nó nghỉ
+  const VERSION = '1.4.4', rank = v => String(v).split('.').reduce((a, x) => a * 100 + +x, 0), older = window.__vuonAnhDao, restOld = window.__vuonAnhDaoNghi; // older: có bản cũ cài song song và đã chạy trước, restOld: cách bảo nó nghỉ
   if (window.top !== window.self || (older && rank(older) >= rank(VERSION))) return;
   if (!document.documentElement) { new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); run(); } }).observe(document, { childList: true }); return; }
   window.__vuonAnhDao = VERSION;
@@ -211,7 +211,7 @@
   let db = cleanDb(before), saveTimer = 0;
   // Lưu hai nơi: localStorage để lần sau mở lên có liền, IndexedDB để dành phòng khi trang tự dọn localStorage
   const slot = { page: 'chưa', store: 'chưa', back: 0 };
-  const toPage = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); slot.page = 'được'; } catch (e) { slot.page = 'hỏng'; errors.push('lưu thiết lập: ' + e.message); } };
+  const toPage = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); slot.page = 'được'; } catch (e) { if (slot.page !== 'hỏng') errors.push('lưu thiết lập: ' + e.message); slot.page = 'hỏng'; } };
   const toStore = () => idb('pic', 'readwrite', s => s.put(JSON.stringify(db), SAFE)).then(() => { slot.store = 'được'; }, e => { slot.store = 'hỏng'; errors.push('lưu dự phòng: ' + e?.message); });
   const flush = () => { clearTimeout(saveTimer); saveTimer = 0; db.at = Date.now(); toPage(); toStore(); };
   // Bản dự phòng mới hơn nghĩa là localStorage đã bị dọn hoặc không ghi được
@@ -336,7 +336,7 @@
   /* ───────────── 5. CSS áp lên trang chat ───────────── */
   const CHAT = '.chat-view-container:not(.zero-state, .side-by-side)';
   const MINE = 'ms-chat-turn[data-sc-role="user"]', BOT = 'ms-chat-turn[data-sc-role="model"]';
-  const CQ = 'html[data-sc][data-sc-look="coquette"]';
+  const CQ = 'html[data-sc][data-sc-look="coquette"]', LAYERS = ':is(.chat-turn-container,.virtual-scroll-container,.turn-content,[data-sc-way],[data-sc-text])';
   const PAGE_CSS = `
 html[data-sc]{color-scheme:var(--sc-scheme);background:var(--sc-bg)!important}
 :is(#sc-ui,#sc-bar):not([data-v="3"]){display:none!important}
@@ -390,7 +390,14 @@ html[data-sc-focus] :is(ms-navbar-v2,ms-navbar,ms-side-nav,ms-playground-toolbar
 
 /* Cột chat */
 html[data-sc] ${CHAT}{max-width:none!important;width:100%!important;margin-inline:0!important;padding-inline:0!important}
-html[data-sc] ${CHAT} ms-autoscroll-container{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-inline:clamp(8px,3vw,30px)!important;scrollbar-width:thin;scrollbar-color:var(--sc-accent) transparent}
+html[data-sc] ${CHAT} ms-autoscroll-container{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-inline:clamp(8px,3vw,30px)!important;scrollbar-width:thin;scrollbar-color:var(--sc-grip) transparent;overflow-anchor:none!important}
+@media (hover:hover) and (pointer:fine){@supports selector(::-webkit-scrollbar){
+html[data-sc] ${CHAT} ms-autoscroll-container{scrollbar-width:auto!important;scrollbar-color:auto!important}
+html[data-sc] ${CHAT} ms-autoscroll-container::-webkit-scrollbar{display:block!important;width:14px!important;background:transparent}
+html[data-sc] ${CHAT} ms-autoscroll-container::-webkit-scrollbar-track{background:transparent}
+html[data-sc] ${CHAT} ms-autoscroll-container::-webkit-scrollbar-thumb{min-height:72px;border:4px solid transparent;border-radius:99px;background:var(--sc-grip) padding-box}
+html[data-sc] ${CHAT} ms-autoscroll-container::-webkit-scrollbar-thumb:is(:hover,:active){background-color:var(--sc-ink)}
+}}
 html[data-sc] ${CHAT} .chat-session-content{--ms-chat-session-content-max-width:var(--sc-width);max-width:var(--sc-width)!important;width:100%!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box!important;background:transparent}
 html[data-sc-norail] :is(ms-items-scrollbar,ms-prompt-scrollbar){display:none!important}
 html[data-sc] ms-items-scrollbar .scrollbar-line{background:var(--sc-line)!important}
@@ -410,7 +417,7 @@ html[data-sc] [data-sc-head]::before{content:var(--sc-n);display:block;flex:none
 html[data-sc] [data-sc-head="model"]{--sc-n:var(--sc-bot)}
 html[data-sc] [data-sc-head="user"]{--sc-n:var(--sc-me)}
 html[data-sc] [data-sc-head="user"]::before{text-align:right}
-html[data-sc-count] [data-sc-words]::after{content:attr(data-sc-words) " chữ";align-self:flex-start;height:17px;padding-left:14px;color:var(--sc-muted);font:600 12.5px/17px var(--sc-ui)}
+html[data-sc-count] [data-sc-head][data-sc-words]::after{content:attr(data-sc-words) " chữ";align-self:flex-start;height:17px;padding-left:14px;color:var(--sc-muted);font:600 12.5px/17px var(--sc-ui)}
 
 html[data-sc] ms-chat-turn .chat-turn-container:not(.edit) [data-sc-way]{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 
@@ -423,8 +430,8 @@ html[data-sc]:not([data-sc-layout="page"],[data-sc-look="night"]) :is(${MINE},${
 html[data-sc]:not([data-sc-layout="page"],[data-sc-look="night"]) :is(${MINE},${BOT}) .chat-turn-container:not(.edit) [data-sc-text]::after{content:"";position:absolute;inset:calc(100% + var(--sc-bd,0px)) 14px auto;height:14px;background:radial-gradient(50% 100% at 50% 0,var(--sc-shade),transparent);pointer-events:none}
 
 /* Chữ */
-html[data-sc] ms-chat-turn :is([data-sc-text],ms-text-chunk,ms-conversation-markdown:not(.thought-detail-text),.markdown,.markdown-wrapper,ms-cmark-node):not(.thought-detail-text *,ms-thought-chunk *){font-family:var(--sc-font)!important;font-size:var(--sc-size)!important;line-height:var(--sc-lh)!important;letter-spacing:normal!important;color:var(--sc-text)!important}
-html[data-sc] ms-chat-turn [data-sc-text] :is(p,li,blockquote,td,th,dd,dt){font-family:inherit!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+html[data-sc] ms-chat-turn :is([data-sc-text],ms-text-chunk,ms-conversation-markdown:not(.thought-detail-text),.markdown,.markdown-wrapper):not(.thought-detail-text *,ms-thought-chunk *){font-family:var(--sc-font)!important;font-size:var(--sc-size)!important;line-height:var(--sc-lh)!important;letter-spacing:normal!important;color:var(--sc-text)!important}
+html[data-sc] ms-chat-turn [data-sc-text] :is(ms-cmark-node,p,li,blockquote,td,th,dd,dt){font-family:inherit!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important;letter-spacing:inherit!important}
 html[data-sc] ms-chat-turn [data-sc-text] p{margin:0 0 .85em!important}
 html[data-sc] ms-chat-turn [data-sc-text] :is(ms-cmark-node,.markdown,.markdown-wrapper,.model-text)>p:last-child{margin-bottom:0!important}
 html[data-sc-indent] ${BOT} [data-sc-text] p{text-indent:1.6em}
@@ -436,6 +443,7 @@ html[data-sc] ms-chat-turn [data-sc-text] :is(h1,h2,h3,h4,h5,h6){margin:.9em 0 .
 html[data-sc] ms-chat-turn [data-sc-text] :is(h1,h2){font-size:1.25em!important}
 html[data-sc] ms-chat-turn [data-sc-text] :is(h3,h4,h5,h6){font-size:1.1em!important}
 html[data-sc] ms-chat-turn [data-sc-text] a{color:var(--sc-ink)!important}
+html[data-sc] ms-chat-turn [data-sc-text] :is(em,i:not(.material-icons,.material-symbols-outlined),strong,b,h1,h2,h3,h4,h5,h6,a) :is(ms-cmark-node,span){color:inherit!important}
 html[data-sc] ms-chat-turn [data-sc-text] hr{margin:1.2em auto!important}
 html[data-sc] ms-chat-turn [data-sc-text] blockquote{margin:.7em 0!important;padding:.6em 1.05em!important;border:0!important;background:var(--sc-note)!important;font-style:normal!important}
 html[data-sc] ms-chat-turn [data-sc-text] blockquote+blockquote{margin-top:-.2em!important}
@@ -467,12 +475,21 @@ html[data-sc] ms-chat-turn.sc-found [data-sc-text]{animation:sc-found 1.7s ease-
 /* Phần suy nghĩ và nút của AI Studio */
 html[data-sc-nothink] :is(ms-chat-turn[data-sc-think],ms-chat-turn ms-thought-chunk,ms-agent-activity-steps .natural-trace){display:none!important}
 html[data-sc] ms-chat-turn[data-sc-think] [data-sc-head]::before{display:none}
+html[data-sc]:not([data-sc-layout="page"]) ms-chat-turn[data-sc-think] .chat-turn-container{padding-bottom:2px!important;margin-bottom:4px!important}
+html[data-sc]:not([data-sc-layout="page"]) ms-chat-turn[data-sc-think]:not([data-sc-cho]) .turn-content{width:fit-content!important;max-width:100%!important;box-sizing:border-box;padding:5px 14px!important;border-radius:17px;background:var(--sc-panel)!important;color:var(--sc-muted)}
+html[data-sc] ms-chat-turn .actions-container{z-index:4!important}
 html[data-sc] ms-chat-turn .actions.hover-or-edit{background:var(--sc-panel)!important;border:1px solid var(--sc-line)!important;border-radius:16px!important}
 html[data-sc] ms-chat-turn .actions.hover-or-edit button{color:var(--sc-muted)!important}
 @media (hover:none){html[data-sc] ms-chat-turn .actions.hover-or-edit button{opacity:1!important}}
 html[data-sc] ms-chat-turn .edit [data-sc-text]{width:100%!important;max-width:100%!important;box-sizing:border-box}
 html[data-sc] ${MINE} .edit [data-sc-text]{background:var(--sc-glass-me)!important;border-radius:26px 8px 26px 26px!important;padding:12px 20px!important}
-html[data-sc] ms-chat-turn .edit textarea{color:var(--sc-text)!important;font:400 var(--sc-size)/var(--sc-lh) var(--sc-font)!important}
+html[data-sc] ms-chat-turn .edit :is(ms-autosize-textarea,[data-value],textarea),html[data-sc] ms-chat-turn .edit :is(ms-autosize-textarea,[data-value])::after{font:400 var(--sc-size)/var(--sc-lh) var(--sc-font)!important;letter-spacing:normal!important}
+html[data-sc] ms-chat-turn .edit textarea{color:var(--sc-text)!important;resize:none!important}
+@supports (field-sizing:content){html[data-sc] ms-chat-turn .edit textarea{field-sizing:content!important;box-sizing:border-box!important;width:100%!important;height:auto!important;max-height:none!important;overflow:hidden!important}}
+html[data-sc] ms-chat-turn[data-sc-cho]{contain-intrinsic-height:var(--sc-ca)!important}
+html[data-sc] ms-chat-turn[data-sc-cho] :is(.virtual-scroll-container,.user-prompt-container,.model-prompt-container){height:var(--sc-cao)!important;min-height:0!important;max-height:none!important}
+html[data-sc] ms-chat-turn[data-sc-near]:not([data-sc-cho]),html[data-sc] ms-chat-turn[data-sc-near]:not([data-sc-cho]) ${LAYERS},html[data-sc]:not([data-sc-shy]) ms-chat-turn[data-sc-near],html[data-sc]:not([data-sc-shy]) ms-chat-turn[data-sc-near] ${LAYERS}{content-visibility:visible!important}
+html[data-sc] ms-chat-turn[data-sc-near]:not([data-sc-cho]) .virtual-scroll-container>div:empty:not(.turn-content){display:none!important}
 
 /* Khung nhập */
 html[data-sc] :is(.chunk-editor-main,ms-chunk-editor) footer{width:100%!important;max-width:none!important;margin-inline:0!important;align-items:center!important;box-sizing:border-box!important}
@@ -585,7 +602,7 @@ html[data-sc-night] #sc-bg .meadow{filter:brightness(.46) saturate(.9)}
 ${NT} ms-playground-toolbar{position:relative;z-index:4;overflow:visible!important;background:var(--sc-topbar)!important}
 ${NT} ms-playground-toolbar::after{display:block!important;content:""!important;position:absolute!important;inset:100% 0 auto!important;height:58px!important;transform:none!important;background:var(--sc-string) 50% 0/396px 50px repeat-x,var(--sc-fade)!important;pointer-events:none}
 ${NT} :is(ms-header,ms-playground-toolbar) :is(.page-title,.mode-title){color:var(--sc-ink)!important;font-family:var(--sc-title)!important;font-weight:600!important;font-size:17px!important}
-${NT} ms-autoscroll-container{padding-top:58px!important;scrollbar-color:var(--sc-wire) transparent!important}
+${NT} ms-autoscroll-container{padding-top:58px!important}
 ${NT} ms-hallucinations-disclaimer{background:none!important}
 
 /* Thanh bên và Run settings */
@@ -613,6 +630,10 @@ ${NT} ${BOT}[data-sc-deco="4"]{--sc-p:var(--sc-peek);--sc-pw:92px;--sc-ph:68px;-
 ${NT} ${BOT}[data-sc-deco="5"]{--sc-p:var(--sc-bloom);--sc-pw:38px;--sc-ph:37px;--sc-pr:24px;--sc-pb:-17px;--sc-room:60px}
 ${NT}:not([data-sc-layout="page"]) ${BOT} [data-sc-text]::before{content:"";position:absolute;right:var(--sc-pr);bottom:calc(100% + var(--sc-pb));width:var(--sc-pw);height:var(--sc-ph);background:var(--sc-p) 50% 100%/contain no-repeat;pointer-events:none}
 ${NT} ${BOT} [data-sc-text]~[data-sc-text]::before{display:none}
+/* AI Studio cắt mọi thứ thò ra khỏi khung của lượt, nên đồ trang trí cao hơn mép khung lời bao nhiêu thì chừa bấy nhiêu ngay bên trong lượt. Có tên bot thì hàng tên đã chừa sẵn một phần */
+${NT}:not([data-sc-layout="page"]) ${BOT}[data-sc-deco] [data-sc-text]{margin-top:calc(var(--sc-ph) + var(--sc-pb) - 5px)!important}
+${NT}:not([data-sc-layout="page"]) ${BOT}[data-sc-deco] [data-sc-text]~[data-sc-text],${NT}[data-sc-named]:not([data-sc-layout="page"]) ${BOT}[data-sc-deco] [data-sc-text]{margin-top:0!important}
+${NT}:not([data-sc-layout="page"]) ${BOT}[data-sc-deco] [data-sc-head]::before{margin-top:max(0px,calc(var(--sc-ph) + var(--sc-pb) - 43px))}
 ${NT} ${MINE} .chat-turn-container:not(.edit) [data-sc-text]{padding:16px 24px 17px!important;border:1.5px solid var(--sc-wire)!important;border-radius:24px 24px 8px 24px!important;background:var(--sc-smoke)!important;box-shadow:none!important}
 ${NT} ms-chat-turn [data-sc-text] hr{width:auto;height:36px!important;border:0!important;background:var(--sc-rule) 50% 50%/168px 34px no-repeat!important;opacity:1}
 
@@ -805,7 +826,7 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
     loadFont(wear.body, wear.title, wear.head, font);
     const pic = u => u ? `url("${u}")` : 'none', fall = f => SERIF.includes(f) || f === 'Cormorant Infant' ? 'Georgia,"Times New Roman",serif' : f === 'Luxurious Script' ? '"Snell Roundhand",cursive' : 'Nunito,system-ui,sans-serif';
     const v = {
-      scheme: d ? 'dark' : 'light', bg: c.bg, panel: c.panel, user: c.user, text: c.text, muted: c.muted, faint: rgba(c.muted, .6), say: c.say, think: c.think, accent: c.accent, on: c.on, ink: c.ink,
+      scheme: d ? 'dark' : 'light', bg: c.bg, panel: c.panel, user: c.user, text: c.text, muted: c.muted, faint: rgba(c.muted, .6), say: c.say, think: c.think, accent: c.accent, on: c.on, ink: c.ink, grip: rgba(c.ink, d ? .42 : .46),
       chev: `url("${uri(svg(24, 24, `<path d="M5 9l7 7 7-7" fill="none" stroke="${c.ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`))}")`, line: rgba(c.text, .13), gilt: c.gilt || rgba(c.text, starry ? .5 : .13), edge: d ? 'rgba(0,0,0,.2)' : rgba(c.accent, .34), hover: rgba(c.text, .08), soft: mix(c.panel, c.accent, d ? .12 : fancy ? .2 : .16), soft2: mix(c.panel, c.accent, d ? .26 : .4), lift: d ? c.user : c.panel, note: d ? rgba(c.accent, .12) : rgba(c.accent, fancy ? .2 : .17), nav: mix(c.bg, d ? '#000000' : c.panel, d ? .16 : .45),
       tint: rgba(c.accent, d ? .13 : .2), veil: rgba(d ? '#0d0506' : '#4a302b', .86), head: cozy ? c.rim : rgba(c.bg, src || s.bg === 'floral' ? .86 : .94), glass: rgba(c.panel, starry ? Math.min(1, s.alpha / 100 + .03) : s.alpha / 100), 'glass-me': rgba(c.user, Math.min(100, s.alpha + 4) / 100), stem: d ? '#a9c98b' : '#6f9150', fruit: c.fruit,
       width: s.width + 'px', size: Math.round(s.size * (TINY[font] || 1) * 10) / 10 + 'px', lh: s.lh * (TINY[font] ? .94 : 1), font: `${cssStr(font)},${fall(font)}`, title: `${cssStr(wear.title)},${fall(wear.title)}`, h: `${cssStr(wear.head)},${fall(wear.head)}`, ui: `${cssStr(wear.body)},${fall(wear.body)}`,
@@ -817,14 +838,14 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
       ...(fancy ? { hem: pic(DRAW.hem(c.gilt)), paper: art.paper ? pic(art.paper) : `linear-gradient(${c.paper},${c.paper})`, tr: pic(art.tr), bl: pic(art.bl), floral: s.bg === 'floral' ? pic(art.floral || (d ? '' : assetUrl('floral'))) : 'none', lace: pic(LACE(d ? mix(c.panel, '#ffffff', .2) : '#fffdf9')), ribbon: pic(DRAW.ribbon(c.accent)), stitch: rgba(c.ink, .38),
         satin: `linear-gradient(168deg,${rgba(mix(c.user, d ? c.accent : '#ffffff', d ? .22 : .5), .98)},${rgba(c.user, .98)} 45%,${rgba(mix(c.user, c.accent, d ? .1 : .42), .98)})` } : {})
     };
-    putVars(`html{${Object.entries(v).map(([k, x]) => `--sc-${k}:${x}`).join(';')}}\n::highlight(sc-say){color:${c.say}}\n::highlight(sc-tag){color:${c.ink}}\n::highlight(sc-ooc){color:${c.muted}}`);
+    putVars(`html{${Object.entries(v).map(([k, x]) => `--sc-${k}:${x}`).join(';')}}\n::highlight(sc-slant){color:${c.think}}\n::highlight(sc-say){color:${c.say}}\n::highlight(sc-tag){color:${c.ink}}\n::highlight(sc-ooc){color:${c.muted}}`);
     putPage(PAGE_CSS + COZY_CSS + NIGHT_CSS + NOVEL_CSS);
     for (const k of ['dots', 'floral', 'emboss', 'check', 'meadow', 'chalk', 'ombre', 'wash']) bg[k].hidden = s.bg !== k;
     bg.photo.hidden = !src; bg.veil.hidden = !(src || PALE[s.bg]); bg.frame.hidden = !cozy;
     bg.photo.style.backgroundImage = src ? `url(${cssStr(src)})` : ''; bg.photo.style.backgroundPosition = s.fit === 'tile' ? '50% 0' : POS[s.pos]; bg.photo.style.backgroundSize = s.fit === 'tile' ? `${Math.round((innerWidth > 640 ? 430 : 390) * s.pat / 100)}px auto` : ''; bg.photo.style.backgroundRepeat = s.fit === 'tile' ? 'repeat' : '';
     const flags = { night: d, focus: t.focus, nothink: t.noThink, nopin: t.noPin, norail: t.noRail, count: t.count, indent: s.indent, justify: s.justify, named: !!(nameOf().bot || now.title), signed: !!nameOf().me };
     for (const k in flags) root.toggleAttribute('data-sc-' + k, flags[k]);
-    root.setAttribute('data-sc-layout', s.layout); root.setAttribute('data-sc-look', s.look); root.setAttribute('data-sc', '');
+    root.setAttribute('data-sc-layout', s.layout); root.setAttribute('data-sc-look', s.look); root.setAttribute('data-sc', ''); restyled(s);
     let m = Q('meta[name="theme-color"][data-sc]'); if (!m && document.head) document.head.append(m = h('meta', { name: 'theme-color', 'data-sc': '' })); m?.setAttribute('content', cozy ? c.rim : c.bg);
   };
   let round = 0;
@@ -838,33 +859,44 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
   /* Đánh dấu từng lượt để CSS bám vào dấu của mình, không phụ thuộc hẳn vào tên lớp của Google */
   const put = (el, k, v = '') => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
   const roleOf = t => t.matches(SEL.user) || Q(SEL.user, t) ? 'user' : t.matches(SEL.model) || Q(SEL.model, t) ? 'model' : null;
-  const textsOf = t => QA(SEL.text, t).filter(x => !x.closest(SEL.think) && !x.parentElement.closest(SEL.text));
-  const onlyThinks = (t, texts) => { // chỉ có phần suy nghĩ thì mới được ẩn, lượt có báo lỗi phải giữ lại
-    if (texts.some(x => x.textContent.trim()) || Q(SEL.media, t)) return false;
-    return !/\p{L}{2}/u.test(textOf(Q(SEL.inner, t) || t, `${SEL.skip}, ${SEL.think}`));
+  const wordsIn = t => QA(SEL.text, t).filter(x => !x.closest(SEL.think) && !x.parentElement.closest(SEL.text)), textsOf = t => t.hasAttribute('data-sc-think') ? [] : wordsIn(t);
+  // Lượt chỉ có nút "Thought", không có lời nào: không vẽ khung, không treo tên hay tim, không tính là một lượt lời. Lượt có báo lỗi hay tệp thì vẫn là lượt thường
+  const MUSE = /^(?:model )?(?:thoughts?|thinking)(?: for [\w. ]+)?\W*$/i;
+  const onlyThinks = (t, texts) => {
+    if (Q(SEL.media, t) || (!Q(SEL.think, t) && texts.some(x => x.textContent.length > 90))) return false;
+    const at = Q(SEL.inner, t) || t, rest = textOf(at, `${SEL.skip}, ${SEL.think}`); if (/\p{L}{2}/u.test(rest) && !MUSE.test(rest)) return false;
+    return !!Q(SEL.think, t) || MUSE.test(rest) || QA('button, [role="button"], summary', at).some(b => MUSE.test(textOf(b, '.material-symbols-outlined, mat-icon')));
   };
-  let decoNo = 0, knotNo = 0, stir = false; // stir: có lượt thêm, mất hoặc đổi loại, cần tìm lại lượt đầu trang
+  // Món trang trí tính theo chỗ đứng trong chat, nên tải lại trang vẫn đúng món đó và chiều cao của lượt không đổi
+  let seatFree = 0; const seatNo = t => { let e = t.closest('.chat-turn-exchange'), n = 0; if (!e) return seatFree++; while ((e = e.previousElementSibling)) n++; return n; };
+  const wordCount = texts => String(texts.map(x => x.textContent).join(' ').split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length);
+  let stir = false; // stir: có lượt thêm, mất hoặc đổi loại, cần tìm lại lượt đầu trang
   const annotate = safe('đánh dấu lượt', t => {
     const role = roleOf(t); if (!role) return;
     put(t, 'data-sc-role', role);
-    const texts = textsOf(t), inner = Q(SEL.inner, t);
-    if (texts.length || Q(SEL.think, t)) { const quiet = !!Q(SEL.think, t) && onlyThinks(t, texts); if (quiet !== t.hasAttribute('data-sc-think')) { t.toggleAttribute('data-sc-think', quiet); stir = true; } }
-    const head = inner || (texts.length ? Q('.chat-turn-container', t) || t : null);
-    if (head) { QA('[data-sc-head]', t).forEach(x => x !== head && x.removeAttribute('data-sc-head')); put(head, 'data-sc-head', role); }
+    const raw = wordsIn(t), inner = Q(SEL.inner, t), shell = Q(SHELL, t), empty = !!shell && !filled(shell);
+    if (raw.length || Q(SEL.think, t)) {
+      const quiet = role === 'model' && onlyThinks(t, raw);
+      if (quiet !== t.hasAttribute('data-sc-think')) { t.toggleAttribute('data-sc-think', quiet); stir = true; if (quiet) { QA('[data-sc-text]', t).forEach(x => x.removeAttribute('data-sc-text')); Q('.sc-fav', t)?.remove(); } }
+    }
+    const texts = textsOf(t);
+    // Lượt chưa nạp chữ thì không gắn hàng tên: AI Studio đo chiều cao của lượt qua chính khung này, thấy mỗi hàng tên là tưởng cả lượt chỉ cao bấy nhiêu, lượt dài bị xẹp lại rồi bung ra lúc đọc tới
+    const head = empty ? null : inner || (texts.length ? Q('.chat-turn-container', t) || t : null);
+    QA('[data-sc-head]', t).forEach(x => x !== head && x.removeAttribute('data-sc-head')); if (head) put(head, 'data-sc-head', role);
     t.toggleAttribute('data-sc-bare', !head && !!Q(`${SEL.text}, ${SEL.media}`, t)); // có nội dung mà không có chỗ treo hàng ngắt thì đừng kéo lên
     texts.forEach(x => {
       const at = x.closest('ms-prompt-chunk') || x; put(at, 'data-sc-text');
       for (let e = at.parentElement; e && e !== t && e !== head && !e.matches('.chat-turn-container'); e = e.parentElement) put(e, 'data-sc-way'); // lớp bọc lạ quanh lời, nếu AI Studio có thêm
     });
-    if (texts.length) hangHeart(t);
-    if (role === 'model' && texts.length && !t.hasAttribute('data-sc-think') && !t.hasAttribute('data-sc-deco')) put(t, 'data-sc-deco', String(decoNo++ % 6)); // mỗi lượt của bot được gắn một món trang trí khác nhau
-    if (role === 'user' && texts.length && !t.hasAttribute('data-sc-knot')) put(t, 'data-sc-knot', String(knotNo++ % 3));
+    if (texts.length) hangHeart(t); if (texts.length && head && role === 'model' && db.tools.count && !head.hasAttribute('data-sc-words')) put(head, 'data-sc-words', wordCount(texts));
+    if (role === 'model' && texts.length && !t.hasAttribute('data-sc-think') && !t.hasAttribute('data-sc-deco')) put(t, 'data-sc-deco', String(seatNo(t) % 6)); // mỗi lượt của bot được gắn một món trang trí khác nhau
+    if (role === 'user' && texts.length && !t.hasAttribute('data-sc-knot')) put(t, 'data-sc-knot', String(seatNo(t) % 3));
   });
   const crown = () => { stir = false; const f = Q(SEL.turn + ':not([data-sc-think])'), old = Q('[data-sc-first]'); if (old === f) return; old?.removeAttribute('data-sc-first'); f?.setAttribute('data-sc-first', ''); }; // lượt đầu trang không kéo chồng lên phần phía trên. Tính cả lượt chưa nạp chữ, để lề của lượt đang đọc không đổi giữa chừng làm trang bị giật
 
   /* Tô lời thoại bằng CSS Highlight: không chạm vào chữ trong trang nên không làm hỏng khung sửa hay nút chép */
-  const HL = typeof Highlight === 'function' && CSS.highlights ? { say: new Highlight(), tag: new Highlight(), ooc: new Highlight() } : null;
-  if (HL) for (const k in HL) CSS.highlights.set('sc-' + k, HL[k]);
+  const HL = typeof Highlight === 'function' && CSS.highlights ? { slant: new Highlight(), say: new Highlight(), tag: new Highlight(), ooc: new Highlight() } : null; // slant đứng trước để lời thoại nằm trong đoạn nghiêng vẫn ăn màu thoại
+  if (HL) for (const k in HL) { HL[k].priority = k === 'slant' ? 0 : 1; CSS.highlights.set('sc-' + k, HL[k]); }
   const RULES = [['say', /“[^”]*(?:”|$)|"[^"]*(?:"|$)|«[^»]*(?:»|$)/g], ['tag', /[「『【][^」』】]*[」』】]/g], ['ooc', /\(\s*OOC[^)]*\)|\(\([^)]*\)\)/gi]];
   const inked = new Map();
   const wipe = b => { inked.get(b)?.marks.forEach(([k, r]) => HL[k].delete(r)); inked.delete(b); };
@@ -887,6 +919,8 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
       const r = new StaticRange({ startContainer: sc, startOffset: so, endContainer: ec, endOffset: Math.min(eo, ec.length) });
       HL[k].add(r); marks.push([k, r]);
     }
+    // Chữ nghiêng thì CSS đã tô theo thẻ em. Chỗ nào nghiêng mà không nằm trong thẻ đó thì tô ở đây
+    for (const [, n] of nodes) { const e = n.parentElement; if (!n.data.trim() || e.closest('em,i,strong,b,a,code,h1,h2,h3,h4,h5,h6') || getComputedStyle(e).fontStyle === 'normal') continue; const r = new StaticRange({ startContainer: n, startOffset: 0, endContainer: n, endOffset: n.length }); HL.slant.add(r); marks.push(['slant', r]); }
     inked.set(b, { text, first: nodes[0]?.[1], last: nodes.at(-1)?.[1], marks });
   };
   const BLOCK = 'p,li,h1,h2,h3,h4,h5,h6,td,th,blockquote';
@@ -908,7 +942,7 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
       const texts = textsOf(t); if (t !== live) markFav(t);
       if (lens) for (const x of texts) { const bs = QA(BLOCK, x).filter(b => !Q('p,li,blockquote,td', b)); (bs.length ? bs : [x]).forEach(mark); }
       const head = db.tools.count && t.getAttribute('data-sc-role') === 'model' && Q('[data-sc-head]', t);
-      if (head && texts.length) put(head, 'data-sc-words', String(texts.map(x => x.textContent).join(' ').split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length));
+      if (head && texts.length) put(head, 'data-sc-words', wordCount(texts));
     }
     dirty.clear();
   });
@@ -925,7 +959,7 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
   const watch = () => {
     const at = eyeOn?.isConnected ? eyeOn : Q('ms-chat-session') || Q(SEL.scroll), home = at && (Q(SEL.scroll, at) || at.closest(SEL.scroll)); stand(at);
     if (at === eyeOn && home === den) return;
-    eye?.disconnect(); eyeOn = at; den = home; if (!at) return;
+    eye?.disconnect(); eyeOn = at; den = home; if (!at) return letGo();
     aim(home);
     eye = new MutationObserver(safe('theo dõi chat', recs => {
       const fresh = new Set();
@@ -934,10 +968,10 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
         if (t) { dirty.add(t); if (r.type === 'childList') fresh.add(t); }
         else { stir = true; r.addedNodes.forEach(n => n.nodeType === 1 && (n.matches(SEL.turn) ? [n] : QA(SEL.turn, n)).forEach(x => { fresh.add(x); dirty.add(x); })); }
       }
-      fresh.forEach(annotate); if (stir) crown(); if (dirty.size) inkSoon();
+      fresh.forEach(annotate); if (stir) crown(); if (fresh.size) { seats(fresh); regrip(fresh); } if (dirty.size) inkSoon();
     }));
     eye.observe(at, { childList: true, subtree: true, characterData: true });
-    rescan();
+    rescan(); settleIn(home);
   };
   // Lớp nền nằm ngay trong vùng chứa cả khung chat lẫn khung nhập, nên lớp bọc bên ngoài có màu gì cũng không che được
   const stageOf = () => {
@@ -982,17 +1016,20 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
   /* Nhảy giữa các lượt */
   const scroller = () => { for (let e = Q(SEL.turn)?.parentElement; e && e !== document.body; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 4) return e; return Q(SEL.scroll); };
   const offset = (sc, t) => t.getBoundingClientRect().top - sc.getBoundingClientRect().top;
-  const goTo = (sc, t) => { stopTrip(); sc.scrollBy({ top: offset(sc, t) - 10 }); };
+  const goTo = (sc, t) => { stopTrip(); sc.scrollBy({ top: offset(sc, t) - 10, behavior: 'instant' }); seek(); };
   // Tự lướt từng khung hình và luôn đo lại đích, vì lượt cũ vừa nạp chữ có thể cao lên. Tới nơi còn giữ chỗ thêm một nhịp cho yên hẳn
   let trip = null;
-  const stopTrip = () => { if (!trip) return; cancelAnimationFrame(trip.id); trip.sc.style.scrollBehavior = trip.was; trip = null; };
+  const stopTrip = () => { if (!trip) return; cancelAnimationFrame(trip.id); trip.sc.style.scrollBehavior = trip.was; trip = null; seek(); };
+  const dim = t => { const r = tall.get(t); return !!r && !r.on && r.kind === 'nghĩ'; }; // chưa nạp mà thấp lè tè thì gần như chắc là phần suy nghĩ
+  const stop = t => t.offsetHeight > 0 && !t.hasAttribute('data-sc-think') && !dim(t); // phần suy nghĩ không phải một lượt lời, nút lên xuống đi qua luôn
   const glide = (sc, t, dir) => {
     const left = () => t ? offset(sc, t) - 10 : dir < 0 ? -sc.scrollTop : sc.scrollHeight - sc.clientHeight - sc.scrollTop, was = trip ? trip.was : sc.style.scrollBehavior;
-    stopTrip(); trip = { sc, t, was, id: 0 }; sc.style.scrollBehavior = 'auto';
+    stopTrip(); unload(); trip = { sc, t, was, id: 0 }; sc.style.scrollBehavior = 'auto';
     const gap = left(), near = sc.clientHeight * .9; if (Math.abs(gap) > near * 2) sc.scrollTop += gap - Math.sign(gap) * near; // xa quá thì nhảy tới gần rồi mới lướt
     const from = performance.now(), span = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 380; let past = 0;
     const step = () => {
       if (!trip || !sc.isConnected || (t && !t.isConnected)) return stopTrip();
+      if (t?.hasAttribute('data-sc-think')) { const all = QA(SEL.turn, sc); let i = all.indexOf(t); do i += dir; while (all[i] && !stop(all[i])); t = trip.t = all[i]; } // nạp tới nơi mới biết đó là phần suy nghĩ
       const k = Math.min(1, (performance.now() - from) / span), at = 1 - (1 - k) ** 3, go = left(); sc.scrollTop += k === 1 ? go : go * (at - past) / (1 - past); past = at;
       if (performance.now() - from < span + 500) trip.id = requestAnimationFrame(step); else stopTrip();
     };
@@ -1001,9 +1038,225 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
   for (const ev of ['wheel', 'touchstart', 'mousedown', 'keydown']) document.addEventListener(ev, e => { if (trip && (ev === 'keydown' ? /^(Arrow|Page|Home|End| )/.test(e.key) && !e.altKey : trip.sc.contains(e.target))) stopTrip(); }, { capture: true, passive: true }); // người dùng tự cuộn thì nhường ngay
   const jump = dir => {
     const sc = scroller(); if (!sc) return;
-    const list = QA(SEL.turn, sc).filter(t => t.offsetHeight > 0 && !t.hasAttribute('data-sc-think')), at = trip?.sc === sc && trip.t ? list.indexOf(trip.t) : -1; // bấm liên tiếp thì đi tiếp từ lượt đang hướng tới
+    const list = QA(SEL.turn, sc).filter(stop), at = trip?.sc === sc && trip.t ? list.indexOf(trip.t) : -1; // bấm liên tiếp thì đi tiếp từ lượt đang hướng tới
     glide(sc, at >= 0 ? list[at + dir] : dir < 0 ? list.filter(x => offset(sc, x) < -14).pop() : list.find(x => offset(sc, x) > 34), dir);
   };
+  /* ───────────── 6b. Giữ chỗ khi cuộn và khi sửa ─────────────
+     AI Studio chỉ giữ chữ của những lượt gần màn hình, lượt ở xa là một ô trống. Google còn cho trình duyệt bỏ qua hẳn lượt ngoài màn hình (content-visibility), nên lượt đó cao bao nhiêu chỉ là số đoán:
+     mỗi lượt nạp vào là trang dài ra hay ngắn lại, thanh cuộn chạy, đoạn đang đọc bị đẩy đi. Phần này đặt đúng chiều cao cho lượt trống, và giữ yên đoạn đang nhìn khi phía trên nó đổi chiều cao hoặc khi mở, đóng ô sửa */
+  const SHELL = '.virtual-scroll-container, .user-prompt-container, .model-prompt-container', STUFF = `ms-prompt-chunk, ${SEL.text}, ${SEL.think}, ${SEL.media}, textarea, img, video, audio, iframe, canvas`, PART = 'p, li, h1, h2, h3, h4, h5, h6, pre, table, hr';
+  const tall = new Map(); // lượt -> { v: ô chữ, kind: loại, p: số ước ban đầu, old: số ước là số đo cũ, h: chiều cao thật của cả lượt, seen: đã đo, on: đang có chữ, near: gần màn hình, set: số theme đang đặt }
+  let rests = {}; // cả lượt cao hơn ô chữ bên trong bao nhiêu, theo loại
+  let yard = null, rows = [], col = null, wide = 0, news = false, settling = 0, native = true, finger = false, lastMove = 0, lastHand = 0, resting = 0, push = 0, base = 0, pace = 0, trust = 0, spotted = null, grip = null, styled = '';
+  const leaps = []; let fixes = 0;
+  for (const name of ['--sc-ca', '--sc-cao']) try { CSS.registerProperty({ name, inherits: false }); } catch {} // đổi số của một lượt thì trình duyệt khỏi tính lại kiểu cho mọi thứ bên trong
+  const nudge = d => yard.scrollTo({ top: yard.scrollTop + d, behavior: 'instant' });
+  const held = () => finger && performance.now() - lastHand < 1200; // chỗ ngón tay chạm bị gỡ khỏi trang thì không ai báo là đã buông, nên để quá lâu coi như buông rồi
+  const moving = () => held() || performance.now() - lastMove < 150;
+  let parts = new WeakMap(); const partsOf = t => { let p = parts.get(t); if (!p) parts.set(t, p = QA(PART, t).filter(b => !Q(PART, b))); return p; };
+
+  /* Chiều cao của lượt chưa nạp */
+  const filled = v => v.childElementCount > 0 && (!!Q(STUFF, v) || !!textOf(v));
+  // Số Google ước sẵn. Chỉ đọc trong thuộc tính style: hỏi chiều cao thật bên trong lượt đang bị bỏ qua thì trình duyệt phải xếp trang cho từng lượt, chat ngàn lượt là đứng máy cả giây
+  const px = e => parseFloat(e.style.height) || parseFloat(e.style.minHeight) || 0;
+  const guess = r => px(r.v) || Math.max(0, ...[...r.v.children].map(px)) || +((r.t.style.containIntrinsicHeight || r.t.style.containIntrinsicSize || '').match(/([\d.]+)px\s*$/)?.[1] || 0);
+  const sortOf = r => r.p > 0 && !r.old ? (roleOf(r.t) === 'model' && r.p <= 34 ? 'nghĩ' : roleOf(r.t)) : r.kind || (r.t.hasAttribute('data-sc-think') ? 'nghĩ' : roleOf(r.t)); // lượt chỉ có phần suy nghĩ thấp lè tè, không được tính chung với lời bot
+  const seats = list => {
+    if (!yard) return; const fresh = [];
+    for (const t of list) {
+      parts.delete(t); const v = Q(SHELL, t), r = tall.get(t); if (!v) continue; const on = filled(v);
+      if (!r) { const n = { t, v, on, near: false, seen: false, h: 0, set: 0, rest: 0, p: 0, old: false, kind: '' }; if (!on) n.p = guess(n); n.kind = sortOf(n); fresh.push(n); continue; }
+      r.v = v; if (on === r.on) continue; r.on = on;
+      if (on) { t.removeAttribute('data-sc-cho'); r.gap = undefined; due.add(r); } else { if (!r.p) { r.p = guess(r); r.kind = sortOf(r); } lay(r, r.seen ? r.h : r.set); news = true; }
+    }
+    if (!fresh.length) return; for (const r of fresh) { tall.set(r.t, r); gauge.observe(r.t); lookout.observe(r.t); }
+    refill(); news = true; soon();
+  };
+  const due = new Set(); // lượt vừa nạp chữ, cần đo lại phần lề ngay nhịp tới: nếu chiều cao tình cờ không đổi thì trình duyệt không báo gì
+  const sortKey = r => r.kind + (r.t.hasAttribute('data-sc-think') ? '*' : ''); // phần suy nghĩ đã nhận ra thì lề khác lúc chưa nhận ra
+  const restOf = kind => rests[kind] ?? rests.any ?? 0;
+  const lay = (r, h) => { // đặt chiều cao cho lượt trống, lệch không đáng kể thì để yên
+    h = Math.round(h); if (!(h > 0)) return; put(r.t, 'data-sc-cho'); const rest = r.gap ?? restOf(sortKey(r)); if (r.set && rest === r.rest && Math.abs(h - r.set) < (r.seen ? 2 : Math.max(8, r.set * .06))) return;
+    r.set = h; r.rest = rest; r.t.style.setProperty('--sc-ca', h + 'px'); r.v.style.setProperty('--sc-cao', Math.max(0, h - rest) + 'px');
+  };
+  const soon = (ms = 160) => { settling ||= setTimeout(settle, ms); };
+  const dozing = r => { const x = Q('[data-sc-text]', r.v)?.firstElementChild; return !!x && x.checkVisibility?.({ contentVisibilityAuto: true }) === false; }; // chữ có đó mà trình duyệt đang bỏ qua không xếp trang, chiều cao lúc này chỉ là số tạm
+  const size = r => { // đo cả lượt. Chỉ đo khi lượt đang được vẽ thật
+    if (!r.near || !r.t.isConnected || Q('textarea', r.v) || (r.on && dozing(r))) return false; const h = r.t.offsetHeight; r.gap = rests[sortKey(r)] = rests.any = h - r.v.offsetHeight; due.delete(r);
+    if (!r.on || (r.seen && r.h === h)) return false; r.h = h; return r.seen = true;
+  };
+  const settle = safe('đặt chiều cao', () => {
+    settling = 0; if (!awake || !yard?.isConnected) return; if (moving() || trip || grip) return soon(240); // chờ người đọc dừng tay đã
+    for (const [t] of tall) if (!t.isConnected) { gauge.unobserve(t); lookout.unobserve(t); due.delete(tall.get(t)); tall.delete(t); }
+    if (!news) return; news = false; level(); seek(); for (const r of tall.values()) if (r.near) size(r);
+    // Lượt chưa thấy bao giờ thì ước theo các lượt cùng loại đã đo: số của Google sai bao nhiêu lần thì nhân lên bấy nhiêu, không có số của Google thì lấy trung bình
+    const sum = {}, of = k => sum[k] ||= { h: 0, p: 0, n: 0, ps: new Set() };
+    for (const r of tall.values()) { if (r.seen && r.h) { const a = of(r.kind), b = of(r.kind + r.old); a.h += r.h; a.n++; if (r.p) { b.h += r.h; b.p += r.p; } } else if (!r.on && !r.old) of(r.kind).ps.add(Math.round(r.p)); }
+    for (const r of tall.values()) if (!r.on) { const a = of(r.kind), b = of(r.kind + r.old), all = a.n ? a.h / a.n : 0; lay(r, r.seen ? r.h : !r.p || (!r.old && all && a.ps.size === 1) ? all : b.p ? r.p * b.h / b.p : r.p + restOf(sortKey(r))); }
+    // Chỗ này theme tự đổi và không ai đang cuộn, nên phần lệch bao nhiêu trả lại đúng bấy nhiêu
+    if (spotted) { const left = drift() - (yard.scrollTop - spotted.top); if (Math.abs(left) >= 1) { fixes++; nudge(left); } seek(); }
+    keepTall();
+  });
+
+  /* Sổ chiều cao của các chat đã đọc, chỉ có số, để lần sau mở lại là đứng yên từ đầu. Cất trong IndexedDB vì bộ nhớ thường của trang hay bị AI Studio dùng hết chỗ */
+  let ledger = null; idb('pic', 'readonly', s => s.get('cao2')).catch(() => null).then(x => { ledger = x || {}; refill(); }); idb('pic', 'readwrite', s => s.delete('cao')).catch(() => {}); try { localStorage.removeItem('sc-rp:cao'); } catch {} // ngăn 'cao' của bản 1.4.3 có lẫn số của lượt bị xẹp nên bỏ
+  const refill = () => {
+    const old = ledger?.[now.chat]?.h; if (!old || !yard) return;
+    [...rows].forEach((t, i) => { const r = tall.get(t); if (r && !r.seen && !r.old && old[i] > 0) { r.p = old[i]; r.old = news = true; } }); if (news) soon();
+  };
+  const keepTall = () => {
+    const id = now.chat; if (!ledger || !id || id === 'new_chat') return; const list = [...rows].map(t => { const r = tall.get(t); return r ? Math.round(r.seen ? r.h : r.old ? r.set || r.p : 0) : 0; }); if (!list.some(Boolean)) return;
+    ledger[id] = { at: Date.now(), h: list };
+    idb('pic', 'readwrite', s => { const q = s.get('cao2'); q.onsuccess = () => { const box = { ...q.result, [id]: ledger[id] }; for (const k of Object.keys(box).sort((a, b) => box[b].at - box[a].at).slice(12)) delete box[k]; s.put(box, 'cao2'); }; return q; }).catch(() => {});
+  };
+  // Đổi font, cỡ chữ, kiểu khung hay bề rộng thì mọi số đã đo đều cũ. Giữ lại làm số ước, rồi nhân theo các lượt đang hiện
+  const stale = () => { for (const r of tall.values()) { const h = r.seen ? r.h : r.set; if (h) { r.p = h; r.old = true; } r.seen = false; r.gap = undefined; } rests = {}; news = true; soon(); };
+
+  /* Lượt sắp tới màn hình thì cho vẽ sẵn: Safari để sát mép mới vẽ nên chữ nạp trễ và giật. Vẽ bình thường thì hình trang trí thò ra khỏi khung cũng không bị cắt ngang */
+  let lookout = null; const scan = safe('canh lượt sắp tới', list => {
+    for (const { target: t, isIntersecting: on } of list) { const r = tall.get(t); if (r) { r.near = on; t.toggleAttribute('data-sc-near', on); if (on) news = true; } } if (news) soon();
+  });
+  // Phòng khi AI Studio nạp chữ dựa vào chính việc trình duyệt bỏ qua lượt: lượt đã vẽ sẵn mà đứng trong màn hình vẫn trống thì trả về như cũ cho nó nạp
+  let doubting = 0, sure = false; const ROOT = document.documentElement;
+  const doubt = () => {
+    if (!sure) doubting ||= setTimeout(() => {
+      doubting = 0; if (!awake || !yard?.isConnected || trip) return; const top = topOf() + 20, end = top + yard.clientHeight - 40, now = performance.now(); let wait = false, stuck = false;
+      for (const r of tall.values()) {
+        const b = r.near && !r.on && !(r.p > 0 && r.p <= 34) && r.t.getBoundingClientRect(); if (!b || b.bottom <= top || b.top >= end) { r.since = 0; continue; }
+        wait = true; r.since ||= now; if (now - r.since > 900) stuck = true;
+      }
+      if (stuck) { for (const r of tall.values()) r.since = 0; sure = ROOT.toggleAttribute('data-sc-shy') === false; } // đã nhường mà vẫn trống thì không phải tại theme, thôi khỏi canh
+      if (wait) doubt();
+    }, 450);
+  };
+  let warm = '';
+  const restyled = s => {
+    const k = [s.look, s.layout, s.size, s.lh, s.font, s.width, db.tools.count].join('|'), f = bodyFont(s); if (styled && k !== styled) stale(); styled = k;
+    if (f !== warm) { warm = f; for (const v of ['', 'italic ', '700 ']) fontReady(`${v}17px "${f}"`, 'Aaăđơư ạ'); } // nạp sẵn chữ nghiêng, đậm, kẻo cuộn tới mới nạp thì dòng xếp lại
+  };
+  document.fonts?.addEventListener?.('loadingdone', e => { if (awake && tall.size && e.fontfaces?.some(f => f.family.replace(/["']/g, '') === bodyFont(skin()))) stale(); });
+
+  /* Giữ yên đoạn đang nhìn. Chrome và Safari mới tự làm việc này nhưng hay bám nhầm vào lượt trống ở mép trên, Safari cũ thì không làm, nên CSS tắt phần của trình duyệt đi và theme giữ hết */
+  const topOf = () => yard.getBoundingClientRect().top;
+  const seek = () => { // nhớ đoạn chữ đầu tiên đang thấy, tính theo chỗ đứng trong cả trang. Không bám vào lượt trống: lượt đó mà cao lên thì chữ bên dưới bị đẩy đi
+    if (!yard) return; const top = topOf(), y = top + 6, end = top + yard.clientHeight, list = rows, n = list.length; let i = Math.min(spotted?.no ?? n - 1, n - 1);
+    const low = k => { const b = list[k].getBoundingClientRect(); return b.height && !(list[k].matches('.is-pinned') && !db.tools.noPin) ? b.bottom : null; };
+    for (let k = i - 1; k >= 0; k--) { const b = low(k); if (b === null) continue; if (b <= y) break; i = k; }
+    while (i < n - 1 && (low(i) ?? -1e9) <= y) i++;
+    const hunt = line => { // đoạn chữ đầu tiên nằm dưới vạch line mà còn trong khung nhìn
+      for (let k = i; k < n; k++) {
+        const x = list[k], b = x.getBoundingClientRect(); if (b.top >= end) break; if (b.bottom <= line || low(k) === null || tall.get(x)?.on === false) continue;
+        const ps = partsOf(x); let lo = 0, hi = ps.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ps[m].getBoundingClientRect().bottom > line) hi = m; else lo = m + 1; }
+        const el = ps[lo]; if (el && el.getBoundingClientRect().top < end) return { t: x, el, i: lo, at: lo / ps.length }; if (b.top >= line) return { t: x, el: x, i: -1, at: 0 };
+      }
+    };
+    let got = hunt(y); const back = got && hunt(top + yard.clientHeight * .5); // thêm một đoạn ở giữa màn hình để dành, lỡ đoạn đầu vừa bị cuộn khuất
+    if (!got) { const t = list[pace < 0 && i < n - 1 ? i + 1 : i]; got = t && { t, el: t, i: -1, at: 0 }; } // chỉ toàn lượt trống. Đang cuộn lên thì giữ mép dưới của lượt trống, tức là mép trên của lượt kế
+    const st = yard.scrollTop; spotted = got ? { ...got, no: i, y: got.el.getBoundingClientRect().top + st, ty: got.t.getBoundingClientRect().top + st, top: st, back: back?.el !== got.el && back?.el, by: back ? back.el.getBoundingClientRect().top + st : 0 } : null;
+  };
+  const drift = () => { // đoạn đã nhớ bị đẩy đi bao xa trong trang
+    const o = spotted, st = yard.scrollTop, b = o.el.isConnected && o.el.getBoundingClientRect();
+    if (o.back?.isConnected && (!b || b.bottom < topOf())) return o.back.getBoundingClientRect().top + st - o.by;
+    if (b) return b.top + st - o.y; if (!o.t.isConnected) return 0;
+    const p = o.i >= 0 && partsOf(o.t)[o.i]; return p ? p.getBoundingClientRect().top + st - o.y : o.t.getBoundingClientRect().top + st - o.ty;
+  };
+  const unload = () => { clearTimeout(resting); resting = 0; if (!push || !col) return; level(); const d = push; push = 0; col.style.removeProperty('margin-top'); nudge(d); seek(); };
+  const rest = () => { clearTimeout(resting); resting = setTimeout(() => held() ? rest() : unload(), 170); };
+  const edge = () => { if (push && yard.scrollTop < Math.max(40, -push)) unload(); }; // sắp đụng đầu trang thì trả lại ngay, kẻo thiếu một khúc hoặc lòi khoảng trống
+  // Người đọc tự cuộn u điểm thì có lạ so với đà v đang có không. Đi ngược đà là lạ nhất
+  const odd = (u, v) => { const a = v < 0 ? -u : u, m = Math.abs(v); return !m ? Math.abs(u) : a < 0 ? -2 * a : a > m ? a - m : (m - a) / 2; };
+  const level = (calm = !moving()) => { // calm: lúc này không ai đang cuộn. Trả về phần người đọc tự cuộn ở nhịp này
+    if (!spotted || !yard || trip || grip?.on) return 0;
+    const dh = drift(), ds = yard.scrollTop - spotted.top, left = dh - ds, size = Math.abs(dh), end = yard.scrollTop >= yard.scrollHeight - yard.clientHeight - 2; let fix = 0, mine = ds;
+    if (size >= 1 && !(end && now.running)) { // bot đang viết mà mình đứng ở đáy thì để trang tự bám đáy
+      // Trình duyệt hoặc trang có thể đã tự bù. Phần cuộn còn lại hợp với đà cũ hơn trong trường hợp nào thì là trường hợp đó, không rõ thì theo thói quen mấy lần trước (trust)
+      const v = calm ? 0 : pace, not = odd(ds, v), did = odd(-left, v), sure = Math.abs(not - did) > Math.max(size * .4, calm ? 0 : v ? 8 + .6 * Math.abs(v) : 120);
+      const cut = end && ds < 0 && Math.abs(left) > 4, far = !cut && Math.min(not, did) > Math.max(size, 240) + 2 * Math.abs(v), by = sure ? did < not : trust > 0; // cut: trang ngắn lại nên trình duyệt kéo lên cho vừa, mới bù được một phần. far: ai đó vừa cho trang nhảy hẳn đi chỗ khác
+      if (sure && !cut && !far && size > 40 && yard.scrollTop > 2) trust = Math.max(-2, Math.min(2, trust + (by ? 1 : -1)));
+      fix = far ? 0 : cut ? left + v : !by ? dh : calm && Math.abs(left) < size * .4 ? left : 0; mine = far ? 0 : cut ? v : by ? -left : ds;
+      if (Math.abs(fix) >= 1) {
+        fixes++;
+        // Đang vuốt mà ghi vào vị trí cuộn thì đà vuốt bị khựng, nên tạm kéo cả cột chữ, dừng tay mới đổi sang vị trí cuộn
+        if (!calm && col) { if (!push) base = parseFloat(getComputedStyle(col).marginTop) || 0; push += fix; col.style.setProperty('margin-top', base - push + 'px', 'important'); rest(); } else nudge(fix);
+        seek();
+      }
+    }
+    // Ghi lại vài cú nhảy không do người dùng để chép kèm khi báo lỗi, chỉ có số
+    if (calm && Math.abs(left - fix) > 60 && !now.running && performance.now() - lastHand > 500) { leaps.push(`${Math.round(performance.now() / 1000)}s lệch ${Math.round(left - fix)} (cuộn ${Math.round(ds)}, cao ${Math.round(dh)}${Q('.edit textarea', yard) ? ', đang sửa' : ''})`); if (leaps.length > 8) leaps.shift(); }
+    return mine;
+  };
+  const gauge = new ResizeObserver(safe('đo chiều cao', list => { // chạy ngay sau khi trang xếp lại và trước khi vẽ, nên bù ở đây thì mắt không thấy giật
+    for (const { target: v, contentRect: b } of list) {
+      if (v === col) { const w = Math.round(b.width); if (wide && Math.abs(w - wide) > 6) stale(); wide = w; continue; }
+      const r = tall.get(v); if (r?.on && size(r)) news = true;
+    }
+    for (const r of due) if (size(r)) news = true;
+    if (news) soon(); if (place()) return; level(); edge(); seek();
+  }));
+  document.addEventListener('scroll', e => {
+    if (!awake || !yard || e.target !== yard) return; const t = performance.now(), gap = t - lastMove; if (gap < 130 && lastHand && t - lastHand < 4000) lastHand = t; // đà cuộn sau khi buông tay vẫn tính là của người dùng
+    if (gap > 130) pace = 0; for (const r of due) if (size(r)) news = true;
+    if (!place()) { const go = level(!held() && gap > 150 && t - lastHand > 500); if (Math.abs(go) >= 1) pace = Math.abs(go) < 1500 ? go : 0; edge(); seek(); } lastMove = t; rest(); doubt();
+  }, { capture: true, passive: true });
+  // Đang giữ nút kéo của thanh cuộn thì đừng đổi gì tới chiều cao trang, kẻo nút tuột khỏi con trỏ. Buông nút này trình duyệt không báo, nên đợi con trỏ nhúc nhích mà không còn bấm
+  const loose = e => { if (!e.buttons) { finger = false; document.removeEventListener('pointermove', loose, true); } };
+  for (const ev of ['wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'keydown']) document.addEventListener(ev, e => {
+    lastHand = performance.now(); if (/^touch/.test(ev)) finger = e.touches.length > 0; else if (ev === 'pointerdown' && e.pointerType === 'mouse' && e.target === yard) { finger = true; document.addEventListener('pointermove', loose, true); } if (grip?.on && ev !== 'touchend') { grip = null; seek(); }
+  }, { capture: true, passive: true });
+
+  /* Mở và đóng ô sửa: tìm lại đúng câu đang nhìn trong ô sửa, rồi trong bài sau khi lưu */
+  const clean = s => s.replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
+  const rowsOf = t => {
+    const ta = Q('textarea', t); if (!ta) return partsOf(t).map(b => { const r = b.getBoundingClientRect(); return { k: clean(b.textContent), y: r.top, h: r.height }; });
+    const cs = getComputedStyle(ta), lines = ta.value.split('\n'), m = h('div', { css: `position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;width:${ta.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)}px;font:${cs.font};letter-spacing:${cs.letterSpacing}` }, lines.map(x => h('div', { text: x || '\u200b' })));
+    document.body.append(m); const a = m.getBoundingClientRect().top, y = ta.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) - ta.scrollTop;
+    const out = [...m.children].map((d, i) => { const r = d.getBoundingClientRect(); return { k: clean(lines[i]), y: y + r.top - a, h: r.height }; }); m.remove(); return out;
+  };
+  const grab = t => {
+    const box = yard.getBoundingClientRect(), b = t.getBoundingClientRect(), lo = Math.max(b.top, box.top), hi = Math.min(b.bottom, box.bottom); if (hi - lo < 24) return null;
+    const list = rowsOf(t), ta = Q('textarea', t), eye = lo + (hi - lo) * .4; let i = ta ? ta.value.slice(0, ta.selectionStart).split('\n').length - 1 : -1; // đang sửa thì lấy dòng có con trỏ
+    if (!(list[i]?.k && list[i].y > box.top && list[i].y < box.bottom - 20)) i = list.findIndex(r => r.k && r.y + r.h > eye); if (i < 0) i = list.findLastIndex(r => r.k);
+    const r = list[i]; return r ? { t, ta: !!ta, k: r.k, at: i / list.length, y: Math.max(r.y, box.top - r.h), until: performance.now() + 1500 } : null;
+  };
+  const place = () => {
+    if (!grip?.on) return false; const t = grip.t; if (performance.now() > grip.until || !t.isConnected) { grip = null; seek(); return false; }
+    if (grip.tall !== t.offsetHeight) { // chỉ dò lại khi lượt đó đổi chiều cao
+      const list = rowsOf(t), k = grip.k, near = (a, b) => Math.abs(a / list.length - grip.at) - Math.abs(b / list.length - grip.at), pick = f => list.map((r, i) => f(r) ? i : -1).filter(i => i >= 0).sort(near)[0];
+      let i = pick(r => r.k === k), into = 0; if (i === undefined) { i = pick(r => r.k.length > 5 && (r.k.includes(k) || k.startsWith(r.k))); if (i !== undefined && list[i].k.length > k.length) into = list[i].k.indexOf(k) / list[i].k.length * list[i].h; }
+      if (i === undefined) { grip = null; seek(); return false; }
+      grip.tall = t.offsetHeight; grip.rel = list[i].y + into - t.getBoundingClientRect().top;
+    }
+    const d = t.getBoundingClientRect().top + grip.rel - grip.y; if (Math.abs(d) > 1) nudge(d); return true;
+  };
+  const regrip = fresh => {
+    const o = spotted; if (!grip && o?.i >= 0 && fresh.has(o.t) && Q('textarea', o.t)) grip = { t: o.t, ta: false, k: clean(o.el.textContent), at: o.at, y: o.y - o.top }; // mở ô sửa bằng đường khác, như menu ba chấm: bám theo đoạn đang nhớ
+    if (!grip?.k || grip.on || !fresh.has(grip.t) || !!Q('textarea', grip.t) === grip.ta) return;
+    const g = grip; g.on = true; g.until = performance.now() + 700; unload(); place(); setTimeout(() => { if (grip === g) { grip = null; seek(); } }, 760);
+  };
+  const reach = t => { const g = grip = grab(t); if (g) setTimeout(() => { if (grip === g && !g.on) grip = null; }, 1500); };
+  document.addEventListener('click', e => { const b = awake && yard && e.target.closest?.('button'), t = b && !b.matches('.sc-fav') && b.closest(SEL.turn); if (t) reach(t); }, true);
+  document.addEventListener('keydown', e => { const t = awake && yard && (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) && e.target.matches?.('textarea') && e.target.closest(SEL.turn); if (t) reach(t); }, true); // đóng ô sửa bằng phím
+  // Ô sửa tự giãn kiểu cũ thu về nhỏ rồi mới nở ra ở mỗi chữ gõ, trang ngắn lại trong khoảnh khắc đó và bị kéo lên. Chèn chiều cao của khung ngoài cho nó khỏi ngắn lại
+  if (!CSS.supports?.('field-sizing', 'content')) document.addEventListener('beforeinput', e => { const w = awake && e.target.matches?.('textarea') && e.target.closest(SEL.turn) && e.target.parentElement; if (!w || w.style.minHeight) return; w.style.minHeight = w.offsetHeight + 'px'; setTimeout(() => { w.style.minHeight = ''; }, 90); }, true);
+
+  const settleIn = home => { // khung chat mới: bỏ hết số của chat cũ
+    letGo(); yard = home; col = home && Q(SEL.column, home); if (!home) return; rows = home.getElementsByTagName(SEL.turn); // danh sách này trình duyệt tự cập nhật, khỏi dò lại cả trang mỗi nhịp cuộn
+    native = !!CSS.supports?.('overflow-anchor', 'auto') && getComputedStyle(home).overflowAnchor !== 'none'; if (col) gauge.observe(col); trust = native ? 2 : -2; pace = 0; lookout = new IntersectionObserver(scan, { root: home, rootMargin: '1200px 0px' }); seats([...rows]); seek(); doubt();
+  };
+  const letGo = () => {
+    gauge.disconnect(); lookout?.disconnect(); clearTimeout(settling); clearTimeout(resting); clearTimeout(doubting); settling = resting = doubting = 0; if (col && push) { col.style.removeProperty('margin-top'); if (yard?.isConnected) nudge(push); }
+    for (const { t, v } of tall.values()) { t.removeAttribute('data-sc-cho'); t.removeAttribute('data-sc-near'); t.style.removeProperty('--sc-ca'); v.style.removeProperty('--sc-cao'); } tall.clear(); due.clear(); rests = {}; yard = col = spotted = grip = null; rows = []; push = wide = 0; news = false;
+  };
+  const neoNote = () => {
+    if (!yard) return ''; const all = [...tall.values()], far = all.find(r => !r.on && !r.near) || all.find(r => !r.on), on = all.find(r => r.on), ta = Q('.edit textarea', yard), box = yard.getBoundingClientRect(), rail = Q('ms-items-scrollbar, ms-prompt-scrollbar')?.getBoundingClientRect();
+    const tag = e => `<${tagOf(e)}${e.getAttribute('style') ? ` style="${e.getAttribute('style').slice(0, 70)}"` : ''}>`, show = r => { if (!r) return 'không có'; const c = getComputedStyle(r.t); return `${tag(r.t)} ${c.display} ${c.contentVisibility || ''} ${c.containIntrinsicHeight || ''} lề ${c.marginTop} ${c.marginBottom}, ước ${Math.round(r.p)}, đo ${r.h}, đặt ${r.set} > ${tag(r.v)} > ${[...r.v.children].map(tag).join(' + ')}`; };
+    // Kiểu gốc của Google ở từng lớp trong lượt (tháo dấu của theme ra rồi đọc), chỗ đứng của hình trang trí, và thẻ thật bọc chữ nghiêng
+    const crust = r => { if (!r) return ''; const had = r.near; if (had) r.t.removeAttribute('data-sc-near'); const out = [r.t, Q('.chat-turn-container', r.t), r.v, Q(SEL.inner, r.v), Q('[data-sc-text]', r.v)].filter(Boolean).map(e => { const c = getComputedStyle(e); return `${tagOf(e).split('.')[0] === 'div' ? '.' + e.classList[0] : e.localName} ${[c.contentVisibility, c.contain, c.overflow, c.position, c.zIndex].join('/')}`; }).join(' > '); if (had) r.t.setAttribute('data-sc-near', ''); return out; };
+    const lead = all.find(r => r.on && r.near && r.t.hasAttribute('data-sc-deco') && Q('[data-sc-text]', r.v)), hat = lead && (() => { const r = lead.v, x = Q('[data-sc-text]', r), c = getComputedStyle(x, '::before'); return `món ${lead.t.getAttribute('data-sc-deco')} cao ${parseFloat(c.height) || 0}, khung cách đỉnh lượt ${Math.round(x.getBoundingClientRect().top - (Q(SEL.inner, r) || r).getBoundingClientRect().top)}`; })();
+    const tilt = Q('[data-sc-text] em, [data-sc-text] i:not(.material-icons, .material-symbols-outlined)', yard), leaf = tilt && document.createTreeWalker(tilt, 4).nextNode()?.parentElement, slope = leaf ? `${[...function* () { for (let e = leaf; e && e !== tilt.parentElement; e = e.parentElement) yield tagOf(e); }()].reverse().join('>')} màu ${getComputedStyle(leaf).color}` : 'không thấy thẻ em';
+    return `Cuộn: ${native ? 'trình duyệt giữ chỗ' : 'theme giữ chỗ'}, overflow-anchor ${getComputedStyle(yard).overflowAnchor || 'không có'}, scroll-behavior ${getComputedStyle(yard).scrollBehavior}, bù ${fixes} lần; lượt ${all.length}, trống ${all.filter(r => !r.on).length}, gần ${all.filter(r => r.near).length}, đã đo ${all.filter(r => r.seen).length}, suy nghĩ ${QA('[data-sc-think]', yard).length}, sổ ${ledger ? 'được' : 'chưa'}${ROOT.hasAttribute('data-sc-shy') ? ', nhường Google vẽ' : ''}; thanh cuộn rộng ${yard.offsetWidth - yard.clientWidth}, thanh mốc ${rail?.width ? `rộng ${Math.round(rail.width)}, cách mép phải ${Math.round(box.right - rail.right)}` : 'không hiện'}\nLượt trống: ${show(far)}\nLượt có chữ: ${show(on)}\nLớp gốc (vẽ/contain/tràn/vị trí/tầng): ${crust(on)}\nTrang trí: ${hat || 'không thấy'}; chữ nghiêng: ${slope}, nghiêng tô thêm ${HL ? HL.slant.size : 0}${ta ? `\nÔ sửa: ${tagOf(ta.parentElement)} ${getComputedStyle(ta.parentElement).display}, style "${(ta.getAttribute('style') || '').slice(0, 80)}"` : ''}${leaps.length ? '\nTự nhảy: ' + leaps.join(' | ') : ''}`;
+  };
+
 
   /* ───────────── 7. Khung nhập: mẫu câu, bản nháp, gửi ───────────── */
   const field = () => one('field');
@@ -1099,7 +1352,7 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
     });
     flushLoose(); return out;
   };
-  const hasBody = t => textsOf(t).some(x => x.textContent.trim()) || !!Q(SEL.media, t) || !!Q(SEL.think, t);
+  const hasBody = t => t.hasAttribute('data-sc-think') || textsOf(t).some(x => x.textContent.trim()) || !!Q(SEL.media, t) || !!Q(SEL.think, t);
   const readTurn = t => {
     const kids = textsOf(t).flatMap(x => blocksOf(x));
     if (Q(SEL.media, t)) kids.unshift({ t: 'p', runs: [{ t: '[tệp đính kèm]', em: true }] });
@@ -1107,19 +1360,20 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
   };
   const harvest = async (step, stopped) => { // AI Studio chỉ nạp những lượt gần màn hình, nên phải cuộn qua từng lượt để đọc
     const sc = scroller(); if (!sc) throw new Error('Không thấy khung chat');
-    const back = sc.scrollTop, seen = new Set(), got = []; let missed = 0, idle = 0;
+    unload(); const top = QA(SEL.turn, sc).find(t => t.offsetHeight && offset(sc, t) + t.offsetHeight > 6), gap = top ? offset(sc, top) : 0, seen = new Set(), got = []; let missed = 0, idle = 0;
     sc.scrollTop = 0; await wait(300);
     while (!stopped()) {
       const t = QA(SEL.turn, sc).find(x => !seen.has(x));
       if (!t) { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4 || ++idle > 4) break; sc.scrollTop += sc.clientHeight; await wait(250); continue; }
       idle = 0; seen.add(t);
-      if (roleOf(t) && !(t.hasAttribute('data-sc-think') && !t.offsetHeight)) {
+      if (roleOf(t) && !t.hasAttribute('data-sc-think')) {
         if (!hasBody(t)) { goTo(sc, t); for (let i = 0; i < 50 && !hasBody(t); i++) await wait(50); }
-        const r = readTurn(t); if (r) got.push(r); else if (!Q(SEL.think, t)) { missed++; got.push({ role: roleOf(t), kids: [{ t: 'p', runs: [{ t: '[lượt này không đọc được]', em: true }] }] }); }
+        const r = readTurn(t); if (r) got.push(r); else if (!Q(SEL.think, t) && !t.hasAttribute('data-sc-think')) { missed++; got.push({ role: roleOf(t), kids: [{ t: 'p', runs: [{ t: '[lượt này không đọc được]', em: true }] }] }); }
       }
       step(seen.size, QA(SEL.turn, sc).length); if (seen.size % 12 === 0) await wait(0);
     }
-    sc.scrollTop = back; return { got, missed };
+    if (top?.isConnected) for (let i = 0; i < 3; i++) { unload(); sc.scrollTop += offset(sc, top) - gap; await wait(120); } // các lượt vừa nạp đã đổi chiều cao, nên về theo lượt đang đọc chứ không theo số điểm cũ
+    return { got, missed };
   };
   const mdRuns = rs => rs.map(r => { const m = r.code ? '`' : r.b && r.em ? '***' : r.b ? '**' : r.em ? '*' : '', [, a, x, z] = /^(\s*)([\s\S]*?)(\s*)$/.exec(r.t); return x && m ? a + m + x + m + z : r.t; }).join('').trim();
   const toMd = kids => kids.map(k => k.t === 'p' ? mdRuns(k.runs) : k.t === 'h' ? '### ' + mdRuns(k.runs) : k.t === 'hr' ? '---' : k.t === 'pre' ? '```\n' + k.text + '\n```'
@@ -1250,7 +1504,7 @@ blockquote{margin:.7em 0;padding:.6em 1.05em;border-radius:6px 18px 18px 18px;ba
   const said = () => QA(SEL.turn).filter(t => t.hasAttribute('data-sc-role') && !t.hasAttribute('data-sc-think'));
   const markFav = t => { const b = t && Q('.sc-fav', t); if (!b) return; const sig = sigOf(t); if (!sig) return; const on = favs.map.has(now.chat + '|' + sig); if (b.getAttribute('aria-pressed') !== String(on)) { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Bỏ khỏi Yêu thích' : 'Cất lượt này vào Yêu thích'); } };
   const hangHeart = t => { const at = Q('.chat-turn-container', t) || t; if (Q('.sc-fav', at)) return; at.append(h('button', { class: 'sc-fav', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Cất lượt này vào Yêu thích', onclick: e => { e.preventDefault(); e.stopPropagation(); flipFav(t); } }, icon('heart', 19))); };
-  const newFav = (t, segs, part) => cleanFav({ t: Date.now(), chat: now.chat, path: location.pathname, title: now.title, bot: botName(), me: nameOf().me || '', sig: sigOf(t), n: said().indexOf(t), part, segs });
+  const newFav = (t, segs, part) => cleanFav({ t: Date.now(), chat: now.chat, path: location.pathname, title: now.title, bot: botName(), me: nameOf().me || '', sig: sigOf(t), n: QA(SEL.turn).indexOf(t), part, segs });
   const seeFavs = () => { panel.tab = 'fav'; togglePanel(true); };
   const flipFav = safe('cất lượt chat', async t => {
     if (isRunning() && said().at(-1) === t) return toast('Đợi bot viết xong rồi cất');
@@ -1289,9 +1543,9 @@ blockquote{margin:.7em 0;padding:.6em 1.05em;border-radius:6px 18px 18px 18px;ba
     if (f.chat !== now.chat) { if (!f.path) return toast('Đoạn này không còn địa chỉ chat gốc'); try { sessionStorage.setItem('sc-rp:goto', f.id); } catch {} flush(); location.href = f.path; return; }
     togglePanel(false); const sc = scroller(); if (!sc) return; const note = progress('Đang tìm lại lượt này', () => { stop = true; }); let stop = false;
     try {
-      const all = said(), order = [f.n]; for (let d = 1; d < all.length; d++) order.push(f.n + d, f.n - d);
+      const all = said(), place = new Map(QA(SEL.turn).map((t, i) => [t, i])), at = Math.max(0, all.findIndex(t => place.get(t) >= f.n)), order = [at]; for (let d = 1; d < all.length; d++) order.push(at + d, at - d); // dò từ chỗ cũ ra hai phía
       let hit = all.find(t => sigOf(t) === f.sig);
-      for (const i of order) { if (hit || stop) break; const t = all[i]; if (!t || sigOf(t)) continue; goTo(sc, t); for (let k = 0; k < 40 && !sigOf(t); k++) await wait(50); if (sigOf(t) === f.sig) hit = t; }
+      for (const t of [...order.map(i => all[i]).filter(t => t && !dim(t)), ...all.filter(dim)]) { if (hit || stop) break; if (sigOf(t)) continue; goTo(sc, t); for (let k = 0; k < 40 && !sigOf(t); k++) await wait(50); if (sigOf(t) === f.sig) hit = t; }
       if (!hit) { if (!stop) toast('Không tìm thấy, có thể lượt này đã bị sửa hoặc xóa'); return; }
       goTo(sc, hit); await wait(260); goTo(sc, hit); hit.classList.add('sc-found'); setTimeout(() => hit.classList.remove('sc-found'), 1800);
     } finally { note.done(); }
@@ -1668,7 +1922,7 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
   const tagOf = e => e ? e.localName + [...e.classList].filter(c => !/^ng-/.test(c)).slice(0, 4).map(c => '.' + c).join('') : 'không có';
   const report = () => {
     const n = s => QA(s).length, t = QA(SEL.turn), path = []; for (let e = Q('[data-sc-text] p, [data-sc-text]') || t[0] || Q(SEL.box); e && e !== root; e = e.parentElement) path.unshift(tagOf(e));
-    return [`Vườn Anh Đào ${VERSION}`, navigator.userAgent, `Màn hình ${innerWidth}x${innerHeight}, trang ${location.pathname.replace(/(prompts\/).+/, '$1...')}`, `Lượt ${t.length}, nhận vai ${n('[data-sc-role]')}, khung lời ${n('[data-sc-text]')}, dòng tên ${n('[data-sc-head]')}, tô thoại ${HL ? HL.say.size : 'không hỗ trợ'}`, Object.entries(SEL).map(([k, s]) => `${k}:${n(s)}`).join(' '), 'Cây: ' + path.join(' > '), `Nền ${skin().look}/${skin().bg}, sân khấu ${tagOf(Q('[data-sc-stage]'))}, cỡ lớp nền ${bgHost.offsetWidth}x${bgHost.offsetHeight}, ảnh giấy hoa ${kit.floral ? 'đã tải' : 'chưa soi'}`, keepNote(), `Lưu thiết lập: trong trang ${slot.page}, kho dự phòng ${slot.store}, phải khôi phục ${slot.back} lần${older ? `, có bản ${older} cài song song` : ''}`, 'Còn che: ' + (stageOf() ? covering(stageOf()).filter(e => covers(getComputedStyle(e))).map(e => tagOf(e) + ' ' + getComputedStyle(e).backgroundColor).join(' ; ') : 'không thấy khung nhập'), errors.length ? 'Lỗi:\n' + errors.join('\n') : 'Không ghi nhận lỗi'].filter(Boolean).join('\n');
+    return [`Vườn Anh Đào ${VERSION}`, navigator.userAgent, `Màn hình ${innerWidth}x${innerHeight}, trang ${location.pathname.replace(/(prompts\/).+/, '$1...')}`, `Lượt ${t.length}, nhận vai ${n('[data-sc-role]')}, khung lời ${n('[data-sc-text]')}, dòng tên ${n('[data-sc-head]')}, tô thoại ${HL ? HL.say.size : 'không hỗ trợ'}`, Object.entries(SEL).map(([k, s]) => `${k}:${n(s)}`).join(' '), 'Cây: ' + path.join(' > '), `Nền ${skin().look}/${skin().bg}, sân khấu ${tagOf(Q('[data-sc-stage]'))}, cỡ lớp nền ${bgHost.offsetWidth}x${bgHost.offsetHeight}, ảnh giấy hoa ${kit.floral ? 'đã tải' : 'chưa soi'}`, keepNote(), neoNote(), `Lưu thiết lập: trong trang ${slot.page}, kho dự phòng ${slot.store === 'chưa' ? 'chưa cần ghi' : slot.store}, phải khôi phục ${slot.back} lần${older ? `, có bản ${older} cài song song` : ''}`, 'Còn che: ' + (stageOf() ? covering(stageOf()).filter(e => covers(getComputedStyle(e))).map(e => tagOf(e) + ' ' + getComputedStyle(e).backgroundColor).join(' ; ') : 'không thấy khung nhập'), errors.length ? 'Lỗi:\n' + errors.join('\n') : 'Không ghi nhận lỗi'].filter(Boolean).join('\n');
   };
 
   /* ───────────── 12. Khởi động và nhịp kiểm tra ───────────── */
@@ -1677,7 +1931,7 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
   const sleep = () => {
     awake = false; round++;
     [...root.attributes].forEach(a => a.name.startsWith('data-sc') && root.removeAttribute(a.name));
-    eye?.disconnect(); lens?.disconnect(); guard.disconnect(); clearTimeout(hurry); eye = lens = eyeOn = den = post = null; hurry = 0; near.clear(); [...inked.keys()].forEach(b => HL && wipe(b)); dirty.clear();
+    letGo(); eye?.disconnect(); lens?.disconnect(); guard.disconnect(); clearTimeout(hurry); eye = lens = eyeOn = den = post = null; hurry = 0; near.clear(); [...inked.keys()].forEach(b => HL && wipe(b)); dirty.clear();
     bgHost.remove(); barHost.remove(); QA('[data-sc-clear]').forEach(e => { if (e.style.getPropertyPriority('background') || e.style.getPropertyPriority('background-color')) e.style.removeProperty('background'); }); Q('meta[name="theme-color"][data-sc]')?.remove();
   };
   const hide = (el, off) => { if (el.hidden !== off) el.hidden = off; }; // ghi lại y như cũ cũng bắt trình duyệt vẽ lại, nên chỉ ghi khi khác
@@ -1686,7 +1940,7 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
     const chat = chatId(), live = !!chat && db.tools.on;
     if (chat !== now.chat) {
       if (now.chat === 'new_chat' && chat && db.names.new_chat && !db.names[chat] && Q(SEL.turn)) { db.names[chat] = db.names.new_chat; delete db.names.new_chat; save(); } // chat mới vừa được Google lưu và đổi địa chỉ
-      now.chat = chat; now.title = ''; draftSeen = ''; if (awake) apply(); if (panel.open) draw();
+      const was = now.chat; now.chat = chat; now.title = ''; draftSeen = ''; if (was && was !== 'new_chat' && yard?.isConnected) settleIn(yard); if (awake) apply(); if (panel.open) draw();
     }
     if (document.body && uiHost.parentElement !== document.body) { document.body.append(uiHost); putUi(UI_CSS); }
     hide(uiHost, !chat);
