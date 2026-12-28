@@ -2,7 +2,7 @@
 // @name         Vườn Anh Đào cho AI Studio
 // @namespace    https://sherrycherrydtmt.github.io/
 // @homepageURL  https://vuonanhdaocuasherry.github.io/
-// @version      1.4.4
+// @version      1.4.5
 // @description  Theme, nền và công cụ nhập vai (RP) cho khung chat của Google AI Studio
 // @author       Sherry Cherry
 // @match        https://aistudio.google.com/*
@@ -15,7 +15,7 @@
 
 (function run() {
   'use strict';
-  const VERSION = '1.4.4', rank = v => String(v).split('.').reduce((a, x) => a * 100 + +x, 0), older = window.__vuonAnhDao, restOld = window.__vuonAnhDaoNghi; // older: có bản cũ cài song song và đã chạy trước, restOld: cách bảo nó nghỉ
+  const VERSION = '1.4.5', rank = v => String(v).split('.').reduce((a, x) => a * 100 + +x, 0), older = window.__vuonAnhDao, restOld = window.__vuonAnhDaoNghi; // older: có bản cũ cài song song và đã chạy trước, restOld: cách bảo nó nghỉ
   if (window.top !== window.self || (older && rank(older) >= rank(VERSION))) return;
   if (!document.documentElement) { new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); run(); } }).observe(document, { childList: true }); return; }
   window.__vuonAnhDao = VERSION;
@@ -197,7 +197,7 @@
   ];
   const cleanTools = (t = {}) => {
     const b = (k, d) => typeof t[k] === 'boolean' ? t[k] : d;
-    return { on: b('on', true), focus: b('focus', false), noThink: b('noThink', true), noPin: b('noPin', true), noRail: b('noRail', innerWidth < 760), draft: b('draft', true), chime: b('chime', false), count: b('count', false), keep: b('keep', false), news: num(t.news === true ? 10 : t.news, 0, 999, 0), sign: typeof t.sign === 'string' ? str(t.sign, 40) : 'Vườn Anh Đào', met: b('met', false) };
+    return { on: b('on', true), focus: b('focus', false), noThink: b('noThink', true), noPin: b('noPin', true), noRail: b('noRail', innerWidth < 760), draft: b('draft', true), chime: b('chime', false), count: b('count', false), keep: b('keep', false), desk: b('desk', true), news: num(t.news === true ? 10 : t.news, 0, 999, 0), sign: typeof t.sign === 'string' ? str(t.sign, 40) : 'Vườn Anh Đào', met: b('met', false) };
   };
   const cleanDb = (o = {}) => {
     const had = o.skins && (o.skins[o.main] || Object.values(o.skins)[0]), names = {};
@@ -485,6 +485,7 @@ html[data-sc] ms-chat-turn .edit [data-sc-text]{width:100%!important;max-width:1
 html[data-sc] ${MINE} .edit [data-sc-text]{background:var(--sc-glass-me)!important;border-radius:26px 8px 26px 26px!important;padding:12px 20px!important}
 html[data-sc] ms-chat-turn .edit :is(ms-autosize-textarea,[data-value],textarea),html[data-sc] ms-chat-turn .edit :is(ms-autosize-textarea,[data-value])::after{font:400 var(--sc-size)/var(--sc-lh) var(--sc-font)!important;letter-spacing:normal!important}
 html[data-sc] ms-chat-turn .edit textarea{color:var(--sc-text)!important;resize:none!important}
+html[data-sc] ms-chat-turn:not([data-sc-goc]) .edit :has(textarea){height:auto!important;max-height:none!important;overflow:visible!important}
 @supports (field-sizing:content){html[data-sc] ms-chat-turn .edit textarea{field-sizing:content!important;box-sizing:border-box!important;width:100%!important;height:auto!important;max-height:none!important;overflow:hidden!important}}
 html[data-sc] ms-chat-turn[data-sc-cho]{contain-intrinsic-height:var(--sc-ca)!important}
 html[data-sc] ms-chat-turn[data-sc-cho] :is(.virtual-scroll-container,.user-prompt-container,.model-prompt-container){height:var(--sc-cao)!important;min-height:0!important;max-height:none!important}
@@ -1200,42 +1201,69 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
   }, { capture: true, passive: true });
   // Đang giữ nút kéo của thanh cuộn thì đừng đổi gì tới chiều cao trang, kẻo nút tuột khỏi con trỏ. Buông nút này trình duyệt không báo, nên đợi con trỏ nhúc nhích mà không còn bấm
   const loose = e => { if (!e.buttons) { finger = false; document.removeEventListener('pointermove', loose, true); } };
-  for (const ev of ['wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'keydown']) document.addEventListener(ev, e => {
-    lastHand = performance.now(); if (/^touch/.test(ev)) finger = e.touches.length > 0; else if (ev === 'pointerdown' && e.pointerType === 'mouse' && e.target === yard) { finger = true; document.addEventListener('pointermove', loose, true); } if (grip?.on && ev !== 'touchend') { grip = null; seek(); }
+  for (const ev of ['wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'keydown', 'beforeinput', 'input']) document.addEventListener(ev, e => {
+    if (ev === 'input' && !e.isTrusted) return; lastHand = performance.now(); if (/^touch/.test(ev)) finger = e.touches.length > 0; else if (ev === 'pointerdown' && e.pointerType === 'mouse' && e.target === yard) { finger = true; document.addEventListener('pointermove', loose, true); } if (grip?.on && ev !== 'touchend' && !desk.open) { grip = null; seek(); }
   }, { capture: true, passive: true });
 
-  /* Mở và đóng ô sửa: tìm lại đúng câu đang nhìn trong ô sửa, rồi trong bài sau khi lưu */
+  /* Mở và đóng ô sửa: tìm lại đúng câu đang nhìn trong ô sửa, rồi trong bài sau khi lưu.
+     Ô sửa mở ra thì con trỏ mặc định đứng ở đầu hoặc cuối bài. Bàn phím điện thoại bật lên là trang bị kéo về chỗ con trỏ, với bài dài là trôi đi cả chục ngàn điểm ảnh. Nên con trỏ phải được đặt vào đúng câu đang nhìn trước đã */
+  const diary = [], jot = s => { diary.push(`${(performance.now() / 1000).toFixed(1)}s ${s}`); if (diary.length > 18) diary.shift(); }; // diễn biến lúc sửa, để chép kèm khi báo lỗi. Chỉ có số và tên nút, không có chữ trong chat
+  let lastBtn = null, lastClick = -1e9; const boxed = new WeakSet();
   const clean = s => s.replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
-  const rowsOf = t => {
-    const ta = Q('textarea', t); if (!ta) return partsOf(t).map(b => { const r = b.getBoundingClientRect(); return { k: clean(b.textContent), y: r.top, h: r.height }; });
+  const linesIn = ta => { // từng dòng trong ô gõ đang nằm ở đâu trên màn hình
     const cs = getComputedStyle(ta), lines = ta.value.split('\n'), m = h('div', { css: `position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;width:${ta.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)}px;font:${cs.font};letter-spacing:${cs.letterSpacing}` }, lines.map(x => h('div', { text: x || '\u200b' })));
     document.body.append(m); const a = m.getBoundingClientRect().top, y = ta.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) - ta.scrollTop;
-    const out = [...m.children].map((d, i) => { const r = d.getBoundingClientRect(); return { k: clean(lines[i]), y: y + r.top - a, h: r.height }; }); m.remove(); return out;
+    const out = [...m.children].map((d, i) => { const r = d.getBoundingClientRect(); return { k: clean(lines[i]), y: y + r.top - a, h: r.height, ta, i }; }); m.remove(); return out;
   };
+  const rowsOf = t => { const all = QA('textarea', t); return all.length ? all.flatMap(linesIn) : partsOf(t).map(b => { const r = b.getBoundingClientRect(); return { k: clean(b.textContent), y: r.top, h: r.height }; }); };
+  const lineAt = ta => ta.value.slice(0, ta.selectionStart).split('\n').length - 1, startOf = (ta, i) => ta.value.split('\n').slice(0, i).join('\n').length + (i ? 1 : 0);
   const grab = t => {
     const box = yard.getBoundingClientRect(), b = t.getBoundingClientRect(), lo = Math.max(b.top, box.top), hi = Math.min(b.bottom, box.bottom); if (hi - lo < 24) return null;
-    const list = rowsOf(t), ta = Q('textarea', t), eye = lo + (hi - lo) * .4; let i = ta ? ta.value.slice(0, ta.selectionStart).split('\n').length - 1 : -1; // đang sửa thì lấy dòng có con trỏ
+    const list = rowsOf(t), ta = QA('textarea', t).find(x => x === document.activeElement) || Q('textarea', t), eye = lo + (hi - lo) * .4; let i = ta ? list.findIndex(r => r.ta === ta && r.i === lineAt(ta)) : -1; // đang sửa thì lấy dòng có con trỏ
     if (!(list[i]?.k && list[i].y > box.top && list[i].y < box.bottom - 20)) i = list.findIndex(r => r.k && r.y + r.h > eye); if (i < 0) i = list.findLastIndex(r => r.k);
     const r = list[i]; return r ? { t, ta: !!ta, k: r.k, at: i / list.length, y: Math.max(r.y, box.top - r.h), until: performance.now() + 1500 } : null;
   };
   const place = () => {
-    if (!grip?.on) return false; const t = grip.t; if (performance.now() > grip.until || !t.isConnected) { grip = null; seek(); return false; }
-    if (grip.tall !== t.offsetHeight) { // chỉ dò lại khi lượt đó đổi chiều cao
-      const list = rowsOf(t), k = grip.k, near = (a, b) => Math.abs(a / list.length - grip.at) - Math.abs(b / list.length - grip.at), pick = f => list.map((r, i) => f(r) ? i : -1).filter(i => i >= 0).sort(near)[0];
+    if (!grip?.on) return false; const g = grip, t = g.t; if (performance.now() > g.until || !t.isConnected) { grip = null; seek(); return false; }
+    if (g.tall !== t.offsetHeight) { // chỉ dò lại khi lượt đó đổi chiều cao
+      const list = rowsOf(t), k = g.k, near = (a, b) => Math.abs(a / list.length - g.at) - Math.abs(b / list.length - g.at), pick = f => list.map((r, i) => f(r) ? i : -1).filter(i => i >= 0).sort(near)[0];
       let i = pick(r => r.k === k), into = 0; if (i === undefined) { i = pick(r => r.k.length > 5 && (r.k.includes(k) || k.startsWith(r.k))); if (i !== undefined && list[i].k.length > k.length) into = list[i].k.indexOf(k) / list[i].k.length * list[i].h; }
       if (i === undefined) { grip = null; seek(); return false; }
-      grip.tall = t.offsetHeight; grip.rel = list[i].y + into - t.getBoundingClientRect().top;
+      g.tall = t.offsetHeight; g.rel = list[i].y + into - t.getBoundingClientRect().top; g.row = list[i];
+      if (g.row.ta) { // đoạn dài mà đầu đoạn đã khuất phía trên thì lấy chữ nằm trong tầm mắt
+        const text = g.row.ta.value.split('\n')[g.row.i], from = Math.max(into, topOf() + 40 - g.y + into) / Math.max(1, g.row.h), skip = from > .02 ? text.indexOf(' ', Math.floor(text.length * Math.min(.9, from))) + 1 : 0; g.spot = startOf(g.row.ta, g.row.i) + skip;
+      }
     }
-    const d = t.getBoundingClientRect().top + grip.rel - grip.y; if (Math.abs(d) > 1) nudge(d); return true;
+    const d = t.getBoundingClientRect().top + g.rel - g.y; if (Math.abs(d) > 1) nudge(d); settleCaret(); return true;
   };
+  const settleCaret = () => { const g = grip, ta = g?.on && !g.ta && g.row?.ta; if (ta?.isConnected && (ta.selectionStart !== g.spot || ta.selectionEnd !== g.spot)) ta.setSelectionRange(g.spot, g.spot); };
+  const letGrip = (g, ms) => { g.until = performance.now() + ms; setTimeout(() => { if (grip === g && performance.now() >= g.until) { grip = null; seek(); } }, ms + 60); };
   const regrip = fresh => {
+    let opened = null;
+    for (const t of fresh) { const n = QA('textarea', t).length; if (!!n === boxed.has(t)) continue; if (n) { boxed.add(t); opened = t; } else { boxed.delete(t); jot('hết ô sửa'); } }
     const o = spotted; if (!grip && o?.i >= 0 && fresh.has(o.t) && Q('textarea', o.t)) grip = { t: o.t, ta: false, k: clean(o.el.textContent), at: o.at, y: o.y - o.top }; // mở ô sửa bằng đường khác, như menu ba chấm: bám theo đoạn đang nhớ
-    if (!grip?.k || grip.on || !fresh.has(grip.t) || !!Q('textarea', grip.t) === grip.ta) return;
-    const g = grip; g.on = true; g.until = performance.now() + 700; unload(); place(); setTimeout(() => { if (grip === g) { grip = null; seek(); } }, 760);
+    const g = grip, solo = opened && deskFits(opened); if (opened) noteBox(opened);
+    if (g?.k && !g.on && fresh.has(g.t) && !!Q('textarea', g.t) !== g.ta) {
+      g.on = true; if (!g.ta && TOUCH && !solo) g.y = Math.min(g.y, topOf() + yard.clientHeight * .28); // không dùng khung riêng thì kéo câu đó lên cao một chút, kẻo bàn phím che
+      letGrip(g, g.ta ? 700 : 3500); unload(); place(); // lúc mở thì giữ tới khi người dùng chạm vào, vì bàn phím có thể bật lên trễ
+    }
+    if (solo) openDesk(opened);
+  };
+  const noteBox = t => { // ô sửa gốc của AI Studio có lớp nào bị ép thấp hay cuộn riêng không
+    t.setAttribute('data-sc-goc', ''); const odds = []; for (let e = Q('textarea', t); e && e !== t; e = e.parentElement) { const c = getComputedStyle(e); if (c.maxHeight !== 'none' || !/^(visible|clip)$/.test(c.overflowY)) odds.push(`${tagOf(e)} ${c.maxHeight}/${c.overflowY}`); } t.removeAttribute('data-sc-goc');
+    jot(`mở ${QA('textarea', t).length} ô sửa, lượt cao ${tall.get(t)?.h || '?'} thành ${t.offsetHeight}${odds.length ? ', lớp ép: ' + odds.join(', ') : ''}`);
   };
   const reach = t => { const g = grip = grab(t); if (g) setTimeout(() => { if (grip === g && !g.on) grip = null; }, 1500); };
-  document.addEventListener('click', e => { const b = awake && yard && e.target.closest?.('button'), t = b && !b.matches('.sc-fav') && b.closest(SEL.turn); if (t) reach(t); }, true);
+  document.addEventListener('click', e => {
+    const b = awake && yard && e.target.closest?.('button, [role="menuitem"]'); if (!b || b.matches('.sc-fav')) return; lastBtn = b; lastClick = performance.now(); const t = b.closest(SEL.turn);
+    if (t || b.matches('[role="menuitem"]')) jot(`bấm ${(b.getAttribute('aria-label') || b.title || tagOf(b)).slice(0, 26)}`); if (t && !desk.open) reach(t);
+  }, true);
   document.addEventListener('keydown', e => { const t = awake && yard && (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) && e.target.matches?.('textarea') && e.target.closest(SEL.turn); if (t) reach(t); }, true); // đóng ô sửa bằng phím
+  const inBox = e => awake && yard && e.target.matches?.('textarea') && e.target.closest(SEL.turn);
+  document.addEventListener('focusin', e => { const t = inBox(e); if (!t) return; jot(`con trỏ vào ô, chữ thứ ${e.target.selectionStart}/${e.target.value.length}`); if (desk.open && desk.t === t) { if (!desk.busy) desk.ta.focus({ preventScroll: true }); return; } if (grip?.t === t) { settleCaret(); place(); } }, true); // AI Studio tự nhảy con trỏ vào ô của nó
+  document.addEventListener('focusout', e => { if (inBox(e)) jot('con trỏ rời ô'); }, true);
+  document.addEventListener('selectionchange', () => { if (grip?.on && !desk.open) settleCaret(); });
+  let seenHigh = 0; window.visualViewport?.addEventListener('resize', () => { const v = Math.round(visualViewport.height); if (Math.abs(v - seenHigh) > 80 && (desk.open || (yard && Q('.edit textarea', yard)))) { seenHigh = v; jot(`khung nhìn cao ${v}`); } });
   // Ô sửa tự giãn kiểu cũ thu về nhỏ rồi mới nở ra ở mỗi chữ gõ, trang ngắn lại trong khoảnh khắc đó và bị kéo lên. Chèn chiều cao của khung ngoài cho nó khỏi ngắn lại
   if (!CSS.supports?.('field-sizing', 'content')) document.addEventListener('beforeinput', e => { const w = awake && e.target.matches?.('textarea') && e.target.closest(SEL.turn) && e.target.parentElement; if (!w || w.style.minHeight) return; w.style.minHeight = w.offsetHeight + 'px'; setTimeout(() => { w.style.minHeight = ''; }, 90); }, true);
 
@@ -1254,7 +1282,7 @@ ${PG}[data-sc-look="night"] ${MINE}[data-sc-knot="2"]{--sc-knot:var(--sc-berry);
     const crust = r => { if (!r) return ''; const had = r.near; if (had) r.t.removeAttribute('data-sc-near'); const out = [r.t, Q('.chat-turn-container', r.t), r.v, Q(SEL.inner, r.v), Q('[data-sc-text]', r.v)].filter(Boolean).map(e => { const c = getComputedStyle(e); return `${tagOf(e).split('.')[0] === 'div' ? '.' + e.classList[0] : e.localName} ${[c.contentVisibility, c.contain, c.overflow, c.position, c.zIndex].join('/')}`; }).join(' > '); if (had) r.t.setAttribute('data-sc-near', ''); return out; };
     const lead = all.find(r => r.on && r.near && r.t.hasAttribute('data-sc-deco') && Q('[data-sc-text]', r.v)), hat = lead && (() => { const r = lead.v, x = Q('[data-sc-text]', r), c = getComputedStyle(x, '::before'); return `món ${lead.t.getAttribute('data-sc-deco')} cao ${parseFloat(c.height) || 0}, khung cách đỉnh lượt ${Math.round(x.getBoundingClientRect().top - (Q(SEL.inner, r) || r).getBoundingClientRect().top)}`; })();
     const tilt = Q('[data-sc-text] em, [data-sc-text] i:not(.material-icons, .material-symbols-outlined)', yard), leaf = tilt && document.createTreeWalker(tilt, 4).nextNode()?.parentElement, slope = leaf ? `${[...function* () { for (let e = leaf; e && e !== tilt.parentElement; e = e.parentElement) yield tagOf(e); }()].reverse().join('>')} màu ${getComputedStyle(leaf).color}` : 'không thấy thẻ em';
-    return `Cuộn: ${native ? 'trình duyệt giữ chỗ' : 'theme giữ chỗ'}, overflow-anchor ${getComputedStyle(yard).overflowAnchor || 'không có'}, scroll-behavior ${getComputedStyle(yard).scrollBehavior}, bù ${fixes} lần; lượt ${all.length}, trống ${all.filter(r => !r.on).length}, gần ${all.filter(r => r.near).length}, đã đo ${all.filter(r => r.seen).length}, suy nghĩ ${QA('[data-sc-think]', yard).length}, sổ ${ledger ? 'được' : 'chưa'}${ROOT.hasAttribute('data-sc-shy') ? ', nhường Google vẽ' : ''}; thanh cuộn rộng ${yard.offsetWidth - yard.clientWidth}, thanh mốc ${rail?.width ? `rộng ${Math.round(rail.width)}, cách mép phải ${Math.round(box.right - rail.right)}` : 'không hiện'}\nLượt trống: ${show(far)}\nLượt có chữ: ${show(on)}\nLớp gốc (vẽ/contain/tràn/vị trí/tầng): ${crust(on)}\nTrang trí: ${hat || 'không thấy'}; chữ nghiêng: ${slope}, nghiêng tô thêm ${HL ? HL.slant.size : 0}${ta ? `\nÔ sửa: ${tagOf(ta.parentElement)} ${getComputedStyle(ta.parentElement).display}, style "${(ta.getAttribute('style') || '').slice(0, 80)}"` : ''}${leaps.length ? '\nTự nhảy: ' + leaps.join(' | ') : ''}`;
+    return `Cuộn: ${native ? 'trình duyệt giữ chỗ' : 'theme giữ chỗ'}, overflow-anchor ${getComputedStyle(yard).overflowAnchor || 'không có'}, scroll-behavior ${getComputedStyle(yard).scrollBehavior}, bù ${fixes} lần; lượt ${all.length}, trống ${all.filter(r => !r.on).length}, gần ${all.filter(r => r.near).length}, đã đo ${all.filter(r => r.seen).length}, suy nghĩ ${QA('[data-sc-think]', yard).length}, sổ ${ledger ? 'được' : 'chưa'}${ROOT.hasAttribute('data-sc-shy') ? ', nhường Google vẽ' : ''}; thanh cuộn rộng ${yard.offsetWidth - yard.clientWidth}, thanh mốc ${rail?.width ? `rộng ${Math.round(rail.width)}, cách mép phải ${Math.round(box.right - rail.right)}` : 'không hiện'}\nLượt trống: ${show(far)}\nLượt có chữ: ${show(on)}\nLớp gốc (vẽ/contain/tràn/vị trí/tầng): ${crust(on)}\nTrang trí: ${hat || 'không thấy'}; chữ nghiêng: ${slope}, nghiêng tô thêm ${HL ? HL.slant.size : 0}${ta ? `\nÔ sửa: ${tagOf(ta.parentElement)} ${getComputedStyle(ta.parentElement).display}, style "${(ta.getAttribute('style') || '').slice(0, 80)}"` : ''}${leaps.length ? '\nTự nhảy: ' + leaps.join(' | ') : ''}${diary.length ? '\nLúc sửa: ' + diary.join(' | ') : ''}`;
   };
 
 
@@ -1773,6 +1801,9 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
 .starry .tabs{margin-top:10px}.starry h3{font:600 17px/1.3 var(--sc-title)}.starry :is(.tabs,.seg){background:none;box-shadow:inset 0 0 0 1.3px var(--sc-wire)}.starry :is(.tabs,.seg) button{font-family:var(--sc-title);font-weight:600}.starry .tabs button[aria-selected="true"]{background:var(--sc-user);box-shadow:inset 0 0 0 1.3px var(--sc-rim)}
 .starry .round,.starry .btn,.starry .acts button{background:var(--sc-panel);box-shadow:inset 0 0 0 1.3px var(--sc-rim)}.starry .btn{font-family:var(--sc-title);font-weight:600}.starry .btn:hover,.starry .round:hover{background:var(--sc-user)}.starry .fav{background:var(--sc-smoke);box-shadow:inset 0 0 0 1.3px var(--sc-wire)}.starry .fav header b{font:600 17px/1.3 var(--sc-title)}.starry .quote blockquote,.starry .quote pre{padding:.5em .8em;border-radius:12px;background:var(--sc-beam)}.starry .form{background:var(--sc-user)}
 .starry .sw i{background:var(--sc-user);box-shadow:inset 0 0 0 1.3px var(--sc-wire)}.starry .sw i::after{background:var(--sc-muted)}.starry .sw input:checked+i{background:var(--sc-accent)}.starry .sw input:checked+i::after{background:var(--sc-on)}.starry .bgs i{border-radius:14px;box-shadow:inset 0 0 0 1.3px var(--sc-wire)}.show.starry .btn{background:var(--sc-accent);color:var(--sc-on);box-shadow:none}.show.starry .btn.quiet{background:var(--sc-panel);color:var(--sc-ink);box-shadow:inset 0 0 0 1.3px var(--sc-rim)}
+.desk{position:fixed;z-index:1360;left:0;top:0;width:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top);background:var(--sc-panel);box-shadow:0 0 0 100vmax var(--sc-panel)}.desk .head{position:relative;z-index:2;flex:none;padding:10px 12px 8px}.desk .head h2{text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.desk .btn{flex:none}.desk .btn.main{background:var(--sc-accent);color:var(--sc-on)}
+.desk textarea{flex:1;min-height:0;height:auto;margin:0;padding:18px 20px 45dvh;border:0;border-radius:0;background:none;resize:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;color:var(--sc-text);caret-color:var(--sc-ink);font:400 max(16px,var(--sc-size))/var(--sc-lh) var(--sc-font)}.desk textarea:focus-visible{outline:0}
+.desk.fancy .head{border-bottom:1px solid var(--sc-gilt)}.desk.fancy .head h2{font:400 30px/1.1 var(--sc-title);padding:4px 0 0}.desk.fancy .btn.main{background:var(--sc-accent)}.desk:is(.cozy,.starry) .head h2{font-size:18.500px}.desk.cozy textarea{padding-top:26px}.desk.cozy .head{padding:10px 12px 8px}.desk.cozy .btn{background:var(--sc-panel)}.desk.cozy .btn.main,.desk.starry .btn.main{background:var(--sc-accent)}.desk.starry .head{padding:10px 12px;border-bottom:1.3px solid var(--sc-wire)}
 .fab{position:fixed;z-index:1200;left:14px;bottom:18px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sc-panel);box-shadow:0 0 0 2px var(--sc-accent),0 8px 20px -8px rgba(0,0,0,.5)}
 @media (max-width:640px){.panel.starry{border-radius:26px 26px 0 0}.panel.starry::after{inset:-3px -3px -30px}.starry .body{border-radius:0}.panel{--sc-tap:16px;top:auto;left:0;right:0;bottom:0;width:auto;height:min(68dvh,600px);border-radius:28px 28px 0 0;padding-bottom:env(safe-area-inset-bottom)}.wide{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
@@ -1784,7 +1815,7 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
   const panel = { open: false, tab: 'look', edit: -1, el: h('section', { class: 'panel t', role: 'dialog', 'aria-label': 'Cài đặt Vườn Anh Đào', hidden: true }) };
   const fab = h('button', { class: 'fab', type: 'button', 'aria-label': 'Mở bảng cài đặt Vườn Anh Đào', hidden: true, onclick: () => togglePanel() }, cherry(34));
   const showBox = h('div', { class: 'show t', role: 'dialog', 'aria-label': 'Thiệp', hidden: true }); ui.append(panel.el, showBox, toastBox, fab);
-  for (const k of ['keydown', 'keyup', 'keypress', 'paste']) uiHost.addEventListener(k, e => { if (k === 'keydown' && e.key === 'Escape') { if (!showBox.hidden) showBox.hidden = true; else togglePanel(false); } e.stopPropagation(); });
+  for (const k of ['keydown', 'keyup', 'keypress', 'paste']) uiHost.addEventListener(k, e => { if (k === 'keydown' && e.key === 'Escape') { if (desk.open) deskQuit(); else if (!showBox.hidden) showBox.hidden = true; else togglePanel(false); } e.stopPropagation(); });
   const togglePanel = open => {
     panel.open = open ?? !panel.open; panel.el.hidden = !panel.open; panel.edit = -1; if (toastBox.dataset.hint) toastBox.hidden = true;
     showBox.hidden = true; if (panel.open) { if (!db.tools.on) { db.tools.on = true; save(); tick(); } draw(); }
@@ -1892,6 +1923,7 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
         db.snips.map((s, i) => panel.edit === i ? form(i) : h('div', { class: 'snip' }, h('div', {}, h('b', { text: s.label }), h('small', { text: s.text.replace('|', '').replace(/\s+/g, ' ') })), h('button', { class: 'round', type: 'button', 'aria-label': `Sửa mẫu ${s.label}`, onclick: () => { panel.edit = i; draw(); } }, icon('pen', 17)), h('button', { class: 'round', type: 'button', 'aria-label': `Xóa mẫu ${s.label}`, onclick: () => { if (!confirm(`Xóa mẫu "${s.label}"?`)) return; db.snips.splice(i, 1); panel.edit = -1; save(); drawBar(); draw(); } }, icon('trash', 17)))),
         panel.edit >= db.snips.length ? form(panel.edit) : h('button', { class: 'btn full gap', type: 'button', text: 'Thêm mẫu câu', onclick: () => { panel.edit = db.snips.length; draw(); } }),
         h('h3', { text: 'Khi chat' }),
+        TOUCH && tool('desk', 'Sửa trong khung riêng', 'Bấm sửa một lượt thì mở khung gõ riêng, trang chat phía sau đứng yên'),
         TOUCH && tool('keep', 'Viết tiếp khi thoát ra (thử)', 'Lúc bot viết, trang phát một đoạn im lặng để máy không cho trình duyệt ngủ. Nhạc ở app khác sẽ tạm dừng.', v => { if (v && isRunning()) keepGo(); }),
         tool('noThink', 'Ẩn phần Thoughts', 'Đỡ lộ plot ẩn lúc bot suy nghĩ'), tool('focus', 'Chế độ gọn', 'Ẩn thanh trên và menu, chỉ còn khung chat'), tool('noPin', 'Không ghim tin của mình ở đầu màn hình'), tool('noRail', 'Ẩn thanh mốc lượt bên lề'),
         tool('draft', 'Giữ phần đang gõ dở', 'Lỡ tải lại trang vẫn còn chữ'), tool('chime', 'Chuông gió khi bot viết xong', TOUCH ? 'Chỉ kêu lúc bạn đang ở ngoài, nhớ bật Viết tiếp khi thoát ra' : 'Chỉ kêu lúc bạn đang ở tab khác'), tool('count', 'Đếm chữ mỗi lượt của bot'),
@@ -1925,11 +1957,65 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
     return [`Vườn Anh Đào ${VERSION}`, navigator.userAgent, `Màn hình ${innerWidth}x${innerHeight}, trang ${location.pathname.replace(/(prompts\/).+/, '$1...')}`, `Lượt ${t.length}, nhận vai ${n('[data-sc-role]')}, khung lời ${n('[data-sc-text]')}, dòng tên ${n('[data-sc-head]')}, tô thoại ${HL ? HL.say.size : 'không hỗ trợ'}`, Object.entries(SEL).map(([k, s]) => `${k}:${n(s)}`).join(' '), 'Cây: ' + path.join(' > '), `Nền ${skin().look}/${skin().bg}, sân khấu ${tagOf(Q('[data-sc-stage]'))}, cỡ lớp nền ${bgHost.offsetWidth}x${bgHost.offsetHeight}, ảnh giấy hoa ${kit.floral ? 'đã tải' : 'chưa soi'}`, keepNote(), neoNote(), `Lưu thiết lập: trong trang ${slot.page}, kho dự phòng ${slot.store === 'chưa' ? 'chưa cần ghi' : slot.store}, phải khôi phục ${slot.back} lần${older ? `, có bản ${older} cài song song` : ''}`, 'Còn che: ' + (stageOf() ? covering(stageOf()).filter(e => covers(getComputedStyle(e))).map(e => tagOf(e) + ' ' + getComputedStyle(e).backgroundColor).join(' ; ') : 'không thấy khung nhập'), errors.length ? 'Lỗi:\n' + errors.join('\n') : 'Không ghi nhận lỗi'].filter(Boolean).join('\n');
   };
 
+  /* ───────────── 11b. Khung sửa riêng trên điện thoại ─────────────
+     Ô sửa của AI Studio nằm ngay trong khung chat, bài dài thì cao cả chục ngàn điểm ảnh. Bàn phím bật lên là iPhone kéo trang đi, lượt đang sửa trôi khỏi màn hình và bàn phím tắt theo.
+     Nên trên điện thoại, bấm sửa thì mở một khung gõ riêng phủ kín màn hình, đứng sẵn ở câu đang đọc. Bấm Lưu thì theme chép chữ vào ô của AI Studio rồi đóng ô đó giúp */
+  const desk = { open: false, busy: false, t: null, btn: null, g: null, was: '', top: 0, el: h('section', { class: 'desk t', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Sửa lượt chat', hidden: true }), name: h('h2'), ta: h('textarea', { 'aria-label': 'Nội dung lượt chat', autocomplete: 'off' }) };
+  desk.save = h('button', { class: 'btn main', type: 'button', text: 'Lưu', onclick: () => deskSave() });
+  desk.el.append(h('div', { class: 'head' }, h('button', { class: 'btn', type: 'button', text: 'Bỏ', onclick: () => deskQuit() }), desk.name, desk.save), desk.ta); ui.insertBefore(desk.el, toastBox);
+  const deskFits = t => TOUCH && db.tools.desk && !desk.open && !now.running && performance.now() - lastClick < 6000 && QA('textarea', t).length === 1;
+  const fitDesk = () => { // bàn phím bật lên thì thu khung lại vừa phần còn thấy
+    if (!desk.open) return; const v = window.visualViewport; desk.el.style.height = Math.round(v ? v.height : innerHeight) + 'px'; desk.el.style.transform = v && (v.offsetTop || v.offsetLeft) ? `translate(${v.offsetLeft}px,${v.offsetTop}px)` : '';
+  };
+  const showCaret = always => { // chữ đang sửa phải nằm ở nửa trên, chỗ bàn phím không che tới
+    const ta = desk.ta, r = linesIn(ta)[lineAt(ta)], b = ta.getBoundingClientRect(); if (!r) return; const y = r.y + r.h * (ta.selectionStart - startOf(ta, r.i)) / Math.max(1, ta.value.split('\n')[r.i].length);
+    if (always || y < b.top + 8 || y > b.bottom - 48) ta.scrollTop += y - b.top - ta.clientHeight * (always ? .2 : .3);
+  };
+  let tallDesk = 0; window.visualViewport?.addEventListener('resize', () => { fitDesk(); const now = visualViewport.height; if (desk.open && Math.abs(now - tallDesk) > 60) { tallDesk = now; if (ui.activeElement === desk.ta) showCaret(); } }); window.visualViewport?.addEventListener('scroll', fitDesk);
+  const openDesk = safe('mở khung sửa', t => {
+    const ta = Q('textarea', t), g = grip?.t === t && grip.on ? grip : null; Object.assign(desk, { t, open: true, busy: false, was: ta.value, top: scrollY, btn: lastBtn && t.contains(lastBtn) ? lastBtn : null, g: g && { y: g.y } }); if (g) g.until = Infinity;
+    if (toastBox.dataset.hint) toastBox.hidden = true; desk.name.textContent = roleOf(t) === 'user' ? 'Sửa lời của bạn' : nameOf().bot ? `Sửa lời ${nameOf().bot}` : 'Sửa lời của bot';
+    wear(desk.el); desk.save.textContent = 'Lưu'; desk.el.hidden = false; desk.ta.value = ta.value; fitDesk();
+    const at = g?.row ? g.spot : 0; desk.ta.setSelectionRange(at, at); tallDesk = window.visualViewport?.height || 0; showCaret(true);
+    if (document.activeElement === ta) desk.ta.focus({ preventScroll: true }); // AI Studio đã bật bàn phím rồi thì nhận luôn, chưa bật thì để người dùng tự chạm vào chỗ muốn sửa
+    jot(`mở khung sửa riêng, dòng ${g?.row ? g.row.i + 1 : '?'}`);
+  });
+  const hideDesk = () => { if (!desk.open) return; desk.open = desk.busy = false; desk.ta.blur(); desk.el.hidden = true; desk.ta.value = ''; desk.t = null; if (grip?.on && grip.until === Infinity) { grip = null; seek(); } if (scrollY !== desk.top) scrollTo({ top: desk.top, behavior: 'instant' }); };
+  // Nút mở và đóng ô sửa của AI Studio là cùng một nút trên lượt đó
+  const toggleOf = t => (desk.btn?.isConnected && t.contains(desk.btn) && desk.btn) || Q('.toggle-edit-button', t) || QA('button', t).find(b => !b.matches('.sc-fav') && !b.closest('[data-sc-text]') && /\b(edit|editing|done|finish|save)\b|edit_off|done_all/i.test(`${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`)) || null;
+  const until = async (f, ms) => { for (const end = performance.now() + ms; performance.now() < end; await wait(40)) { const x = f(); if (x) return x; } return f(); };
+  const shutBox = async t => { // đóng ô sửa của AI Studio, rồi đứng lại đúng câu vừa sửa
+    const all = desk.ta.value.split('\n'), i = lineAt(desk.ta); let n = i; for (let d = 0; d < all.length && !clean(all[n] || ''); d++) n = i + (d % 2 ? -1 : 1) * ((d >> 1) + 1);
+    const b = Q('textarea', t) && toggleOf(t); if (!b) return !Q('textarea', t);
+    grip = { t, ta: true, k: clean(all[n] || ''), at: n / all.length, y: desk.g?.y ?? topOf() + yard.clientHeight * .3, until: performance.now() + 5000 }; if (!grip.k) grip = null;
+    b.click(); return until(() => !Q('textarea', t), 3000);
+  };
+  const boxAgain = async t => { // lỡ AI Studio đã tự đóng ô sửa thì mở lại
+    if (!t.isConnected) return null; if (grip) grip = null; if (tall.get(t)?.on === false) { goTo(yard, t); await until(() => tall.get(t)?.on !== false, 4000); await wait(200); }
+    if (!Q('textarea', t)) toggleOf(t)?.click(); return until(() => Q('textarea', t), 4000);
+  };
+  // Soi lại xem chữ vừa sửa đã nằm trong bài chưa, lấy khúc chữ dài nhất của dòng đầu tiên khác bản cũ
+  const probeOf = (a, b) => { const x = a.split('\n'), i = b.split('\n').findIndex((s, i) => s !== x[i]); return clean((b.split('\n')[i] || '').split(/[*_`~[\](){}<>|#\\]+/).sort((p, q) => q.length - p.length)[0] || '').slice(0, 60); };
+  const deskSave = safe('lưu bản sửa', async () => {
+    if (desk.busy) return; const t = desk.t, text = desk.ta.value, was = desk.was; if (text === was) return deskQuit(); desk.busy = true; desk.save.textContent = 'Đang lưu';
+    const give = async () => toast(await copy(text) ? 'Đã chép bản sửa' : 'Trình duyệt không cho chép');
+    try {
+      const ta = Q('textarea', t) || await boxAgain(t); if (!ta) { jot('lưu: không thấy ô sửa'); return toast('AI Studio đã đóng ô sửa của lượt này nên chưa lưu được. Bạn chép bản sửa rồi mở sửa lại', 20000, ['Chép', give]); }
+      setField(ta, text); ta.dispatchEvent(new Event('change', { bubbles: true })); await wait(150); const shut = await shutBox(t); hideDesk();
+      if (!shut) { jot('lưu: đã ghi, chưa đóng được ô'); return toast('Đã ghi chữ vào ô sửa. Bạn bấm nút dấu tích ở lượt này để xong', 8000); }
+      const probe = probeOf(was, text), kept = probe.length < 4 || await until(() => clean(t.textContent).includes(probe), 2500); jot(`lưu: ${kept ? 'được' : 'chưa thấy chữ mới'}`);
+      kept ? toast('Đã lưu bản sửa') : toast('Không chắc AI Studio đã nhận bản sửa. Bạn chép lại để phòng hờ', 20000, ['Chép', give]);
+    } finally { desk.busy = false; desk.save.textContent = 'Lưu'; }
+  });
+  const deskQuit = safe('đóng khung sửa', async () => {
+    if (desk.busy) return; if (desk.ta.value !== desk.was && !confirm('Bỏ phần vừa sửa?')) return; const t = desk.t; desk.busy = true; jot('bỏ sửa'); try { await shutBox(t); } finally { hideDesk(); }
+  });
+
   /* ───────────── 12. Khởi động và nhịp kiểm tra ───────────── */
   let awake = false, busyBefore = false, fabSet = null, told = false, gone = false, beat = 0;
   const wake = () => { awake = true; uiHost.removeAttribute('style'); apply(); };
   const sleep = () => {
-    awake = false; round++;
+    awake = false; round++; hideDesk();
     [...root.attributes].forEach(a => a.name.startsWith('data-sc') && root.removeAttribute(a.name));
     letGo(); eye?.disconnect(); lens?.disconnect(); guard.disconnect(); clearTimeout(hurry); eye = lens = eyeOn = den = post = null; hurry = 0; near.clear(); [...inked.keys()].forEach(b => HL && wipe(b)); dirty.clear();
     bgHost.remove(); barHost.remove(); QA('[data-sc-clear]').forEach(e => { if (e.style.getPropertyPriority('background') || e.style.getPropertyPriority('background-color')) e.style.removeProperty('background'); }); Q('meta[name="theme-color"][data-sc]')?.remove();
@@ -1940,7 +2026,7 @@ input[type=text],input[type=url],select,textarea{width:100%;min-width:0;height:4
     const chat = chatId(), live = !!chat && db.tools.on;
     if (chat !== now.chat) {
       if (now.chat === 'new_chat' && chat && db.names.new_chat && !db.names[chat] && Q(SEL.turn)) { db.names[chat] = db.names.new_chat; delete db.names.new_chat; save(); } // chat mới vừa được Google lưu và đổi địa chỉ
-      const was = now.chat; now.chat = chat; now.title = ''; draftSeen = ''; if (was && was !== 'new_chat' && yard?.isConnected) settleIn(yard); if (awake) apply(); if (panel.open) draw();
+      const was = now.chat; now.chat = chat; hideDesk(); now.title = ''; draftSeen = ''; if (was && was !== 'new_chat' && yard?.isConnected) settleIn(yard); if (awake) apply(); if (panel.open) draw();
     }
     if (document.body && uiHost.parentElement !== document.body) { document.body.append(uiHost); putUi(UI_CSS); }
     hide(uiHost, !chat);
