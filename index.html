@@ -833,7 +833,7 @@ try{ if(localStorage.getItem('sherry-theme') === 'dark') document.documentElemen
      · CHO_VAO_VUON: màn chờ khi bấm Dạo vườn trong mùa lễ, tính bằng mili giây (2600 = 2,6 giây; 0 = tắt màn chờ). */
 var CHO_VAO_VUON = 2600;
 var CAC_MUA = {
-  'giang-sinh': { bat: true, tu: '25/11', den: '05/01',
+  'giang-sinh': { bat: true, tu: '25/11', den: '31/12',
     logo: 'nguoi-tuyet-cherry.webp', taLogo: 'Người tuyết đội mũ Noel ngồi giữa đôi quả anh đào treo trên nơ hồng' },
   'tet': { bat: true, tu: '20/01/2027', den: '20/02/2027',
     logo: 'de-con-cherry.webp', taLogo: 'Dê con mặc áo đỏ ôm bao lì xì, ngồi giữa đôi quả anh đào treo trên nơ hồng' }
@@ -990,6 +990,7 @@ var MUA = (function(){
       <!-- ─── Bot 29: Mạc Vĩnh Thuyên ─── -->
       <article class="card reveal" data-bot="macvinhthuyen" data-ngay="21/11/2026" data-chu="T" data-img="hubby/macvinhthuyen.jpg"
         data-fb="https://www.facebook.com/share/p/1KjTUbWuYX/"
+        data-sotay="https://docs.google.com/document/d/1mbaRzpCLYTjBAw_2np0XQqBi5f8fxAJO7JSt_e_PRIg/"        
         data-link="https://aistudio.google.com/prompts/1EZlPl_0kQm9N5MVot3PolF6rg2I6BfDC">
         <div class="tags">
           <span class="tag">Nam Bộ Xưa</span>
@@ -1136,8 +1137,9 @@ var MUA = (function(){
       </article>
 
       <!-- ─── Bot 22: Tạ Huyền Cẩn ─── -->
-      <article class="card reveal" data-bot="tahuyencan" data-chu="C" data-img="hubby/ta_huyen_can.webp"
+      <article class="card reveal" data-bot="tahuyencan" data-chamlai="30/12/2026" data-chu="C" data-img="hubby/ta_huyen_can.webp"
         data-fb="https://www.facebook.com/share/p/19NkLQEwtW/"
+        data-sotay="https://docs.google.com/document/d/1V8ttUZ_ROdoTqLN2enLev_LdUfixTHz_irfV9D_AvYk/"                
         data-link="https://aistudio.google.com/prompts/1m9bEpLcOnWt9urg9iB56CaPXjuWLd2Ef">
         <div class="tags">
           <span class="tag">Cổ đại</span>
@@ -1843,11 +1845,11 @@ var SO_NGAY_MOI = 30;
 var BANG_LOC = {
   'Bối cảnh': {
     'Hiện đại': 'Hiện đại', 'Cổ đại': 'Cổ đại', 'Việt Nam xưa': 'Nam Bộ Xưa, Bắc Bộ Xưa', 'TXVT': 'TXVT',
-    'Nhà Sterling': 'Sterling Series', 'Kỳ ảo': 'Huyền huyễn, Non Human, Tâm linh, Hệ thống, Xuyên không'
+    'Kỳ ảo': 'Huyền huyễn, Non Human, Tâm linh, Hệ thống, Xuyên không'
   },
   'Quan hệ': {
     'Cưới trước yêu sau': 'Cưới trước yêu sau', 'Thanh mai trúc mã': 'Thanh mai trúc mã', 'Chủ - tớ': 'Chủ - tớ',
-    'Ngụy cấm kỵ': 'Ngụy cấm kỵ', 'Age gap': 'Age gap', 'Nhiều vợ': 'Nhiều vợ', 'NP': 'NP', 'NTR': 'NTR'
+    'Ngụy cấm kỵ': 'Ngụy cấm kỵ', 'Age gap': 'Age gap', 'Nhiều vợ': 'Nhiều vợ', 'NP': 'NP', 'NTR': 'NTR', 'Nhà Sterling': 'Sterling Series'
   },
   'Không khí': {
     'Ngọt': 'Ngọt, Đời thường', 'Rom-com': 'Rom-com', 'Ngược': 'Ngược',
